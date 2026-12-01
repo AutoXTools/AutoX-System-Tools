@@ -130,7 +130,7 @@ for _arg in "$@"; do
         dumplogs|dump_logs|carlogs|export_logs)
             CLI_ACTION="dumplogs"
             ;;
-        /tmp/mnt/*|/mnt/*)
+        /tmp/mnt/*|/mnt/*|/tmp/autox_sys_ota/*)
             if [ -d "$_arg" ]; then
                 AUTOX_USB_MOUNT="$_arg"
                 USB_ROOT="$_arg"
@@ -142,8 +142,8 @@ for _arg in "$@"; do
     esac
 done
 
-# If Web GUI or CGI environment detected, ensure silent mode & install action are latched
-if [ "$AUTOX_REINSTALL_SOURCE" = "Web GUI" ] || [ "$AUTOX_SILENT_MODE" = "1" ]; then
+# If Web GUI, Wi-Fi OTA, or CGI environment detected, ensure silent mode & install action are latched
+if [ "$AUTOX_REINSTALL_SOURCE" = "Web GUI" ] || [ "$AUTOX_REINSTALL_SOURCE" = "Wi-Fi OTA" ] || [ "$AUTOX_SILENT_MODE" = "1" ]; then
     SILENT_MODE=1
     [ -z "$CLI_ACTION" ] && CLI_ACTION="install"
 fi
@@ -184,6 +184,9 @@ JCI_DIALOG="/jci/tools/jci-dialog"
 
 # Standard helper to remount USB storage Read-Write with full permissions
 cmu_remount_usb_rw() {
+    case "$USB_MOUNT_POINT" in
+        /tmp/autox_sys_ota*) return 0 ;;
+    esac
     if [ -n "$USB_MOUNT_POINT" ] && [ "$USB_MOUNT_POINT" != "/" ]; then
         mount -o remount,rw "$USB_MOUNT_POINT" 2>/dev/null || mount -o rw,remount "$USB_MOUNT_POINT" 2>/dev/null
         mount -o remount,rw,umask=000 "$USB_MOUNT_POINT" 2>/dev/null
@@ -202,16 +205,21 @@ NAND_LOG_FILE="/tmp/mnt/data_persist/autox/logs/system_service.log"
 INSTALL_LOG="$NAND_LOG_FILE"
 LOG_FILE="/tmp/autox_boot.log"
 
-# Vault B: Removable USB Mass Storage (mirrored log)
+# Vault B: Removable USB Mass Storage (mirrored log; skipped for RAM Wi-Fi OTA source)
 USB_LOG_FILE=""
-if [ -n "$AUTOX_SCRIPT_DIR" ] && [ -d "$AUTOX_SCRIPT_DIR" ]; then
-    mkdir -p "$AUTOX_SCRIPT_DIR/logs" 2>/dev/null
-    if touch "$AUTOX_SCRIPT_DIR/logs/.autox_rw_check" 2>/dev/null; then
-        rm -f "$AUTOX_SCRIPT_DIR/logs/.autox_rw_check" 2>/dev/null
-        USB_LOG_FILE="$AUTOX_SCRIPT_DIR/logs/system_service.log"
-        touch "$USB_LOG_FILE" 2>/dev/null
-    fi
-fi
+case "$AUTOX_SCRIPT_DIR" in
+    /tmp/autox_sys_ota*) ;;
+    *)
+        if [ -n "$AUTOX_SCRIPT_DIR" ] && [ -d "$AUTOX_SCRIPT_DIR" ]; then
+            mkdir -p "$AUTOX_SCRIPT_DIR/logs" 2>/dev/null
+            if touch "$AUTOX_SCRIPT_DIR/logs/.autox_rw_check" 2>/dev/null; then
+                rm -f "$AUTOX_SCRIPT_DIR/logs/.autox_rw_check" 2>/dev/null
+                USB_LOG_FILE="$AUTOX_SCRIPT_DIR/logs/system_service.log"
+                touch "$USB_LOG_FILE" 2>/dev/null
+            fi
+        fi
+        ;;
+esac
 
 # Deduplication Guard: Detect if stdout/stderr was redirected to system_service.log (e.g. via legacy Web GUI / CGI)
 # Detach stdout/stderr to /tmp/autox_reinstall.log so raw echoes and command outputs do not create duplicate entries
@@ -1024,11 +1032,18 @@ elif [ "$DO_INSTALL" -eq 1 ]; then
         fi
 
         # Dynamically locate and remount the active USB drive with full permissions
-        if [ -n "$USB_MOUNT_POINT" ] && [ "$USB_MOUNT_POINT" != "/" ]; then
-            mount -o remount,rw "$USB_MOUNT_POINT" 2>/dev/null || mount -o rw,remount "$USB_MOUNT_POINT" 2>/dev/null
-            mount -o remount,rw,umask=000 "$USB_MOUNT_POINT" 2>/dev/null
-            log_install "[OK] Remounted USB storage ($USB_MOUNT_POINT) Read-Write."
-        fi
+        case "$USB_MOUNT_POINT" in
+            /tmp/autox_sys_ota*)
+                log_install "[OK] Using MD5-verified Wi-Fi OTA staging package in RAM ($USB_MOUNT_POINT)."
+                ;;
+            *)
+                if [ -n "$USB_MOUNT_POINT" ] && [ "$USB_MOUNT_POINT" != "/" ]; then
+                    mount -o remount,rw "$USB_MOUNT_POINT" 2>/dev/null || mount -o rw,remount "$USB_MOUNT_POINT" 2>/dev/null
+                    mount -o remount,rw,umask=000 "$USB_MOUNT_POINT" 2>/dev/null
+                    log_install "[OK] Remounted USB storage ($USB_MOUNT_POINT) Read-Write."
+                fi
+                ;;
+        esac
 
         # --------------------------------------------------------------------------
         # STEP 2: Storage Space Check on /tmp/mnt/data_persist (requires >= 10% free)
@@ -2015,6 +2030,7 @@ EOF
             mkdir -p /tmp/mnt/data_persist/autox/recovery 2>/dev/null
             touch /tmp/mnt/data_persist/autox/recovery/clean_reboot 2>/dev/null
         fi
+        rm -rf /tmp/autox_sys_ota /tmp/autox_sys_update.lock 2>/dev/null
         sync
         sleep 0.5
         sync

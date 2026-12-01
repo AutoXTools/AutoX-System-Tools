@@ -1130,8 +1130,8 @@
         <div id="drive-space-badge" class="status-badge" onclick="openDriveSpaceModal()" title="Drive Tools - Storage & Partition Telemetry">
           <span class="dot-indicator" id="drive-space-dot"></span><span id="drive-space-text">Drive Tools</span>
         </div>
-        <div id="plugin-tools-badge" class="status-badge" style="color: #00FF66; background: rgba(0,255,102,0.12); border-color: rgba(0,255,102,0.35);" onclick="openPluginTools()" title="Plugin Tools - Network Repository Handler">
-          <span class="dot-indicator" id="plugin-tools-dot"></span><span id="plugin-tools-text">Plugin Tools</span>
+        <div id="plugin-tools-badge" class="status-badge" style="color: #00FF66; background: rgba(0,255,102,0.12); border-color: rgba(0,255,102,0.35);" onclick="openPluginTools()" title="OTA Tools - System &amp; Plugin OTA">
+          <span class="dot-indicator" id="plugin-tools-dot"></span><span id="plugin-tools-text">OTA Tools</span>
         </div>
         <div id="console-badge" class="status-badge" style="color: #00FF66; background: rgba(0,255,102,0.12); border-color: rgba(0,255,102,0.35);" onclick="openConsoleModal()" title="System Console - Output Logs">
           <span class="dot-indicator"></span>Console
@@ -1153,9 +1153,9 @@
       <div class="autox-scroll-indicator"></div>
     </div>
 
-    <!-- Plugin Tools (Network Plugin Handler & Store) Screen -->
+    <!-- OTA Tools (System & Plugin OTA Repository Handler) Screen -->
     <div id="plugin-tools-screen" style="display: none;">
-      <!-- Header bar for Plugin Tools Screen -->
+      <!-- Header bar for OTA Tools Screen -->
       <div class="ph-header-bar">
         <table cellspacing="0" cellpadding="0" style="border: none; margin: 0; padding: 0; width: 100%; height: 32px;">
           <tr>
@@ -1168,8 +1168,8 @@
                     </svg>
                   </td>
                   <td style="vertical-align: middle; line-height: 1.1;">
-                    <div class="autox-brand-sub" id="ph-brand-sub-title" style="color: #D1D5DB;">Plugin Tools <span class="plugin-version-tag" data-plugin-ver="plugin_handler" style="color: #F59E0B; font-size: 11px; font-weight: bold; margin-left: 5px;"></span></div>
-                    <div class="version-tag" style="color: #00FF66;">Collection Repository</div>
+                    <div class="autox-brand-sub" id="ph-brand-sub-title" style="color: #D1D5DB;">OTA Tools <span class="plugin-version-tag" data-plugin-ver="plugin_handler" style="color: #F59E0B; font-size: 11px; font-weight: bold; margin-left: 5px;"></span></div>
+                    <div class="version-tag" style="color: #00FF66;">System &amp; Plugin OTA</div>
                   </td>
                 </tr>
               </table>
@@ -1177,7 +1177,7 @@
             <td style="vertical-align: middle; text-align: right; padding-right: 38px; white-space: nowrap;">
               <span style="display: inline-block; vertical-align: middle; margin-right: 6px;">
                 <button id="ph-btn-env-prod" class="ph-env-btn active-prod" onclick="setPluginToolsEnvironment('prod')" title="Production Channel (Release-Branch)">Prod</button>
-                <button id="ph-btn-env-nonprod" class="ph-env-btn" onclick="setPluginToolsEnvironment('nonprod')" title="Testing Channel (Prerelease-Branch)">Non-Prod</button>
+                <button id="ph-btn-env-nonprod" class="ph-env-btn" onclick="setPluginToolsEnvironment('nonprod')" title="Testing Channel (PreRelease-Branch / Prerelease-Branch)">Non-Prod</button>
                 <button id="ph-btn-env-usb" class="ph-env-btn" onclick="setPluginToolsEnvironment('usb')" title="Offline USB Packages (autox/plugins/*.zip)">USB</button>
                 <button id="ph-btn-env-installed" class="ph-env-btn" onclick="setPluginToolsEnvironment('installed')" title="Installed Plugins on CMU">Installed</button>
               </span>
@@ -2864,6 +2864,139 @@
       }, 6000);
     }
 
+    // Track Wi-Fi OTA System Tools Reinstall started by cgi-bin/system_update.cgi
+    window.startOtaReinstallProgress = function(targetVer, md5Hex) {
+      var modal = document.getElementById("uninstall-modal");
+      var confirmView = document.getElementById("uninstall-confirm-view");
+      var promptView = document.getElementById("reinstall-prompt-view");
+      var progressView = document.getElementById("uninstall-progress-view");
+      var progressTitle = document.getElementById("uninstall-progress-title");
+      var progressSub = document.getElementById("uninstall-progress-sub");
+      var rebootView = document.getElementById("reboot-view");
+
+      if (modal) modal.style.display = "block";
+      if (confirmView) confirmView.style.display = "none";
+      if (promptView) promptView.style.display = "none";
+      if (rebootView) rebootView.style.display = "none";
+      if (progressView) progressView.style.display = "block";
+
+      if (progressTitle) {
+        progressTitle.textContent = "Installing AutoX System Tools v" + (targetVer || "") + " (Wi-Fi OTA)";
+        progressTitle.style.color = "#00FF66";
+      }
+      if (progressSub) {
+        progressSub.textContent = "MD5 Verified: " + (md5Hex || "OK") + " — Executing silent reinstall";
+        progressSub.style.color = "#38BDF8";
+      }
+
+      var stepsList = [
+        { title: "MD5 Checksum & OTA Package Extraction" },
+        { title: "Storage Space & Recovery Vault Prep" },
+        { title: "Deploying Web UI Assets & Core Daemons" },
+        { title: "Registering Plugin Manifest & Permissions" },
+        { title: "Patching systemApp.js & Boot Hooks" },
+        { title: "Final Verification & System Reboot" }
+      ];
+
+      var stepsContainer = document.querySelector(".uninstall-steps-list");
+      if (stepsContainer) {
+        var stepsHtml = "";
+        for (var sIdx = 0; sIdx < stepsList.length; sIdx++) {
+          var stepNum = sIdx + 1;
+          stepsHtml += '<div id="u-step-' + stepNum + '" class="uninstall-step" data-isnand="0">' +
+                       '<span>[' + stepNum + '/' + stepsList.length + '] ' + stepsList[sIdx].title + '</span>' +
+                       '<span class="uninstall-step-badge">QUEUED</span>' +
+                       '</div>';
+        }
+        stepsContainer.innerHTML = stepsHtml;
+      }
+
+      for (var s = 1; s <= stepsList.length; s++) {
+        setUninstallStep(s, "queued");
+      }
+      setUninstallStep(1, "active");
+
+      var lastDisplayedStep = 1;
+      var animTick = 0;
+      var spinnerFrames = ['|', '/', '-', '\\'];
+      var currentActionMsg = "Wi-Fi OTA MD5 verified. Applying system update...";
+      var busFinished = false;
+      var busPollInFlight = false;
+      var busTimer = null;
+      var px = null;
+
+      var tickerTimer = setInterval(function() {
+        animTick++;
+        var cMsg = document.getElementById("uninstall-countdown-msg");
+        if (cMsg && !busFinished) {
+          var spinChar = spinnerFrames[animTick % spinnerFrames.length];
+          cMsg.innerHTML = "<span style='color: #38BDF8; font-weight: bold; font-family: monospace; font-size: 12.5px;'>[ " + spinChar + " ]</span> " +
+                           "<span style='color: #00FF66; font-family: \"AutoXFont\", \"AutoXBold\", \"Tipperary\", Arial, sans-serif; font-size: 12.5px;'>" + escapeHtml(currentActionMsg) + "</span>";
+        }
+      }, 350);
+
+      function pollOtaBus() {
+        if (busFinished || busPollInFlight) return;
+        try {
+          busPollInFlight = true;
+          px = new XMLHttpRequest();
+          px.open("GET", "cgi-bin/com_bus.cgi?t=" + (new Date()).getTime(), true);
+          px.onreadystatechange = function() {
+            if (px.readyState === 4) {
+              busPollInFlight = false;
+              if (px.status === 200 || px.status === 0) {
+                var raw = safeTrim(px.responseText);
+                if (raw && raw.indexOf("UNINSTALL STATUS") !== -1) {
+                  var lines = raw.split(/\r\n|\n|\r/);
+                  var targetLine = "";
+                  for (var l = 0; l < lines.length; l++) {
+                    if (lines[l].indexOf("UNINSTALL STATUS") !== -1) {
+                      targetLine = safeTrim(lines[l]);
+                      break;
+                    }
+                  }
+                  if (targetLine) {
+                    var parts = targetLine.split(" ");
+                    var step = parseInt(parts[3], 10);
+                    var msg = parts.slice(4).join(" ");
+                    if (!isNaN(step) && step >= 1) {
+                      if (msg) currentActionMsg = msg;
+                      if (step > lastDisplayedStep) {
+                        for (var i = 1; i < step; i++) {
+                          setUninstallStep(i, "done");
+                        }
+                        setUninstallStep(step, "active");
+                        lastDisplayedStep = step;
+                      }
+                      if (step >= stepsList.length) {
+                        busFinished = true;
+                        setUninstallStep(stepsList.length, "done");
+                        if (busTimer) clearTimeout(busTimer);
+                        clearInterval(tickerTimer);
+                        var cMsg = document.getElementById("uninstall-countdown-msg");
+                        if (cMsg) {
+                          cMsg.innerHTML = "<span style='color: #00FF66; font-weight: bold; font-family: monospace;'>[ OK ]</span> <span style='color: #00FF66; font-size: 13px;'>" + escapeHtml(currentActionMsg) + "</span>";
+                        }
+                        startRebootCountdown("reinstall");
+                        return;
+                      }
+                    }
+                  }
+                }
+              }
+              if (!busFinished) busTimer = setTimeout(pollOtaBus, 500);
+            }
+          };
+          px.send(null);
+        } catch(e) {
+          busPollInFlight = false;
+          if (!busFinished) busTimer = setTimeout(pollOtaBus, 1000);
+        }
+      }
+
+      busTimer = setTimeout(pollOtaBus, 400);
+    };
+
     var loadedPluginUI = {};
     window.AUTOX_PLUGIN_UI = window.AUTOX_PLUGIN_UI || {};
 
@@ -3476,7 +3609,7 @@
       if (drvEl) drvEl.textContent = "Drive Tools";
 
       var toolEl = document.getElementById("plugin-tools-text");
-      if (toolEl) toolEl.textContent = "Plugin Tools";
+      if (toolEl) toolEl.textContent = "OTA Tools";
 
       hydratePluginVersions(document);
 

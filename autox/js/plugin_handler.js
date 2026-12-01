@@ -32,7 +32,11 @@
     catalog: [],
     busyPlugin: null,
     pendingUninstallId: null,
-    pendingUninstallTimer: null
+    pendingUninstallTimer: null,
+    systemOta: null,
+    systemOtaLoading: false,
+    systemOtaBusy: false,
+    systemOtaError: ''
   };
 
   var busyAnimTimer = null;
@@ -166,6 +170,7 @@
       window.checkInternetConnection();
     }
   };
+  window.refreshOtaToolsView = window.refreshPluginToolsView;
 
   window.setPluginToolsEnvironment = function(env) {
     var mode = (env === 'usb') ? 'usb' : ((env === 'nonprod') ? 'nonprod' : ((env === 'installed') ? 'installed' : 'prod'));
@@ -198,6 +203,8 @@
     }
 
     handlerState.catalog = [];
+    handlerState.systemOta = null;
+    handlerState.systemOtaError = '';
     var container = document.getElementById('ph-catalog-list');
 
     if (mode === 'usb') {
@@ -218,9 +225,9 @@
       return;
     }
 
-    logHandler('[CHANNEL] Switched repository channel to: ' + (mode === 'nonprod' ? 'Non-Prod (Prerelease-Branch)' : 'Prod (Release-Branch)'));
+    logHandler('[CHANNEL] Switched OTA repository channel to: ' + (mode === 'nonprod' ? 'Non-Prod (PreRelease-Branch / Prerelease-Branch)' : 'Prod (Release-Branch)'));
     if (container) {
-      container.innerHTML = '<div style="color: #9CA3AF; text-align: center; padding: 25px 0; font-size: 13px;">Switching to ' + handlerState.targetBranch + ' catalog...</div>';
+      container.innerHTML = '<div style="color: #9CA3AF; text-align: center; padding: 25px 0; font-size: 13px;">Checking System Tools &amp; Plugin OTA (' + handlerState.targetBranch + ')...</div>';
     }
     var refreshBtn = document.getElementById('ph-btn-check-net');
     if (refreshBtn) {
@@ -229,6 +236,7 @@
     }
     window.checkInternetConnection();
   };
+  window.setOtaToolsEnvironment = window.setPluginToolsEnvironment;
 
   window.openPluginTools = function() {
     if (activeNetCheckXhr) {
@@ -239,6 +247,8 @@
     // Default to Prod channel whenever screen opens
     handlerState.environment = 'prod';
     handlerState.targetBranch = 'Release-Branch';
+    handlerState.systemOta = null;
+    handlerState.systemOtaError = '';
     if (handlerState.pendingUninstallTimer) {
       clearTimeout(handlerState.pendingUninstallTimer);
       handlerState.pendingUninstallTimer = null;
@@ -274,13 +284,15 @@
       if (mainTabs) mainTabs.style.display = 'none';
     }
 
-    logHandler('Opened Plugin Tools screen [Prod Mode: Release-Branch]. Initializing network probe...');
+    logHandler('Opened OTA Tools screen [Prod Mode: Release-Branch]. Initializing network & System Tools probe...');
     window.checkInternetConnection();
   };
+  window.openOtaTools = window.openPluginTools;
 
   window.closePluginTools = function() {
     stopBusyIndicator();
     handlerState.catalog = null;
+    handlerState.systemOtaBusy = false;
     var container = document.getElementById('ph-catalog-list');
     if (container) {
       container.innerHTML = '';
@@ -302,6 +314,7 @@
       window.refreshAllPluginStatuses();
     }
   };
+  window.closeOtaTools = window.closePluginTools;
 
   function normalizeVersionStr(v) {
     return String(v || '').replace(/^\s+|\s+$/g, '').replace(/^v+/i, '');
@@ -494,6 +507,7 @@
         } else if (!handlerState.catalog || handlerState.catalog.length === 0) {
           renderNoAccessPlaceholder('No packages found in catalog.json.');
         }
+        window.checkSystemOtaUpdate();
       } else if (!err && stat === 'ONLINE_NO_ACCESS') {
         handlerState.isOnline = false;
         handlerState.catalog = [];
@@ -824,16 +838,162 @@
     }, 6000);
   };
 
+  function formatSystemBytes(bytes) {
+    var b = parseInt(bytes, 10);
+    if (isNaN(b) || b <= 0) return '';
+    if (b >= 1048576) return (b / 1048576).toFixed(2) + ' MB';
+    return (b / 1024).toFixed(1) + ' KB';
+  }
+
+  function buildSystemOtaCardHtml() {
+    if (handlerState.environment !== 'prod' && handlerState.environment !== 'nonprod') {
+      return '';
+    }
+    if (!handlerState.isOnline) {
+      return '';
+    }
+
+    var sysBranch = (handlerState.environment === 'nonprod') ? 'PreRelease-Branch' : 'Release-Branch';
+    var ota = handlerState.systemOta;
+    var localSysVer = normalizeVersionStr(window.AUTOX_SYSTEM_VERSION || '0.24');
+
+    var html = '<div id="ph-system-ota-card" class="ph-card" style="border: 1px solid #38BDF8; background: rgba(12, 74, 110, 0.18);">';
+    html += '  <table style="width: 100%; border-collapse: collapse;"><tr>';
+    html += '    <td style="vertical-align: top; text-align: left;">';
+    html += '      <div class="ph-title-row">';
+    html += '        <span class="ph-title" style="color: #38BDF8;">AutoX System Tools OTA</span>';
+    html += '        <span class="plugin-version-tag">v' + localSysVer + '</span>';
+    html += '        <span style="display:inline-block;font-size:10px;font-weight:bold;color:#38BDF8;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.45);border-radius:3px;padding:1px 5px;margin-left:6px;vertical-align:middle;">SYSTEM</span>';
+
+    if (ota && ota.status === 'READY') {
+      var availVer = normalizeVersionStr(ota.available_version || '');
+      var sizeLabel = formatSystemBytes(ota.zip_bytes);
+      html += '        <span class="ph-size" style="display: inline-block; font-size: 13px; font-weight: bold; color: #00FF66; margin-left: 8px; vertical-align: baseline;">' +
+              (ota.update_available ? ('NEW v' + availVer) : ('UP TO DATE v' + availVer)) +
+              (sizeLabel ? (' &bull; ' + sizeLabel) : '') + '</span>';
+    }
+    html += '      </div>';
+
+    if (handlerState.systemOtaError) {
+      html += '      <div class="ph-subtitle" style="color: #FF8080;">' + handlerState.systemOtaError + '</div>';
+    } else if (handlerState.systemOtaLoading) {
+      html += '      <div class="ph-subtitle">Checking ' + sysBranch + ' for verified AutoX System Tools ZIP &amp; MD5...</div>';
+    } else if (ota && ota.status === 'READY') {
+      var md5Text = ota.zip_md5 || 'n/a';
+      html += '      <div class="ph-subtitle">' + (ota.notes ? ota.notes + ' &bull; ' : '') +
+              '<span style="font-family: monospace; color: #00FF66;">MD5: ' + md5Text + '</span></div>';
+    } else if (ota && ota.message) {
+      html += '      <div class="ph-subtitle" style="color: #FBBF24;">' + ota.message + '</div>';
+    } else {
+      html += '      <div class="ph-subtitle">Direct Wi-Fi OTA package (' + sysBranch + ') with strict md5sum verification.</div>';
+    }
+
+    html += '    </td>';
+    html += '    <td style="width: 225px; vertical-align: middle; text-align: right; white-space: nowrap;">';
+
+    if (handlerState.systemOtaBusy) {
+      html += '      <button id="ph-btn-sys-ota" class="ph-btn-action busy" disabled>' + buildSpinnerHtml('sys_ota') + 'Verifying MD5...</button>';
+    } else if (handlerState.systemOtaLoading) {
+      html += '      <button id="ph-btn-sys-ota" class="ph-btn-action busy" disabled>Checking...</button>';
+    } else if (ota && ota.status === 'READY') {
+      if (ota.update_available) {
+        html += '      <button id="ph-btn-sys-ota" class="ph-btn-action download" onclick="window.startSystemOtaUpdate()" style="background: #0284C7; border-color: #38BDF8; color: #FFFFFF;">Update v' + normalizeVersionStr(ota.available_version) + '</button>';
+      } else {
+        html += '      <button id="ph-btn-sys-ota" class="ph-btn-action installed" onclick="window.startSystemOtaUpdate()">Reinstall v' + normalizeVersionStr(ota.available_version) + '</button>';
+      }
+    } else {
+      html += '      <button id="ph-btn-sys-ota" class="ph-btn-action" onclick="window.checkSystemOtaUpdate()" style="background: #1F222C; border-color: #3A3E4A; color: #D1D5DB;">Check OTA</button>';
+    }
+
+    html += '    </td>';
+    html += '  </tr></table>';
+    html += '</div>';
+    return html;
+  }
+
+  window.checkSystemOtaUpdate = function() {
+    if (handlerState.environment !== 'prod' && handlerState.environment !== 'nonprod') {
+      return;
+    }
+    var channel = (handlerState.environment === 'nonprod') ? 'nonprod' : 'prod';
+    handlerState.systemOtaLoading = true;
+    handlerState.systemOtaError = '';
+    renderCatalog(handlerState.catalog);
+
+    sendXHR('cgi-bin/system_update.cgi?action=check&channel=' + channel + '&_t=' + (new Date().getTime()), function(err, res) {
+      handlerState.systemOtaLoading = false;
+      if (handlerState.environment !== 'prod' && handlerState.environment !== 'nonprod') {
+        return;
+      }
+      if (!err && res && typeof res === 'object') {
+        handlerState.systemOta = res;
+        if (res.status === 'READY') {
+          logHandler('[SYSTEM_OTA] ' + res.branch + ': Installed v' + res.installed_version + ' | Available v' + res.available_version + ' | MD5 ' + res.zip_md5);
+        } else if (res.message) {
+          logHandler('[SYSTEM_OTA] ' + res.message);
+        }
+      } else {
+        handlerState.systemOta = {
+          status: 'UNAVAILABLE',
+          message: err ? (err.message || 'System OTA check failed') : 'Invalid OTA manifest response'
+        };
+      }
+      renderCatalog(handlerState.catalog);
+    }, 15000);
+  };
+
+  window.startSystemOtaUpdate = function() {
+    if (handlerState.busyPlugin || handlerState.systemOtaBusy) return;
+    if (!handlerState.isOnline) {
+      logHandler('[ERROR] Wi-Fi connection required for AutoX System Tools OTA.');
+      return;
+    }
+    var ota = handlerState.systemOta;
+    if (!ota || ota.status !== 'READY' || !ota.zip_md5) {
+      handlerState.systemOtaError = 'Missing System Tools OTA MD5 manifest. Tap Check OTA first.';
+      renderCatalog(handlerState.catalog);
+      return;
+    }
+
+    var channel = (handlerState.environment === 'nonprod') ? 'nonprod' : 'prod';
+    handlerState.systemOtaBusy = true;
+    handlerState.systemOtaError = '';
+    renderCatalog(handlerState.catalog);
+
+    logHandler('[SYSTEM_OTA] Downloading autox_system_tools.zip (' + formatSystemBytes(ota.zip_bytes) + ') from ' + ota.branch + '...');
+    logHandler('[SYSTEM_OTA] Enforcing strict MD5 verification: ' + ota.zip_md5);
+
+    sendXHR('cgi-bin/system_update.cgi?action=update&channel=' + channel + '&_t=' + (new Date().getTime()), function(err, res) {
+      if (err || !res || res.status !== 'STARTED') {
+        handlerState.systemOtaBusy = false;
+        var errMsg = (res && res.message) ? res.message : (err ? (err.message || String(err)) : 'OTA verification failed');
+        handlerState.systemOtaError = errMsg;
+        logHandler('[FAILED] System Tools OTA aborted: ' + errMsg);
+        renderCatalog(handlerState.catalog);
+        return;
+      }
+
+      handlerState.systemOtaBusy = false;
+      logHandler('[VERIFIED] MD5 confirmed (' + (res.md5 || ota.zip_md5) + ') for v' + (res.version || ota.available_version) + '. Starting silent reinstall...');
+      window.closePluginTools();
+      if (typeof window.startOtaReinstallProgress === 'function') {
+        window.startOtaReinstallProgress(res.version || ota.available_version, res.md5 || ota.zip_md5);
+      }
+    }, 120000);
+  };
+
   function renderCatalog(packages) {
     var container = document.getElementById('ph-catalog-list');
     if (!container) return;
 
+    var sysOtaHtml = buildSystemOtaCardHtml();
+
     if (!packages || !packages.length) {
-      container.innerHTML = '<div class="ph-card" style="padding: 18px; text-align: center; color: #9CA3AF; font-size: 13px;">No plugins available in this view.</div>';
+      container.innerHTML = sysOtaHtml + '<div class="ph-card" style="padding: 18px; text-align: center; color: #9CA3AF; font-size: 13px;">No plugins available in this view.</div>';
       return;
     }
 
-    var html = '';
+    var html = sysOtaHtml;
     for (var i = 0; i < packages.length; i++) {
       var pkg = packages[i];
       var isBusy = (handlerState.busyPlugin === pkg.id);

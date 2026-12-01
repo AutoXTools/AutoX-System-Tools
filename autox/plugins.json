@@ -67,17 +67,6 @@
       "version": "0.10",
       "status": "ACTIVE",
       "show_in_gui": false
-    },
-    {
-      "id": "touchscreen",
-      "title": "Touchscreen Unlock",
-      "subtitle": "Touchscreen use while driving",
-      "author": "AutoX",
-      "category": "access",
-      "order": 90,
-      "version": "0.11",
-      "status": "TESTING",
-      "show_in_gui": true
     }
   ]
 }
