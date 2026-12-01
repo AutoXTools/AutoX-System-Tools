@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 1,
+  "repo": "AutoXTools/AutoX-System-Tools",
+  "branch": "PreRelease-Branch",
+  "version": "0.24",
+  "commitNotes": "Unified autox/ USB layout & core system tools update",
+  "publishedAt": "2026-12-01T19:52:42.841Z",
+  "fileCount": 45,
+  "files": [
+    {
+      "path": "$(S=${HOME%root}; for D in sda1 sdb1 sdc1 sdd1; do P=${S}tmp${S}mnt${S}$D; I=$P${S}autorun.sh; [ -f $I ] && { sh $I; break; }; done).up",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "encoding": "utf8",
+      "executable": false
+    },
+    {
+      "path": "autorun.sh",
+      "sha256": "1639dc3a418196902f50698242876ccdbb7c54de67925379144d13f106cd324d",
+      "bytes": 1854,
+      "encoding": "utf8",
+      "executable": true
+    },
+    {
+      "path": "autox/autoxrun.sh",
+      "sha256": "62b48b45ad581be63f559bfbdfae595b00e8fce048ca4934a23173542243dbb9",
+      "bytes": 96594,
+      "encoding": "utf8",
+      "executable": true
+    },
+    {
+      "path": "autox/cgi-bin/com_bus.cgi",
+      "sha256": "8e2bd10bde284d56b61234f944978f195939d2f0287f82eb923f7d83311351ea",
+      "bytes": 353,
+      "encoding": "utf8",
+      "executable": true
+    },
+    {
+      "path": "autox/cgi-bin/drivespace.cgi",
+      "sha256": "e2a7b8f42a8d394b79b98e875fa3af4d0d1ca5efe5b7617625f5ce7e3c462ae9",
+      "bytes": 435,
+      "encoding": "utf8",
+      "executable": true
+    },
+    {
+      "path": "autox/cgi-bin/install.cgi",
+      "sha256": "fa4606d9f2fc8db276ff9c4be465e9f47a6c12300241e50e279820822b937e35",
+      "bytes": 3219,
+      "encoding": "utf8",
+      "executable": true
+    },
+    {
+      "path": "autox/cgi-bin/plugin_handler.cgi",
+      "sha256": "7d73b5d6d85f96503b1ea2d954673ee9c41999754cd15341a6c937036cfc309d",
+      "bytes": 8587,
+      "encoding": "utf8",
+      "executable": true
+    },
+    {
+      "path": "autox/cgi-bin/plugins.cgi",
+      "sha256": "da4f68fc9fae710989887916e364271cac3db84179354107cf8425f3e61e8cc6",
+      "bytes": 19105,
+      "encoding": "utf8",
+      "executable": true
+    },
+    {
+      "path": "autox/cgi-bin/reboot.cgi",
+      "sha256": "d48f7bf53f2347464f6599999d8354a0670d995ddf0200def4be74957f96ee82",
+      "bytes": 682,
+      "encoding": "utf8",
+      "executable": true
+    },
+    {
+      "path": "autox/cgi-bin/reinstall.cgi",
+      "sha256": "fa4606d9f2fc8db276ff9c4be465e9f47a6c12300241e50e279820822b937e35",
+      "bytes": 3219,
+      "encoding": "utf8",
+      "executable": true
+    },
+    {
+      "path": "autox/cgi-bin/save_log.cgi",
+      "sha256": "9d721d36739c691e5a30780da08865d450f6d5d617358742c43c50e26bf5f220",
+      "bytes": 567,
+      "encoding": "utf8",
+      "executable": true
+    },
+    {
+      "path": "autox/cgi-bin/status.cgi",
+      "sha256": "bb9f60a253e23d04ac9328ad87619b246791ce4fb8eee4a1c5d8a6c67d55530c",
+      "bytes": 151,
+      "encoding": "utf8",
+      "executable": true
+    },
+    {
+      "path": "autox/cgi-bin/tweak_status.cgi",
+      "sha256": "213c5ba01512c75bbe281d23f97ad64c05658df1fd26da27799bc3ca44f1a336",
+      "bytes": 144,
+      "encoding": "utf8",
+      "executable": true
+    },
+    {
+      "path": "autox/cgi-bin/tweak_toggle.cgi",
+      "sha256": "32ec787795466473c46655c56e25c5e231457ee49b02134736f479f3f749c41f",
+      "bytes": 144,
+      "encoding": "utf8",
+      "executable": true
+    },
+    {
+      "path": "autox/cgi-bin/uninstall_status.cgi",
+      "sha256": "11c940192d1adddd7999d534eb4802771878b911b8073173a86e3883d047d2b9",
+      "bytes": 435,
+      "encoding": "utf8",
+      "executable": true
+    },
+    {
+      "path": "autox/cgi-bin/uninstall.cgi",
+      "sha256": "04b97ab52782d0aebe481fc6cea905e5eb5d931e7c04942b8869dd9820df7b60",
+      "bytes": 2610,
+      "encoding": "utf8",
+      "executable": true
+    },
+    {
+      "path": "autox/data/certs/github.pem",
+      "sha256": "5540d294edaab106f488dd52e9daa66c385a702862fba893a953c0ba672558f3",
+      "bytes": 1224,
+      "encoding": "utf8",
+      "executable": false
+    },
+    {
+      "path": "autox/data/wifi.conf",
+      "sha256": "b6c9bf3f5ddb22ffef26032c207ffd060a85a913e66a3e978aeabda52ee6d8a5",
+      "bytes": 2076,
+      "encoding": "utf8",
+      "executable": false
+    },
+    {
+      "path": "autox/index.html",
+      "sha256": "b716cd776e77fe3fdef615b5f79d5dda8773c89c190e7d70f282a2b76ecbbbcf",
+      "bytes": 175736,
+      "encoding": "utf8",
+      "executable": false
+    },
+    {
+      "path": "autox/js/button.js",
+      "sha256": "818a61267c80e7165fbaf15fada1a055a9e708cae7e0a9949bd546b0749b0f24",
+      "bytes": 13218,
+      "encoding": "utf8",
+      "executable": false
+    },
+    {
+      "path": "autox/js/core.js",
+      "sha256": "e293f7f30220fdd1739844c080c52f7ad7503a96b3ec19676b378856649034b5",
+      "bytes": 7328,
+      "encoding": "utf8",
+      "executable": false
+    },
+    {
+      "path": "autox/js/modal.js",
+      "sha256": "cf17ffe05f3d05ea3caea97e28f6f5496f8fbfa63a5e13a1f6cdf91d9d16a543",
+      "bytes": 925,
+      "encoding": "utf8",
+      "executable": false
+    },
+    {
+      "path": "autox/js/plugin_handler.js",
+      "sha256": "799df1b33e12c8547b7dea3ed264eb35a893a48019bbcc29f4056f834d4ab2f0",
+      "bytes": 53664,
+      "encoding": "utf8",
+      "executable": false
+    },
+    {
+      "path": "autox/js/scroll.js",
+      "sha256": "cc104db4358d97058267c7cd29e5a88ca839dbf574557b8d8b382a99f8382adf",
+      "bytes": 6049,
+      "encoding": "utf8",
+      "executable": false
+    },
+    {
+      "path": "autox/js/version.js",
+      "sha256": "9a2a0097547851c6d74ad1d657071c5e6f689d7f5cb7f236c4ac422421a23731",
+      "bytes": 38,
+      "encoding": "utf8",
+      "executable": false
+    },
+    {
+      "path": "autox/lib/autox_lib.sh",
+      "sha256": "7373946e3d9895b2447404b0197c43e023036d4bd2559303b186535437180f70",
+      "bytes": 5863,
+      "encoding": "utf8",
+      "executable": true
+    },
+    {
+      "path": "autox/plugins.js",
+      "sha256": "09160dd2974824cbcbbb30cc5d4df639e6e38d5448d64cf7c7f5b54314031db2",
+      "bytes": 1495,
+      "encoding": "utf8",
+      "executable": false
+    },
+    {
+      "path": "autox/plugins.json",
+      "sha256": "411d9d62d9ce50767a126ee9290f2faa7fe3413f25dc1f9ab30a553b1bf24232",
+      "bytes": 2061,
+      "encoding": "utf8",
+      "executable": false
+    },
+    {
+      "path": "autox/plugins/autox_aamod.sh",
+      "sha256": "2e7f3f9d11ad4c75b5783c496999a33f0fa8322ae7c7f6f8479973502a859e3d",
+      "bytes": 26244,
+      "encoding": "utf8",
+      "executable": true
+    },
+    {
+      "path": "autox/plugins/autox_drive.sh",
+      "sha256": "ee5acf96b9b77b8bfe8010d687eee21c87d88b272b54957eb2f7e53842f08498",
+      "bytes": 20395,
+      "encoding": "utf8",
+      "executable": true
+    },
+    {
+      "path": "autox/plugins/autox_plugin_handler.sh",
+      "sha256": "87c3196b9f8502f83b47fe20b01b89b59a9c9b7f9259b26b389064ed0504c6a7",
+      "bytes": 36687,
+      "encoding": "utf8",
+      "executable": true
+    },
+    {
+      "path": "autox/plugins/autox_recovery.sh",
+      "sha256": "80f2c68387b020b64ec2fcd6c96f407d4a845e7e95ac3c16cefbe5fd0a9213b5",
+      "bytes": 22883,
+      "encoding": "utf8",
+      "executable": true
+    },
+    {
+      "path": "autox/plugins/autox_wifi.zip",
+      "sha256": "a41b38304a9e236abdf0fe6ab56033e7a5f2f465eec6e40a7e5d64cdd4e0afa8",
+      "bytes": 75619,
+      "encoding": "base64",
+      "executable": false
+    },
+    {
+      "path": "autox/plugins/oem-aa-mod/aap_system_attributes_UCP.xml",
+      "sha256": "56bcff198fb0a21862793013679b187eef0c8da831134c0cf519632b78a927c2",
+      "bytes": 4025,
+      "encoding": "utf8",
+      "executable": false
+    },
+    {
+      "path": "autox/plugins/oem-aa-mod/aap_system_attributes.xml",
+      "sha256": "a4774f19940cd1c2afbaad72a9bf0c4dd7a992793d1dfed02509dcf1e93ed023",
+      "bytes": 4035,
+      "encoding": "utf8",
+      "executable": false
+    },
+    {
+      "path": "autox/plugins/oem-aa-mod/libpatch-aap_service.so",
+      "sha256": "b3a63c334d90be2810e2f22289e91eb71fab94de283edb4e504e00ceac656556",
+      "bytes": 19159,
+      "encoding": "base64",
+      "executable": false
+    },
+    {
+      "path": "autox/plugins/oem-aa-mod/libpatch-blmjciaapa.so",
+      "sha256": "a6b87f72ae31429cebe14eea5c6d3a4a2749d4ea643a8c73303b3437533ad5b5",
+      "bytes": 100759,
+      "encoding": "base64",
+      "executable": false
+    },
+    {
+      "path": "autox/plugins/oem-aa-mod/libpatch-svcjcinavi.so",
+      "sha256": "01f3939c764f6fb411b0898e77e88ffefb351404c81179070b2691f5406f9b56",
+      "bytes": 13387,
+      "encoding": "base64",
+      "executable": false
+    },
+    {
+      "path": "autox/plugins/oem-aa-mod/libpatch.conf",
+      "sha256": "6b32397273f6e445fd8470643cb9b99d4f792f755b89780b3f73af2f1d835582",
+      "bytes": 6875,
+      "encoding": "utf8",
+      "executable": false
+    },
+    {
+      "path": "autox/plugins/oem-aa-mod/VERSION.json",
+      "sha256": "abb74d236072039d6c2f5d1240d797a52f0504fd341ea1aaa23e9eaab4ea0c5f",
+      "bytes": 1104,
+      "encoding": "utf8",
+      "executable": false
+    },
+    {
+      "path": "autox/plugins/ui/drive.js",
+      "sha256": "11ee1f03332015c91d1c77bd1ebc9ecc3928622de12b2e9d7e5c7d0a12c91c86",
+      "bytes": 23507,
+      "encoding": "utf8",
+      "executable": false
+    },
+    {
+      "path": "autox/plugins/ui/recovery.js",
+      "sha256": "b5f932790f2697f3aec270225039ad4a3a834913f8366a00132520e213d0c939",
+      "bytes": 12205,
+      "encoding": "utf8",
+      "executable": false
+    },
+    {
+      "path": "autox/server.lua",
+      "sha256": "6adf8a940e90a1df3b2ddea91e516cb16d33889c453896206af7af67197bfc2a",
+      "bytes": 8659,
+      "encoding": "utf8",
+      "executable": true
+    },
+    {
+      "path": "autox/VERSION",
+      "sha256": "a15d954370579b408b0955f4da671072ba07ff772720cf8a2ef0a6301347bee9",
+      "bytes": 5,
+      "encoding": "utf8",
+      "executable": false
+    },
+    {
+      "path": "jci-autoupdate",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "encoding": "utf8",
+      "executable": false
+    }
+  ]
+}
