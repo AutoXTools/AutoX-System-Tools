@@ -1,1 +1,1 @@
-window.AUTOX_SYSTEM_VERSION = '0.24';
+window.AUTOX_SYSTEM_VERSION = '0.25';

@@ -853,9 +853,13 @@
       return '';
     }
 
-    var sysBranch = (handlerState.environment === 'nonprod') ? 'PreRelease-Branch' : 'Release-Branch';
     var ota = handlerState.systemOta;
-    var localSysVer = normalizeVersionStr(window.AUTOX_SYSTEM_VERSION || '0.24');
+    if (!ota || ota.status !== 'READY') {
+      return '';
+    }
+
+    var sysBranch = (handlerState.environment === 'nonprod') ? 'PreRelease-Branch' : 'Release-Branch';
+    var localSysVer = normalizeVersionStr(ota.installed_version || window.AUTOX_SYSTEM_VERSION);
 
     var html = '<div id="ph-system-ota-card" class="ph-card" style="border: 1px solid #38BDF8; background: rgba(12, 74, 110, 0.18);">';
     html += '  <table style="width: 100%; border-collapse: collapse;"><tr>';
@@ -865,27 +869,19 @@
     html += '        <span class="plugin-version-tag">v' + localSysVer + '</span>';
     html += '        <span style="display:inline-block;font-size:10px;font-weight:bold;color:#38BDF8;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.45);border-radius:3px;padding:1px 5px;margin-left:6px;vertical-align:middle;">SYSTEM</span>';
 
-    if (ota && ota.status === 'READY') {
-      var availVer = normalizeVersionStr(ota.available_version || '');
-      var sizeLabel = formatSystemBytes(ota.zip_bytes);
-      html += '        <span class="ph-size" style="display: inline-block; font-size: 13px; font-weight: bold; color: #00FF66; margin-left: 8px; vertical-align: baseline;">' +
-              (ota.update_available ? ('NEW v' + availVer) : ('UP TO DATE v' + availVer)) +
-              (sizeLabel ? (' &bull; ' + sizeLabel) : '') + '</span>';
-    }
+    var availVer = normalizeVersionStr(ota.available_version || '');
+    var sizeLabel = formatSystemBytes(ota.zip_bytes);
+    html += '        <span class="ph-size" style="display: inline-block; font-size: 13px; font-weight: bold; color: #00FF66; margin-left: 8px; vertical-align: baseline;">' +
+            (ota.update_available ? ('NEW v' + availVer) : ('UP TO DATE v' + availVer)) +
+            (sizeLabel ? (' &bull; ' + sizeLabel) : '') + '</span>';
     html += '      </div>';
 
     if (handlerState.systemOtaError) {
       html += '      <div class="ph-subtitle" style="color: #FF8080;">' + handlerState.systemOtaError + '</div>';
-    } else if (handlerState.systemOtaLoading) {
-      html += '      <div class="ph-subtitle">Checking ' + sysBranch + ' for verified AutoX System Tools ZIP &amp; MD5...</div>';
-    } else if (ota && ota.status === 'READY') {
+    } else {
       var md5Text = ota.zip_md5 || 'n/a';
       html += '      <div class="ph-subtitle">' + (ota.notes ? ota.notes + ' &bull; ' : '') +
-              '<span style="font-family: monospace; color: #00FF66;">MD5: ' + md5Text + '</span></div>';
-    } else if (ota && ota.message) {
-      html += '      <div class="ph-subtitle" style="color: #FBBF24;">' + ota.message + '</div>';
-    } else {
-      html += '      <div class="ph-subtitle">Direct Wi-Fi OTA package (' + sysBranch + ') with strict md5sum verification.</div>';
+              '<span style="font-family: monospace; color: #00FF66;">MD5: ' + md5Text + '</span> (' + sysBranch + ')</div>';
     }
 
     html += '    </td>';
@@ -893,16 +889,10 @@
 
     if (handlerState.systemOtaBusy) {
       html += '      <button id="ph-btn-sys-ota" class="ph-btn-action busy" disabled>' + buildSpinnerHtml('sys_ota') + 'Verifying MD5...</button>';
-    } else if (handlerState.systemOtaLoading) {
-      html += '      <button id="ph-btn-sys-ota" class="ph-btn-action busy" disabled>Checking...</button>';
-    } else if (ota && ota.status === 'READY') {
-      if (ota.update_available) {
-        html += '      <button id="ph-btn-sys-ota" class="ph-btn-action download" onclick="window.startSystemOtaUpdate()" style="background: #0284C7; border-color: #38BDF8; color: #FFFFFF;">Update v' + normalizeVersionStr(ota.available_version) + '</button>';
-      } else {
-        html += '      <button id="ph-btn-sys-ota" class="ph-btn-action installed" onclick="window.startSystemOtaUpdate()">Reinstall v' + normalizeVersionStr(ota.available_version) + '</button>';
-      }
+    } else if (ota.update_available) {
+      html += '      <button id="ph-btn-sys-ota" class="ph-btn-action download" onclick="window.startSystemOtaUpdate()" style="background: #0284C7; border-color: #38BDF8; color: #FFFFFF;">Update v' + availVer + '</button>';
     } else {
-      html += '      <button id="ph-btn-sys-ota" class="ph-btn-action" onclick="window.checkSystemOtaUpdate()" style="background: #1F222C; border-color: #3A3E4A; color: #D1D5DB;">Check OTA</button>';
+      html += '      <button id="ph-btn-sys-ota" class="ph-btn-action installed" onclick="window.startSystemOtaUpdate()">Reinstall v' + availVer + '</button>';
     }
 
     html += '    </td>';

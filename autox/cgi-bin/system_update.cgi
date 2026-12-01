@@ -137,8 +137,12 @@ https_get_strict() {
 
     if [ "$HTTPS_HTTP_CODE" != "200" ]; then
         if [ -n "$_HG_ERR_OUT" ]; then
-            _ERR_TXT=$(head -n 2 "$_TMP_ERR" 2>/dev/null | tr '\r\n' '  ')
-            echo "HTTP ${HTTPS_HTTP_CODE:-0} ${_ERR_TXT}" > "$_HG_ERR_OUT" 2>/dev/null
+            if [ -n "$HTTPS_HTTP_CODE" ]; then
+                echo "HTTP ${HTTPS_HTTP_CODE}" > "$_HG_ERR_OUT" 2>/dev/null
+            else
+                _ERR_TXT=$(head -n 2 "$_TMP_ERR" 2>/dev/null | tr '\r\n' '  ')
+                echo "TLS ${_ERR_TXT:-Connection failed}" > "$_HG_ERR_OUT" 2>/dev/null
+            fi
         fi
         rm -f "$_TMP_RAW" "$_TMP_ERR" 2>/dev/null
         return 1
