@@ -10,6 +10,7 @@ export PATH
 AUTOX_DIR="/tmp/mnt/data_persist/autox"
 PLUGINS_DIR="$AUTOX_DIR/plugins"
 ENABLED_DIR="$PLUGINS_DIR/enabled"
+PRERELEASE_DIR="$PLUGINS_DIR/prerelease"
 LOG_DIR="$AUTOX_DIR/logs"
 
 # Helper to find a plugin script by ID inside the authoritative directory
@@ -512,6 +513,9 @@ for p in "$PLUGINS_DIR"/*.sh; do
             continue
         fi
         SEEN_IDS="$SEEN_IDS $_ID "
+        if [ -f "$PRERELEASE_DIR/$_ID" ]; then
+            _META=$(echo "$_META" | tr -d '\r\n' | sed 's/}[[:space:]]*$/,"prerelease":true}/')
+        fi
         [ $FIRST -eq 0 ] && echo -n ","
         FIRST=0
         echo -n "$_META"

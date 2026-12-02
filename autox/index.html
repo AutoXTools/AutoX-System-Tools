@@ -329,7 +329,11 @@
       font-size: 17px;
       color: #8E95AC;
     }
+    .ph-size {
+      font-family: 'AutoXFont', 'Tipperary', Arial, sans-serif;
+    }
     .ph-btn-action {
+      font-family: 'AutoXFont', 'Tipperary', Arial, sans-serif;
       height: 38px;
       line-height: 36px;
       padding: 0 12px;
@@ -606,6 +610,21 @@
       transition: width 2s linear;
       -webkit-transition: width 2s linear;
       -o-transition: width 2s linear;
+    }
+    .plugin-pr-badge {
+      position: absolute;
+      top: 3px;
+      right: 6px;
+      font-size: 9px;
+      font-weight: bold;
+      line-height: 1;
+      letter-spacing: 0.4px;
+      color: #FACC15;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.65);
+      border-radius: 3px;
+      padding: 1px 4px;
+      pointer-events: none;
     }
     .status-light, .card-led {
       position: absolute;
@@ -3783,6 +3802,16 @@
             } else if (!mpLong && existingBar && existingBar.parentNode) {
               existingBar.parentNode.removeChild(existingBar);
             }
+            var mpPr = (mp.prerelease === true || mp.prerelease === "true");
+            var existingPr = cardEl.querySelector ? cardEl.querySelector(".plugin-pr-badge") : null;
+            if (mpPr && !existingPr) {
+              var prEl = document.createElement("div");
+              prEl.className = "plugin-pr-badge";
+              prEl.textContent = "PR";
+              cardEl.appendChild(prEl);
+            } else if (!mpPr && existingPr && existingPr.parentNode) {
+              existingPr.parentNode.removeChild(existingPr);
+            }
           }
         }
         return;
@@ -3800,10 +3829,13 @@
         var marginStyle = isOddCol ? "margin-right: 2.2%;" : "margin-right: 0;";
         var subSafe = (p.subtitle || "").replace(/"/g, "&quot;");
         var isLongPress = (p.long_press === true || p.long_press === "true");
+        var isPrerelease = (p.prerelease === true || p.prerelease === "true");
         var holdHintHtml = isLongPress ? '<div class="plugin-hold-hint">Press 2 Sec</div>' : '';
         var holdBarHtml = isLongPress ? '<div class="plugin-hold-bar"></div>' : '';
+        var prBadgeHtml = isPrerelease ? '<div class="plugin-pr-badge">PR</div>' : '';
         
         html += '<div class="plugin-button' + activeClass + '" id="plugin-' + p.id + '" data-plugin-id="' + escapeHtml(p.id) + '" data-long-press="' + (isLongPress ? 'true' : 'false') + '" style="' + marginStyle + '" onclick="toggleTweak(\'' + p.id + '\')">' +
+          prBadgeHtml +
           '<div class="plugin-content">' +
             '<div class="plugin-title">' + formatPluginTitle(p.title || p.id, p.version) + '</div>' +
             '<div class="plugin-desc" id="desc-' + p.id + '" data-subtitle="' + subSafe + '">' + (p.subtitle || "") + '</div>' +

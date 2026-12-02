@@ -112,7 +112,7 @@ fi
 
 # Global CLI argument scanner for Silent Mode & Actions
 SILENT_MODE=0
-[ "$AUTOX_REINSTALL_SOURCE" = "Web GUI" ] && SILENT_MODE=1
+[ "$AUTOX_REINSTALL_SOURCE" = "Web GUI" ] || [ "$AUTOX_REINSTALL_SOURCE" = "Wi-Fi OTA" ] && SILENT_MODE=1
 [ "$AUTOX_SILENT_MODE" = "1" ] && SILENT_MODE=1
 CLI_ACTION=""
 
@@ -236,7 +236,7 @@ case "$_STDOUT_TARGET" in
         exec >>/tmp/autox_reinstall.log 2>&1
         ;;
     *)
-        if [ "$AUTOX_REINSTALL_SOURCE" = "Web GUI" ] && [ ! -t 1 ]; then
+        if { [ "$AUTOX_REINSTALL_SOURCE" = "Web GUI" ] || [ "$AUTOX_REINSTALL_SOURCE" = "Wi-Fi OTA" ]; } && [ ! -t 1 ]; then
             exec >>/tmp/autox_reinstall.log 2>&1
         fi
         ;;
@@ -332,8 +332,8 @@ show_info() {
     log_install "[$title] $text"
     echo "[$title] $text"
 
-    # In silent mode, bypass all screen dialog popups
-    if [ "$SILENT_MODE" = "1" ] || [ "$AUTOX_REINSTALL_SOURCE" = "Web GUI" ] || [ "$AUTOX_SILENT_MODE" = "1" ]; then
+    # In silent mode or Web GUI / Wi-Fi OTA mode, bypass all screen dialog popups
+    if [ "$SILENT_MODE" = "1" ] || [ "$AUTOX_REINSTALL_SOURCE" = "Web GUI" ] || [ "$AUTOX_REINSTALL_SOURCE" = "Wi-Fi OTA" ] || [ "$AUTOX_SILENT_MODE" = "1" ]; then
         return 0
     fi
 
@@ -345,8 +345,8 @@ show_info() {
 }
 
 show_silent_reinstall_dialog() {
-    # If invoked from Web GUI, Opera 12 DOM renders live telemetry, so skip native dialog
-    if [ "$AUTOX_REINSTALL_SOURCE" = "Web GUI" ]; then
+    # If invoked from Web GUI or Wi-Fi OTA, Opera 12 DOM renders live telemetry, so skip native dialog
+    if [ "$AUTOX_REINSTALL_SOURCE" = "Web GUI" ] || [ "$AUTOX_REINSTALL_SOURCE" = "Wi-Fi OTA" ]; then
         return 0
     fi
 
@@ -368,8 +368,8 @@ ask_question() {
     ok_label="${3:-OK}"
     cancel_label="${4:-Cancel}"
 
-    # In silent mode, automatically assume "No / Cancel / Skip" (return 1)
-    if [ "$SILENT_MODE" = "1" ] || [ "$AUTOX_REINSTALL_SOURCE" = "Web GUI" ] || [ "$AUTOX_SILENT_MODE" = "1" ]; then
+    # In silent mode or Web GUI / Wi-Fi OTA mode, automatically assume "No / Cancel / Skip" (return 1)
+    if [ "$SILENT_MODE" = "1" ] || [ "$AUTOX_REINSTALL_SOURCE" = "Web GUI" ] || [ "$AUTOX_REINSTALL_SOURCE" = "Wi-Fi OTA" ] || [ "$AUTOX_SILENT_MODE" = "1" ]; then
         echo "[$title] $text (Silent mode: auto-skipping dialog)"
         return 1
     fi
@@ -479,11 +479,16 @@ esac
 # --------------------------------------------------------------------------
 cmu_remount_rw
 
-USB_MOUNT_POINT=$(df "$AUTOX_SCRIPT_DIR" 2>/dev/null | tail -n 1 | awk '{print $NF}')
-if [ -n "$USB_MOUNT_POINT" ]; then
-    mount -o remount,rw "$USB_MOUNT_POINT" 2>/dev/null
-    mount -o remount,rw,umask=000 "$USB_MOUNT_POINT" 2>/dev/null
-fi
+case "$AUTOX_SCRIPT_DIR" in
+    /tmp/autox_sys_ota*) ;;
+    *)
+        USB_MOUNT_POINT=$(df "$AUTOX_SCRIPT_DIR" 2>/dev/null | tail -n 1 | awk '{print $NF}')
+        if [ -n "$USB_MOUNT_POINT" ]; then
+            mount -o remount,rw "$USB_MOUNT_POINT" 2>/dev/null
+            mount -o remount,rw,umask=000 "$USB_MOUNT_POINT" 2>/dev/null
+        fi
+        ;;
+esac
 
 SYSTEM_JS="/jci/gui/apps/system/js/systemApp.js"
 STAGE_1="/jci/scripts/stage_1.sh"
@@ -527,9 +532,9 @@ elif [ "$1" = "test" ] || [ "$1" = "verify" ] || [ "$1" = "--test" ] || [ "$1" =
         echo "[ERROR] test_verify.sh not found."
         exit 1
     fi
-elif [ "$CLI_ACTION" = "install" ] || [ "$1" = "install" ] || [ "$1" = "reinstall" ] || [ "$1" = "--install" ] || [ "$SILENT_MODE" -eq 1 ] || [ "$AUTOX_REINSTALL_SOURCE" = "Web GUI" ] || [ "$AUTOX_SILENT_MODE" = "1" ]; then
+elif [ "$CLI_ACTION" = "install" ] || [ "$1" = "install" ] || [ "$1" = "reinstall" ] || [ "$1" = "--install" ] || [ "$SILENT_MODE" -eq 1 ] || [ "$AUTOX_REINSTALL_SOURCE" = "Web GUI" ] || [ "$AUTOX_REINSTALL_SOURCE" = "Wi-Fi OTA" ] || [ "$AUTOX_SILENT_MODE" = "1" ]; then
     DO_INSTALL=1
-    if [ "$SILENT_MODE" -eq 1 ] && [ "$AUTOX_REINSTALL_SOURCE" != "Web GUI" ]; then
+    if [ "$SILENT_MODE" -eq 1 ] && [ "$AUTOX_REINSTALL_SOURCE" != "Web GUI" ] && [ "$AUTOX_REINSTALL_SOURCE" != "Wi-Fi OTA" ]; then
         show_silent_reinstall_dialog
     fi
 elif [ "$IS_INSTALLED" -eq 1 ]; then
@@ -1342,6 +1347,8 @@ elif [ "$DO_INSTALL" -eq 1 ]; then
             plugin_exec="/tmp/mnt/data_persist/autox/plugins/$_copied_sh"
             if [ -f "$plugin_exec" ]; then
                 PLUGIN_NAME=$(basename "$plugin_exec" .sh)
+                _PR_ID=$(echo "$PLUGIN_NAME" | sed 's/^autox_//' | tr '[:upper:]' '[:lower:]')
+                rm -f "/tmp/mnt/data_persist/autox/plugins/prerelease/$_PR_ID" 2>/dev/null
                 log_install "--> [PLUGIN RUNNER] Initializing core script: $PLUGIN_NAME..."
                 /bin/sh "$plugin_exec" install --silent >/dev/null 2>&1 || /bin/sh "$plugin_exec" install >/dev/null 2>&1
                 cmu_remount_rw 2>/dev/null

@@ -858,8 +858,9 @@
       return '';
     }
 
-    var sysBranch = (handlerState.environment === 'nonprod') ? 'PreRelease-Branch' : 'Release-Branch';
     var localSysVer = normalizeVersionStr(ota.installed_version || window.AUTOX_SYSTEM_VERSION);
+    var availVer = normalizeVersionStr(ota.available_version || '');
+    var sizeLabel = formatSystemBytes(ota.zip_bytes);
 
     var html = '<div id="ph-system-ota-card" class="ph-card" style="border: 1px solid #38BDF8; background: rgba(12, 74, 110, 0.18);">';
     html += '  <table style="width: 100%; border-collapse: collapse;"><tr>';
@@ -868,24 +869,19 @@
     html += '        <span class="ph-title" style="color: #38BDF8;">AutoX System Tools OTA</span>';
     html += '        <span class="plugin-version-tag">v' + localSysVer + '</span>';
     html += '        <span style="display:inline-block;font-size:10px;font-weight:bold;color:#38BDF8;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.45);border-radius:3px;padding:1px 5px;margin-left:6px;vertical-align:middle;">SYSTEM</span>';
-
-    var availVer = normalizeVersionStr(ota.available_version || '');
-    var sizeLabel = formatSystemBytes(ota.zip_bytes);
-    html += '        <span class="ph-size" style="display: inline-block; font-size: 13px; font-weight: bold; color: #00FF66; margin-left: 8px; vertical-align: baseline;">' +
-            (ota.update_available ? ('NEW v' + availVer) : ('UP TO DATE v' + availVer)) +
-            (sizeLabel ? (' &bull; ' + sizeLabel) : '') + '</span>';
+    if (sizeLabel) {
+      html += '        <span class="ph-size" style="display: inline-block; font-size: 14px; font-weight: bold; color: #8E95AC; margin-left: 8px; vertical-align: baseline;">SIZE ' + sizeLabel + '</span>';
+    }
     html += '      </div>';
 
     if (handlerState.systemOtaError) {
       html += '      <div class="ph-subtitle" style="color: #FF8080;">' + handlerState.systemOtaError + '</div>';
     } else {
-      var md5Text = ota.zip_md5 || 'n/a';
-      html += '      <div class="ph-subtitle">' + (ota.notes ? ota.notes + ' &bull; ' : '') +
-              '<span style="font-family: monospace; color: #00FF66;">MD5: ' + md5Text + '</span> (' + sysBranch + ')</div>';
+      html += '      <div class="ph-subtitle">Core system tools OTA package <span class="ph-author" style="display: inline-block; font-size: 15px; color: #8E95AC; margin-left: 6px; white-space: nowrap;">by AutoX</span></div>';
     }
 
     html += '    </td>';
-    html += '    <td style="width: 225px; vertical-align: middle; text-align: right; white-space: nowrap;">';
+    html += '    <td style="width: 1%; vertical-align: middle; text-align: right; white-space: nowrap;">';
 
     if (handlerState.systemOtaBusy) {
       html += '      <button id="ph-btn-sys-ota" class="ph-btn-action busy" disabled>' + buildSpinnerHtml('sys_ota') + 'Verifying MD5...</button>';

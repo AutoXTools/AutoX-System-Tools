@@ -21,6 +21,7 @@ SHOW_IN_GUI="false"
 AUTOX_DIR="/tmp/mnt/data_persist/autox"
 PLUGINS_DIR="$AUTOX_DIR/plugins"
 ENABLED_DIR="$PLUGINS_DIR/enabled"
+PRERELEASE_DIR="$PLUGINS_DIR/prerelease"
 FLAG="$ENABLED_DIR/plugin_handler_enabled"
 LOG_DIR="$AUTOX_DIR/logs"
 RECOVERY_DIR="$AUTOX_DIR/recovery"
@@ -243,7 +244,8 @@ download_plugin() {
     mkdir -p /tmp/autox_downloads 2>/dev/null
     _DEST_ZIP="/tmp/autox_downloads/autox_${_TARGET_ID}.zip"
     _DEST_SH="/tmp/autox_downloads/autox_${_TARGET_ID}.sh"
-    rm -rf "$_DEST_ZIP" "$_DEST_SH" "/tmp/autox_downloads/extracted_${_TARGET_ID}" 2>/dev/null
+    _DEST_PR_FLAG="/tmp/autox_downloads/.autox_${_TARGET_ID}.prerelease"
+    rm -rf "$_DEST_ZIP" "$_DEST_SH" "$_DEST_PR_FLAG" "/tmp/autox_downloads/extracted_${_TARGET_ID}" 2>/dev/null
 
     _GH_HOST="raw.githubusercontent.com"
     _GH_REPO="AutoXTools/AutoX-System-Tools-Plugins"
@@ -288,12 +290,18 @@ download_plugin() {
     fi
 
     if [ "$_DL_SUCCESS" -eq 1 ] && [ -s "$_DEST_ZIP" ]; then
+        if [ "$_TARGET_BRANCH" = "Prerelease-Branch" ]; then
+            touch "$_DEST_PR_FLAG" 2>/dev/null
+        fi
         _SIZE=$(wc -c < "$_DEST_ZIP" 2>/dev/null || echo 0)
         log_event "[DOWNLOAD] Successfully staged autox_${_TARGET_ID}.zip ($_SIZE bytes) in /tmp"
         release_lock
         echo "{\"status\":\"DOWNLOADED\",\"plugin\":\"$_TARGET_ID\",\"type\":\"zip\",\"size\":$_SIZE,\"path\":\"$_DEST_ZIP\"}"
         return 0
     elif [ "$_DL_SUCCESS" -eq 2 ] && [ -s "$_DEST_SH" ]; then
+        if [ "$_TARGET_BRANCH" = "Prerelease-Branch" ]; then
+            touch "$_DEST_PR_FLAG" 2>/dev/null
+        fi
         sed -i 's/\r$//' "$_DEST_SH" 2>/dev/null
         chmod 755 "$_DEST_SH" 2>/dev/null
         _SIZE=$(wc -c < "$_DEST_SH" 2>/dev/null || echo 0)
@@ -370,6 +378,10 @@ rebuild_registry() {
             fi
             _SEEN_IDS="$_SEEN_IDS $_EXT_ID "
 
+            if [ -f "$PRERELEASE_DIR/$_EXT_ID" ]; then
+                _META=$(echo "$_META" | tr -d '\r\n' | sed 's/}[[:space:]]*$/,"prerelease":true}/')
+            fi
+
             if [ $_P_FIRST -eq 0 ]; then
                 echo "," >> "$_TMP_JSON"
                 echo "," >> "$_TMP_JS"
@@ -404,6 +416,7 @@ _deploy_zip_core() {
     _ZIP_SRC="$2"
     _SH_SRC="$3"
     _BATCH_MODE="$4"
+    _SOURCE_CHANNEL="$5"
     _EXTRACT_DIR="/tmp/autox_downloads/extracted_${_TARGET_ID}_$$"
     _TMP_B64_ZIP=""
     rm -rf "$_EXTRACT_DIR" 2>/dev/null
@@ -562,6 +575,13 @@ _deploy_zip_core() {
     echo "${_TS}|${_BATCH}|${_TARGET_ID}" >> "$HISTORY_LOG" 2>/dev/null
     rm -f "$ROLLBACK_SENTINEL" 2>/dev/null
 
+    if [ "$_SOURCE_CHANNEL" = "prerelease" ]; then
+        mkdir -p "$PRERELEASE_DIR" 2>/dev/null
+        touch "$PRERELEASE_DIR/${_TARGET_ID}" 2>/dev/null
+    else
+        rm -f "$PRERELEASE_DIR/${_TARGET_ID}" 2>/dev/null
+    fi
+
     if [ "$_BATCH_MODE" != "--batch" ]; then
         rebuild_registry
         mazda_watchdog_enable
@@ -586,13 +606,20 @@ deploy_plugin() {
 
     _ZIP_SRC="/tmp/autox_downloads/autox_${_TARGET_ID}.zip"
     _SH_SRC="/tmp/autox_downloads/autox_${_TARGET_ID}.sh"
+    _PR_FLAG="/tmp/autox_downloads/.autox_${_TARGET_ID}.prerelease"
 
     if [ ! -s "$_ZIP_SRC" ] && [ ! -s "$_SH_SRC" ]; then
         echo "{\"status\":\"ERROR\",\"message\":\"No staged package found in /tmp. Run download first.\"}"
         return 1
     fi
 
-    _deploy_zip_core "$_TARGET_ID" "$_ZIP_SRC" "$_SH_SRC" ""
+    _SRC_CHANNEL="release"
+    if [ -f "$_PR_FLAG" ]; then
+        _SRC_CHANNEL="prerelease"
+        rm -f "$_PR_FLAG" 2>/dev/null
+    fi
+
+    _deploy_zip_core "$_TARGET_ID" "$_ZIP_SRC" "$_SH_SRC" "" "$_SRC_CHANNEL"
 }
 
 # Install Packaged ZIP Directly from USB or Local Path (supports --batch for autoxrun.sh)
@@ -611,7 +638,7 @@ install_zip_package() {
         return 1
     fi
 
-    _deploy_zip_core "$_TARGET_ID" "$_ZIP_PATH" "" "$_MODE"
+    _deploy_zip_core "$_TARGET_ID" "$_ZIP_PATH" "" "$_MODE" "usb"
 }
 
 # Install Packaged ZIP from USB by canonical plugin ID (strictly scoped to /tmp/mnt/sd*/autox/plugins)
@@ -654,7 +681,7 @@ install_usb_plugin() {
         return 1
     fi
 
-    _deploy_zip_core "$_TARGET_ID" "$_ZIP_FOUND" "" "$_MODE"
+    _deploy_zip_core "$_TARGET_ID" "$_ZIP_FOUND" "" "$_MODE" "usb"
 }
 
 # On-Demand USB Packaged Plugin Scanner (reads manifest.json via unzip -p with zero NAND writes)
@@ -765,9 +792,9 @@ remove_plugin() {
         rm -f "$_TARGET_SH" 2>/dev/null
     fi
 
-    # Clean enabled flags and cached downloads
-    rm -f "$ENABLED_DIR/${_TARGET_ID}_enabled" "$ENABLED_DIR/$_TARGET_ID" 2>/dev/null
-    rm -f "/tmp/autox_downloads/autox_${_TARGET_ID}.sh" 2>/dev/null
+    # Clean enabled flags, prerelease markers, and cached downloads
+    rm -f "$ENABLED_DIR/${_TARGET_ID}_enabled" "$ENABLED_DIR/$_TARGET_ID" "$PRERELEASE_DIR/${_TARGET_ID}" 2>/dev/null
+    rm -f "/tmp/autox_downloads/autox_${_TARGET_ID}.sh" "/tmp/autox_downloads/.autox_${_TARGET_ID}.prerelease" 2>/dev/null
 
     # Prune from recovery rollback journal (install_history.log)
     if [ -f "$HISTORY_LOG" ]; then
