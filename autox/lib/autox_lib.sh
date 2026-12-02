@@ -118,26 +118,8 @@ log_event() {
 }
 
 # ------------------------------------------------------------------------------
-# 5. Surgical File Backup, Deploy, Replace & Restore Primitives
+# 5. Surgical File Deploy & Remove Primitives
 # ------------------------------------------------------------------------------
-autox_backup_file() {
-    _SRC="$1"
-    _ORG="${_SRC}.org"
-    if [ -f "$_SRC" ] && [ ! -f "$_ORG" ]; then
-        cp -p "$_SRC" "$_ORG" 2>/dev/null || cp "$_SRC" "$_ORG"
-        autox_log "${PLUGIN_ID:-${ID:-system}}" "[BACKUP] Backing up original file: $_SRC -> $_ORG"
-    fi
-}
-
-autox_restore_file() {
-    _SRC="$1"
-    _ORG="${_SRC}.org"
-    if [ -f "$_ORG" ]; then
-        mv -f "$_ORG" "$_SRC" 2>/dev/null || cp -f "$_ORG" "$_SRC"
-        autox_log "${PLUGIN_ID:-${ID:-system}}" "[RESTORE] Restoring original file: $_ORG -> $_SRC"
-    fi
-}
-
 autox_deploy_file() {
     _SRC="$1"
     _DEST="$2"
@@ -145,14 +127,6 @@ autox_deploy_file() {
     [ ! -d "$_DIR" ] && mkdir -p "$_DIR" 2>/dev/null
     cp -f "$_SRC" "$_DEST"
     autox_log "${PLUGIN_ID:-${ID:-system}}" "[FILE] Deployed file: $_DEST"
-}
-
-autox_replace_file() {
-    _SRC="$1"
-    _DEST="$2"
-    autox_backup_file "$_DEST"
-    cp -f "$_SRC" "$_DEST"
-    autox_log "${PLUGIN_ID:-${ID:-system}}" "[REPLACE] Replaced file: $_DEST"
 }
 
 autox_remove_file() {
@@ -164,9 +138,6 @@ autox_remove_file() {
 }
 
 # Compatibility aliases
-backup_file() { autox_backup_file "$1"; }
-restore_file() { autox_restore_file "$1"; }
 deploy_file() { autox_deploy_file "$1" "$2"; }
-replace_file() { autox_replace_file "$1" "$2"; }
 remove_file() { autox_remove_file "$1"; }
 

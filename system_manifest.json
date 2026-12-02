@@ -4,13 +4,13 @@
   "branch": "PreRelease-Branch",
   "version": "0.25",
   "commitNotes": "Unified autox/ USB layout & core system tools update",
-  "publishedAt": "2026-12-02T20:22:54.165Z",
+  "publishedAt": "2026-12-02T23:07:09.528Z",
   "fileCount": 46,
   "zip": {
     "filename": "autox_system_tools.zip",
-    "md5": "f3ea06c115990c682346e60687a5f91e",
-    "sha256": "29e902dcdc22805fb92376a9aea37ee8adf4f163a518be9e8848d0643a4e351e",
-    "bytes": 228261
+    "md5": "44d350bd6b1f32c1d4dc99c559a8922a",
+    "sha256": "38b8226cce7a8d5083851d7a15a0e871efd4b26dda55ca7d9a9e8e42e2a155b8",
+    "bytes": 227733
   },
   "files": [
     {
@@ -223,25 +223,25 @@
     },
     {
       "path": "autox/lib/autox_lib.sh",
-      "sha256": "7373946e3d9895b2447404b0197c43e023036d4bd2559303b186535437180f70",
-      "md5": "8a8809e4e1ecb4e1e8c7eb2120e19fb4",
-      "bytes": 5863,
+      "sha256": "13790eeeacc516e5cce24adf22127efa0e827db9de598249a93d5c0d19d4f535",
+      "md5": "6ce889fe4482e7e07c60f2a2f3cdf48a",
+      "bytes": 4973,
       "encoding": "utf8",
       "executable": true
     },
     {
       "path": "autox/plugins.js",
-      "sha256": "d95c02719cf0be8611ba2135a354321091130b7136386a1cb283359e56607bb1",
-      "md5": "cb52673d9502afc4b6b21488fffcd2a2",
-      "bytes": 1525,
+      "sha256": "09160dd2974824cbcbbb30cc5d4df639e6e38d5448d64cf7c7f5b54314031db2",
+      "md5": "58eb9eb20703ff90dc07cfc34748524e",
+      "bytes": 1495,
       "encoding": "utf8",
       "executable": false
     },
     {
       "path": "autox/plugins.json",
-      "sha256": "8618e073890d299eae47c6910077ce9f344cda5364a2a3a7f6e5242c309c8359",
-      "md5": "a4f692ab98628ec1df4f78ac0e7da022",
-      "bytes": 1816,
+      "sha256": "5aab4c2ea16e9c197236edbc16e923012ff719ad350950cf29536b36665f510c",
+      "md5": "fc3faf1e9d3194de3d1d13eecd58aa23",
+      "bytes": 1784,
       "encoding": "utf8",
       "executable": false
     },
@@ -279,9 +279,9 @@
     },
     {
       "path": "autox/plugins/autox_wifi.zip",
-      "sha256": "5f830efe76d6c42890770fd5546f5ccd14d94eb6efffb2f1cf28518112a72b3c",
-      "md5": "69330fec4d2d1defcb13ae41548143ff",
-      "bytes": 78036,
+      "sha256": "a41b38304a9e236abdf0fe6ab56033e7a5f2f465eec6e40a7e5d64cdd4e0afa8",
+      "md5": "9fa2facc8d308f4a42474619c44ccdc0",
+      "bytes": 75619,
       "encoding": "base64",
       "executable": false
     },
