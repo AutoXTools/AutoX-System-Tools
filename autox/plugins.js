@@ -16,10 +16,11 @@ window.AUTOX_PLUGINS = [
     "subtitle": "Quick press enable / disable, hold to configure",
     "category": "core",
     "order": 1,
-    "version": "0.16",
+    "version": "0.17",
     "status": "DISABLED",
     "show_in_gui": true,
-    "long_press": true
+    "long_press": true,
+    "reboot_required": false
   },
   {
     "id": "recovery",
