@@ -25,6 +25,7 @@
     isChecking: false,
     environment: 'prod', // 'prod', 'nonprod', 'usb', or 'installed'
     targetBranch: 'Release-Branch',
+    activeCategoryTab: '',
     interfaceName: 'wlan0',
     ipAddress: '',
     targetGateway: '',
@@ -37,6 +38,124 @@
     systemOtaLoading: false,
     systemOtaBusy: false,
     systemOtaError: ''
+  };
+
+  var OTA_CATEGORY_PRIORITY = {
+    core: 1,
+    access: 2,
+    trim: 3,
+    app: 4
+  };
+
+  function escapeOtaHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function formatOtaCategoryLabel(cat) {
+    if (!cat) return 'Other';
+    var lower = String(cat).toLowerCase();
+    return lower.charAt(0).toUpperCase() + lower.slice(1);
+  }
+
+  function hideOtaCategoryTabs() {
+    var tabsEl = document.getElementById('ph-category-tabs');
+    if (tabsEl) {
+      tabsEl.style.display = 'none';
+      tabsEl.innerHTML = '';
+    }
+    var scrollEl = document.getElementById('ph-catalog-scroll');
+    if (scrollEl) {
+      scrollEl.style.height = '370px';
+    }
+  }
+
+  function updateOtaCategoryTabs(packages, hasSystemOta) {
+    if (handlerState.environment === 'usb') {
+      hideOtaCategoryTabs();
+      return '';
+    }
+
+    var arr = packages || [];
+    var categoryCounts = {};
+    var i, p, catKey;
+    for (i = 0; i < arr.length; i++) {
+      p = arr[i];
+      if (!p || !p.id) continue;
+      catKey = String(p.category || 'access').toLowerCase();
+      categoryCounts[catKey] = (categoryCounts[catKey] || 0) + 1;
+    }
+
+    if (hasSystemOta) {
+      categoryCounts.core = (categoryCounts.core || 0) + 1;
+    }
+
+    var populatedCategories = [];
+    for (var cName in categoryCounts) {
+      if (categoryCounts.hasOwnProperty(cName) && categoryCounts[cName] > 0) {
+        populatedCategories.push(cName);
+      }
+    }
+
+    if (populatedCategories.length === 0) {
+      hideOtaCategoryTabs();
+      return '';
+    }
+
+    populatedCategories.sort(function(a, b) {
+      var pa = OTA_CATEGORY_PRIORITY.hasOwnProperty(a) ? OTA_CATEGORY_PRIORITY[a] : 99;
+      var pb = OTA_CATEGORY_PRIORITY.hasOwnProperty(b) ? OTA_CATEGORY_PRIORITY[b] : 99;
+      if (pa !== pb) return pa - pb;
+      return a < b ? -1 : (a > b ? 1 : 0);
+    });
+
+    var effectiveTab = '';
+    if (handlerState.activeCategoryTab && categoryCounts[handlerState.activeCategoryTab] > 0) {
+      effectiveTab = handlerState.activeCategoryTab;
+    } else {
+      effectiveTab = populatedCategories[0];
+      handlerState.activeCategoryTab = effectiveTab;
+    }
+
+    var tabsEl = document.getElementById('ph-category-tabs');
+    if (tabsEl) {
+      var channelLabel = 'Release-Branch';
+      if (handlerState.environment === 'nonprod') {
+        channelLabel = 'Prerelease-Branch';
+      } else if (handlerState.environment === 'installed') {
+        channelLabel = 'CMU Installed';
+      }
+
+      var html = '<span class="ph-tabs-channel-tag">' + escapeOtaHtml(channelLabel) + '</span>';
+      for (i = 0; i < populatedCategories.length; i++) {
+        var pc = populatedCategories[i];
+        var cls = (effectiveTab === pc) ? 'plugin-cat-tab active' : 'plugin-cat-tab';
+        html += '<button type="button" class="' + cls + '" onclick="window.setOtaCategoryTab(\'' + escapeOtaHtml(pc) + '\')">' +
+          escapeOtaHtml(formatOtaCategoryLabel(pc)) + ' (' + categoryCounts[pc] + ')</button>';
+      }
+      tabsEl.innerHTML = html;
+      tabsEl.style.display = 'block';
+    }
+
+    var scrollEl = document.getElementById('ph-catalog-scroll');
+    if (scrollEl) {
+      scrollEl.style.height = '334px';
+    }
+
+    return effectiveTab;
+  }
+
+  window.setOtaCategoryTab = function(catKey) {
+    handlerState.activeCategoryTab = catKey || '';
+    var scrollEl = document.getElementById('ph-catalog-scroll');
+    if (scrollEl) {
+      scrollEl.scrollTop = 0;
+    }
+    renderCatalog(handlerState.catalog || []);
   };
 
   var busyAnimTimer = null;
@@ -203,8 +322,10 @@
     }
 
     handlerState.catalog = [];
+    handlerState.activeCategoryTab = '';
     handlerState.systemOta = null;
     handlerState.systemOtaError = '';
+    hideOtaCategoryTabs();
     var container = document.getElementById('ph-catalog-list');
 
     if (mode === 'usb') {
@@ -247,8 +368,10 @@
     // Default to Prod channel whenever screen opens
     handlerState.environment = 'prod';
     handlerState.targetBranch = 'Release-Branch';
+    handlerState.activeCategoryTab = '';
     handlerState.systemOta = null;
     handlerState.systemOtaError = '';
+    hideOtaCategoryTabs();
     if (handlerState.pendingUninstallTimer) {
       clearTimeout(handlerState.pendingUninstallTimer);
       handlerState.pendingUninstallTimer = null;
@@ -292,7 +415,9 @@
   window.closePluginTools = function() {
     stopBusyIndicator();
     handlerState.catalog = null;
+    handlerState.activeCategoryTab = '';
     handlerState.systemOtaBusy = false;
+    hideOtaCategoryTabs();
     var container = document.getElementById('ph-catalog-list');
     if (container) {
       container.innerHTML = '';
@@ -972,16 +1097,41 @@
     var container = document.getElementById('ph-catalog-list');
     if (!container) return;
 
+    var allPackages = packages || [];
     var sysOtaHtml = buildSystemOtaCardHtml();
+    var isTabbedMode = (handlerState.environment !== 'usb');
+    var effectiveTab = isTabbedMode ? updateOtaCategoryTabs(allPackages, !!sysOtaHtml) : '';
 
-    if (!packages || !packages.length) {
-      container.innerHTML = sysOtaHtml + '<div class="ph-card" style="padding: 18px; text-align: center; color: #9CA3AF; font-size: 13px;">No plugins available in this view.</div>';
+    if (!isTabbedMode) {
+      hideOtaCategoryTabs();
+    }
+
+    var visiblePackages = [];
+    var vi;
+    if (isTabbedMode && effectiveTab) {
+      for (vi = 0; vi < allPackages.length; vi++) {
+        var vp = allPackages[vi];
+        if (!vp) continue;
+        var vpCat = String(vp.category || 'access').toLowerCase();
+        if (vpCat === effectiveTab) {
+          visiblePackages.push(vp);
+        }
+      }
+    } else {
+      visiblePackages = allPackages;
+    }
+
+    var showSysOtaInTab = (!!sysOtaHtml && (!isTabbedMode || effectiveTab === 'core'));
+    var leadingSysHtml = showSysOtaInTab ? sysOtaHtml : '';
+
+    if (!visiblePackages.length && !leadingSysHtml) {
+      container.innerHTML = '<div class="ph-card" style="padding: 18px; text-align: center; color: #9CA3AF; font-size: 13px;">No plugins available in this view.</div>';
       return;
     }
 
-    var html = sysOtaHtml;
-    for (var i = 0; i < packages.length; i++) {
-      var pkg = packages[i];
+    var html = leadingSysHtml;
+    for (var i = 0; i < visiblePackages.length; i++) {
+      var pkg = visiblePackages[i];
       var isBusy = (handlerState.busyPlugin === pkg.id);
       var statusType = pkg.reconciledStatus || 'AVAILABLE';
       var isProtected = isProtectedCorePlugin(pkg.id);
@@ -1057,6 +1207,7 @@
   }
 
   function renderUsbPlaceholder(title, msg) {
+    hideOtaCategoryTabs();
     var container = document.getElementById('ph-catalog-list');
     if (!container) return;
     container.innerHTML = '<div class="ph-card" style="border: 1px solid #38BDF8; background: rgba(12, 74, 110, 0.22); padding: 20px 16px; text-align: center; border-radius: 6px;">' +
@@ -1069,6 +1220,7 @@
   }
 
   function renderNoAccessPlaceholder(msg) {
+    hideOtaCategoryTabs();
     var container = document.getElementById('ph-catalog-list');
     if (!container) return;
     container.innerHTML = '<div class="ph-card" style="border: 1px solid #F59E0B; background: rgba(245, 158, 11, 0.08); padding: 18px; text-align: center; border-radius: 6px;">' +
@@ -1082,6 +1234,7 @@
   }
 
   function renderOfflinePlaceholder(reason, dataObj) {
+    hideOtaCategoryTabs();
     var container = document.getElementById('ph-catalog-list');
     if (!container) return;
 
