@@ -4,13 +4,13 @@
   "branch": "PreRelease-Branch",
   "version": "0.25",
   "commitNotes": "Unified autox/ USB layout & core system tools update",
-  "publishedAt": "2026-12-04T18:32:47.180Z",
+  "publishedAt": "2026-12-04T19:04:38.257Z",
   "fileCount": 47,
   "zip": {
     "filename": "autox_system_tools.zip",
-    "md5": "317410d72c3733f41a3c58ed8ad13779",
-    "sha256": "243ff6577a2b9543256a341349e0666cb82b6ab5617aac3bb6c84387ed5595d4",
-    "bytes": 243289
+    "md5": "1394d628fcc45f3a6326c1db3cbcc11b",
+    "sha256": "8d3e6ec34b373041de660829bc86df1df773505fb0e2a3d07500c141901d8c03",
+    "bytes": 244408
   },
   "files": [
     {
@@ -199,9 +199,9 @@
     },
     {
       "path": "autox/js/plugin_handler.js",
-      "sha256": "fcf585204f4078d45f2b47886eac23c8f9eddf89ef12d7dcd0873919b33b8bf0",
-      "md5": "7740f1d5940bcff3d4940ef51e63c20a",
-      "bytes": 65334,
+      "sha256": "f424461776d1a2ff5b95147d391cd5a634a8ffda52f62e246d02ad6b8982693c",
+      "md5": "c3ae8d5660da3893adcf2387b61c50ec",
+      "bytes": 65439,
       "encoding": "utf8",
       "executable": false
     },
@@ -271,9 +271,9 @@
     },
     {
       "path": "autox/plugins/autox_plugin_handler.sh",
-      "sha256": "992a3cbb302557508e1cba54304fb8e006b04831e5be134e65f47645b070f7dc",
-      "md5": "a2dad44a71095497f81abdbc5ddf73a2",
-      "bytes": 37937,
+      "sha256": "bb4067a8199a4d7989c0cd127b7c03eed6afbe2cd83bfe25371bc62ce063b48b",
+      "md5": "469a873a7d0a83afa940d8e3a4056244",
+      "bytes": 42989,
       "encoding": "utf8",
       "executable": true
     },

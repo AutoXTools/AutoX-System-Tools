@@ -1138,7 +1138,7 @@
       var isConfirming = (handlerState.pendingUninstallId === pkg.id);
 
       var authorName = pkg.author || 'AutoX';
-      var sizeText = pkg.size || '3.8 KB';
+      var sizeText = (typeof pkg.size === 'number' || /^\d+$/.test(String(pkg.size || ''))) ? formatSystemBytes(pkg.size) : (pkg.size || '3.8 KB');
       var isUsbSource = (pkg.source === 'USB');
       var isLocalOnly = (statusType === 'INSTALLED_LOCAL');
       var clickHandler = isUsbSource ? ('window.installUsbPlugin(\'' + pkg.id + '\')') : ('window.downloadAndDeployPlugin(\'' + pkg.id + '\')');

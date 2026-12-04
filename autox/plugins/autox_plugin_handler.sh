@@ -231,7 +231,9 @@ get_catalog() {
 download_plugin() {
     _RAW_ID="$1"
     _TARGET_BRANCH="$2"
-    [ "$_TARGET_BRANCH" != "Prerelease-Branch" ] && _TARGET_BRANCH="Release-Branch"
+    if [ "$_TARGET_BRANCH" != "Prerelease-Branch" ]; then
+        _TARGET_BRANCH="Release-Branch"
+    fi
 
     if [ -z "$_RAW_ID" ]; then
         echo "{\"status\":\"ERROR\",\"message\":\"No plugin ID specified\"}"
@@ -244,15 +246,15 @@ download_plugin() {
     log_event "[DOWNLOAD] Initiating download for plugin archive: ${_TARGET_ID} from $_TARGET_BRANCH"
     mkdir -p /tmp/autox_downloads 2>/dev/null
     _DEST_ZIP="/tmp/autox_downloads/autox_${_TARGET_ID}.zip"
-    _DEST_SH="/tmp/autox_downloads/autox_${_TARGET_ID}.sh"
     _DEST_PR_FLAG="/tmp/autox_downloads/.autox_${_TARGET_ID}.prerelease"
-    rm -rf "$_DEST_ZIP" "$_DEST_SH" "$_DEST_PR_FLAG" "/tmp/autox_downloads/extracted_${_TARGET_ID}" 2>/dev/null
+    _TMP_DL_CATALOG="/tmp/autox_dl_catalog_${_TARGET_ID}_$$.json"
+    rm -rf "$_DEST_ZIP" "/tmp/autox_downloads/autox_${_TARGET_ID}.sh" "$_DEST_PR_FLAG" "$_TMP_DL_CATALOG" "/tmp/autox_downloads/extracted_${_TARGET_ID}" 2>/dev/null
 
     _GH_HOST="raw.githubusercontent.com"
     _GH_REPO="AutoXTools/AutoX-System-Tools-Plugins"
     _GH_BRANCH="$_TARGET_BRANCH"
     _GH_ZIP_PATH="/${_GH_REPO}/${_GH_BRANCH}/autox_${_TARGET_ID}.zip"
-    _GH_SH_PATH="/${_GH_REPO}/${_GH_BRANCH}/autox_${_TARGET_ID}.sh"
+    _GH_CATALOG_PATH="/${_GH_REPO}/${_GH_BRANCH}/catalog.json"
 
     _DL_SUCCESS=0
     # Primary attempt: Download .zip archive
@@ -269,7 +271,9 @@ download_plugin() {
     if [ "$_DL_SUCCESS" -eq 1 ] && [ -s "$_DEST_ZIP" ]; then
         if grep -q "^UEsDB" "$_DEST_ZIP" 2>/dev/null; then
             log_event "[DOWNLOAD] Detected Base64 encoded zip header (UEsDB). Decoding stream to raw binary..."
-            openssl base64 -d -in "$_DEST_ZIP" -out "$_DEST_ZIP.tmp" 2>/dev/null || base64 -d "$_DEST_ZIP" > "$_DEST_ZIP.tmp" 2>/dev/null
+            if ! openssl base64 -d -in "$_DEST_ZIP" -out "$_DEST_ZIP.tmp" 2>/dev/null; then
+                base64 -d "$_DEST_ZIP" > "$_DEST_ZIP.tmp" 2>/dev/null
+            fi
             if [ -s "$_DEST_ZIP.tmp" ]; then
                 mv -f "$_DEST_ZIP.tmp" "$_DEST_ZIP" 2>/dev/null
             else
@@ -278,45 +282,171 @@ download_plugin() {
         fi
     fi
 
-    # Fallback attempt: Download standalone .sh script if .zip archive not found
-    if [ "$_DL_SUCCESS" -eq 0 ]; then
-        https_get "$_GH_HOST" "$_GH_SH_PATH" "$_DEST_SH"
-        if [ $? -eq 0 ] && [ -s "$_DEST_SH" ]; then
-            if ! grep -qi "<html" "$_DEST_SH" 2>/dev/null && ! grep -q "^404: Not Found" "$_DEST_SH" 2>/dev/null; then
-                _DL_SUCCESS=2
-            else
-                rm -f "$_DEST_SH" 2>/dev/null
-            fi
-        fi
-    fi
-
-    if [ "$_DL_SUCCESS" -eq 1 ] && [ -s "$_DEST_ZIP" ]; then
-        if [ "$_TARGET_BRANCH" = "Prerelease-Branch" ]; then
-            touch "$_DEST_PR_FLAG" 2>/dev/null
-        fi
-        _SIZE=$(wc -c < "$_DEST_ZIP" 2>/dev/null || echo 0)
-        log_event "[DOWNLOAD] Successfully staged autox_${_TARGET_ID}.zip ($_SIZE bytes) in /tmp"
-        release_lock
-        echo "{\"status\":\"DOWNLOADED\",\"plugin\":\"$_TARGET_ID\",\"type\":\"zip\",\"size\":$_SIZE,\"path\":\"$_DEST_ZIP\"}"
-        return 0
-    elif [ "$_DL_SUCCESS" -eq 2 ] && [ -s "$_DEST_SH" ]; then
-        if [ "$_TARGET_BRANCH" = "Prerelease-Branch" ]; then
-            touch "$_DEST_PR_FLAG" 2>/dev/null
-        fi
-        sed -i 's/\r$//' "$_DEST_SH" 2>/dev/null
-        chmod 755 "$_DEST_SH" 2>/dev/null
-        _SIZE=$(wc -c < "$_DEST_SH" 2>/dev/null || echo 0)
-        log_event "[DOWNLOAD] Successfully staged autox_${_TARGET_ID}.sh ($_SIZE bytes) in /tmp"
-        release_lock
-        echo "{\"status\":\"DOWNLOADED\",\"plugin\":\"$_TARGET_ID\",\"type\":\"sh\",\"size\":$_SIZE,\"path\":\"$_DEST_SH\"}"
-        return 0
-    else
-        rm -f "$_DEST_ZIP" "$_DEST_SH" 2>/dev/null
+    if [ "$_DL_SUCCESS" -ne 1 ] || [ ! -s "$_DEST_ZIP" ]; then
+        rm -f "$_DEST_ZIP" "$_DEST_PR_FLAG" "$_TMP_DL_CATALOG" 2>/dev/null
         log_event "[FAILED] Download failed for $_TARGET_ID: asset returned non-200 or does not exist on $_TARGET_BRANCH."
         release_lock
         echo "{\"status\":\"FAILED\",\"message\":\"Remote asset autox_${_TARGET_ID}.zip not found on $_TARGET_BRANCH\"}"
         return 1
     fi
+
+    # Fetch catalog.json directly for $_TARGET_BRANCH (never reuse /tmp/autox_catalog.json)
+    https_get "$_GH_HOST" "$_GH_CATALOG_PATH" "$_TMP_DL_CATALOG"
+    _CAT_RC=$?
+    if [ "$_CAT_RC" -eq 0 ] && [ -s "$_TMP_DL_CATALOG" ]; then
+        if grep -qi "<html" "$_TMP_DL_CATALOG" 2>/dev/null || grep -q "^404: Not Found" "$_TMP_DL_CATALOG" 2>/dev/null; then
+            rm -f "$_TMP_DL_CATALOG" 2>/dev/null
+        fi
+    else
+        rm -f "$_TMP_DL_CATALOG" 2>/dev/null
+    fi
+
+    _EXP_MD5=""
+    _EXP_SIZE=""
+    if [ -s "$_TMP_DL_CATALOG" ]; then
+        _CATALOG_META=$(awk -v tid="$_TARGET_ID" '
+        function extract_str(obj, key,    re, s, q) {
+            re = "\"" key "\"[ \t\r\n]*:[ \t\r\n]*\"[^\"]*\""
+            if (match(obj, re)) {
+                s = substr(obj, RSTART, RLENGTH)
+                sub("\"" key "\"[ \t\r\n]*:[ \t\r\n]*\"", "", s)
+                sub("\"$", "", s)
+                return s
+            }
+            return ""
+        }
+        function extract_int(obj, key,    re, s) {
+            re = "\"" key "\"[ \t\r\n]*:[ \t\r\n]*[0-9]+[ \t\r\n]*([,}])"
+            if (match(obj, re)) {
+                s = substr(obj, RSTART, RLENGTH)
+                sub("\"" key "\"[ \t\r\n]*:[ \t\r\n]*", "", s)
+                gsub(/[^0-9]/, "", s)
+                return s
+            }
+            return ""
+        }
+        BEGIN {
+            tid = tolower(tid)
+            pkg_depth = 0
+            depth = 0
+            in_str = 0
+            esc = 0
+            pkg_buf = ""
+            found = 0
+        }
+        {
+            line = $0 "\n"
+            n = length(line)
+            for (i = 1; i <= n; i++) {
+                c = substr(line, i, 1)
+                if (pkg_depth == 0) {
+                    if (c == " " || c == "\t" || c == "\r" || c == "\n") continue
+                    if (c == "[") pkg_depth = 1
+                    else if (c == "{") pkg_depth = 2
+                    else pkg_depth = 2
+                }
+                if (in_str) {
+                    if (depth == pkg_depth) pkg_buf = pkg_buf c
+                    if (esc) {
+                        esc = 0
+                    } else if (c == "\\") {
+                        esc = 1
+                    } else if (c == "\"") {
+                        in_str = 0
+                    }
+                    continue
+                }
+                if (c == "\"") {
+                    in_str = 1
+                    if (depth == pkg_depth) pkg_buf = pkg_buf c
+                    continue
+                }
+                if (c == "{") {
+                    depth++
+                    if (depth == pkg_depth) {
+                        pkg_buf = "{"
+                    }
+                    continue
+                }
+                if (c == "}") {
+                    if (depth == pkg_depth) {
+                        pkg_buf = pkg_buf "}"
+                        id_val = tolower(extract_str(pkg_buf, "id"))
+                        if (id_val == tid) {
+                            m = tolower(extract_str(pkg_buf, "md5"))
+                            sz = extract_int(pkg_buf, "size")
+                            print m " " sz
+                            found = 1
+                            exit 0
+                        }
+                        pkg_buf = ""
+                    }
+                    depth--
+                    continue
+                }
+                if (depth == pkg_depth) {
+                    pkg_buf = pkg_buf c
+                }
+            }
+        }' "$_TMP_DL_CATALOG" 2>/dev/null)
+        _EXP_MD5=$(echo "$_CATALOG_META" | awk '{print $1}' | tr '[:upper:]' '[:lower:]')
+        _EXP_SIZE=$(echo "$_CATALOG_META" | awk '{print $2}')
+    fi
+    rm -f "$_TMP_DL_CATALOG" 2>/dev/null
+
+    _META_VALID=1
+    if [ "${#_EXP_MD5}" -ne 32 ]; then
+        _META_VALID=0
+    fi
+    case "$_EXP_MD5" in
+        *[!0-9a-f]*) _META_VALID=0 ;;
+    esac
+    if [ -z "$_EXP_SIZE" ]; then
+        _META_VALID=0
+    fi
+    case "$_EXP_SIZE" in
+        *[!0-9]*) _META_VALID=0 ;;
+    esac
+    if [ "$_META_VALID" -eq 1 ]; then
+        if [ "$_EXP_SIZE" -le 0 ] 2>/dev/null; then
+            _META_VALID=0
+        fi
+    fi
+
+    if [ "$_META_VALID" -ne 1 ]; then
+        rm -f "$_DEST_ZIP" "$_DEST_PR_FLAG" 2>/dev/null
+        log_event "[ERROR] [VERIFY] Missing or invalid md5/size metadata for autox_${_TARGET_ID}.zip in $_TARGET_BRANCH catalog (md5=${_EXP_MD5:-none}, size=${_EXP_SIZE:-none})."
+        release_lock
+        echo "{\"status\":\"FAILED\",\"reason\":\"MISSING_MD5_METADATA\",\"plugin\":\"$_TARGET_ID\",\"message\":\"Missing or invalid MD5/size metadata in $_TARGET_BRANCH catalog\"}"
+        return 1
+    fi
+
+    _ACTUAL_BYTES=$(wc -c < "$_DEST_ZIP" 2>/dev/null | tr -cd '0-9')
+    if [ -z "$_ACTUAL_BYTES" ] || [ "$_ACTUAL_BYTES" != "$_EXP_SIZE" ]; then
+        rm -f "$_DEST_ZIP" "$_DEST_PR_FLAG" 2>/dev/null
+        log_event "[ERROR] [VERIFY] Size mismatch for autox_${_TARGET_ID}.zip (expected $_EXP_SIZE bytes, got ${_ACTUAL_BYTES:-0})."
+        release_lock
+        echo "{\"status\":\"FAILED\",\"reason\":\"SIZE_MISMATCH\",\"plugin\":\"$_TARGET_ID\",\"expected_size\":$_EXP_SIZE,\"actual_size\":${_ACTUAL_BYTES:-0},\"message\":\"Downloaded archive size mismatch\"}"
+        return 1
+    fi
+
+    _ACTUAL_MD5=$(/usr/bin/md5sum "$_DEST_ZIP" 2>/dev/null | awk '{print $1}' | tr '[:upper:]' '[:lower:]' | tr -cd 'a-f0-9')
+    if [ "${#_ACTUAL_MD5}" -ne 32 ] || [ "$_ACTUAL_MD5" != "$_EXP_MD5" ]; then
+        rm -f "$_DEST_ZIP" "$_DEST_PR_FLAG" 2>/dev/null
+        log_event "[ERROR] [VERIFY] MD5 verification FAILED for autox_${_TARGET_ID}.zip (expected $_EXP_MD5, got ${_ACTUAL_MD5:-none})."
+        release_lock
+        echo "{\"status\":\"FAILED\",\"reason\":\"MD5_MISMATCH\",\"plugin\":\"$_TARGET_ID\",\"expected_md5\":\"$_EXP_MD5\",\"actual_md5\":\"${_ACTUAL_MD5:-none}\",\"message\":\"Downloaded archive MD5 mismatch\"}"
+        return 1
+    fi
+
+    if [ "$_TARGET_BRANCH" = "Prerelease-Branch" ]; then
+        touch "$_DEST_PR_FLAG" 2>/dev/null
+    fi
+    log_event "[VERIFY] autox_${_TARGET_ID}.zip MD5 $_EXP_MD5 ($_ACTUAL_BYTES bytes) matches catalog"
+    log_event "[DOWNLOAD] Successfully staged autox_${_TARGET_ID}.zip ($_ACTUAL_BYTES bytes) in /tmp"
+    release_lock
+    echo "{\"status\":\"DOWNLOADED\",\"plugin\":\"$_TARGET_ID\",\"type\":\"zip\",\"size\":$_ACTUAL_BYTES,\"md5\":\"$_EXP_MD5\",\"verified\":true,\"path\":\"$_DEST_ZIP\"}"
+    return 0
 }
 
 # Rebuild plugins.json and plugins.js registry atomically
