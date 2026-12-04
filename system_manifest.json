@@ -4,13 +4,13 @@
   "branch": "PreRelease-Branch",
   "version": "0.25",
   "commitNotes": "Unified autox/ USB layout & core system tools update",
-  "publishedAt": "2026-12-04T18:27:14.388Z",
+  "publishedAt": "2026-12-04T18:32:47.180Z",
   "fileCount": 47,
   "zip": {
     "filename": "autox_system_tools.zip",
-    "md5": "267aeda95507d2593d4b09573ef71586",
-    "sha256": "efeeb36dc7f7d686e0c763d45a75dcc0f6ec3ea6406b424067a57b123606f91e",
-    "bytes": 243296
+    "md5": "317410d72c3733f41a3c58ed8ad13779",
+    "sha256": "243ff6577a2b9543256a341349e0666cb82b6ab5617aac3bb6c84387ed5595d4",
+    "bytes": 243289
   },
   "files": [
     {
@@ -199,9 +199,9 @@
     },
     {
       "path": "autox/js/plugin_handler.js",
-      "sha256": "455518e6fdf661e738220070de949fa836186a7c103c13e0833471d24b2d0a99",
-      "md5": "17f52d413cd152b4e5e0406c6166f5a1",
-      "bytes": 65370,
+      "sha256": "fcf585204f4078d45f2b47886eac23c8f9eddf89ef12d7dcd0873919b33b8bf0",
+      "md5": "7740f1d5940bcff3d4940ef51e63c20a",
+      "bytes": 65334,
       "encoding": "utf8",
       "executable": false
     },

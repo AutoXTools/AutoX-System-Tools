@@ -1011,9 +1011,9 @@
     if (handlerState.systemOtaBusy) {
       html += '      <button id="ph-btn-sys-ota" class="ph-btn-action busy" disabled>' + buildSpinnerHtml('sys_ota') + 'Verifying MD5...</button>';
     } else if (ota.update_available) {
-      html += '      <button id="ph-btn-sys-ota" class="ph-btn-action download" onclick="window.startSystemOtaUpdate()" style="background: #0284C7; border-color: #38BDF8; color: #FFFFFF;">Update v' + availVer + '</button>';
+      html += '      <button id="ph-btn-sys-ota" class="ph-btn-action download" onclick="window.startSystemOtaUpdate()" style="background: #0284C7; border-color: #38BDF8; color: #FFFFFF;">Update</button>';
     } else {
-      html += '      <button id="ph-btn-sys-ota" class="ph-btn-action installed" onclick="window.startSystemOtaUpdate()">Reinstall v' + availVer + '</button>';
+      html += '      <button id="ph-btn-sys-ota" class="ph-btn-action installed" onclick="window.startSystemOtaUpdate()">Reinstall</button>';
     }
 
     html += '    </td>';

@@ -1,9 +1,9 @@
 # AutoX System Tools (PreRelease-Branch)
 
 - Active Version: `v0.25`
-- OTA Package: `autox_system_tools.zip` (243296 bytes)
-- Package MD5: `267aeda95507d2593d4b09573ef71586`
-- Package SHA-256: `efeeb36dc7f7d686e0c763d45a75dcc0f6ec3ea6406b424067a57b123606f91e`
+- OTA Package: `autox_system_tools.zip` (243289 bytes)
+- Package MD5: `317410d72c3733f41a3c58ed8ad13779`
+- Package SHA-256: `243ff6577a2b9543256a341349e0666cb82b6ab5617aac3bb6c84387ed5595d4`
 - Canonical Files: `47`
-- Published: `2026-12-04T18:27:14.388Z`
+- Published: `2026-12-04T18:32:47.180Z`
 - Notes: Unified autox/ USB layout & core system tools update
