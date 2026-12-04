@@ -192,7 +192,8 @@
 
   function armLongPressTimer(session) {
     if (!session || !session.target || !session.target.getAttribute) return;
-    if (session.target.getAttribute('data-long-press') !== 'true') return;
+    var act = session.target.getAttribute('data-plugin-action');
+    if (act !== 'tap_hold' && !( !act && session.target.getAttribute('data-long-press') === 'true')) return;
 
     startHoldBar(session.target);
 
@@ -226,8 +227,11 @@
     var target = findInteractiveTarget(e.target);
     if (!target) return;
 
-    // Ignore busy / disabled elements
-    if (target.className && (target.className.indexOf('busy') !== -1 || target.className.indexOf('disabled') !== -1)) {
+    // Ignore busy / disabled / passive no-tap elements
+    if (target.className && (target.className.indexOf('busy') !== -1 || target.className.indexOf('disabled') !== -1 || target.className.indexOf('no-tap') !== -1)) {
+      return;
+    }
+    if (target.getAttribute && target.getAttribute('data-plugin-action') === 'none') {
       return;
     }
 
@@ -307,7 +311,10 @@
 
     var target = findInteractiveTarget(e.target);
     if (!target) return;
-    if (target.className && (target.className.indexOf('busy') !== -1 || target.className.indexOf('disabled') !== -1)) {
+    if (target.className && (target.className.indexOf('busy') !== -1 || target.className.indexOf('disabled') !== -1 || target.className.indexOf('no-tap') !== -1)) {
+      return;
+    }
+    if (target.getAttribute && target.getAttribute('data-plugin-action') === 'none') {
       return;
     }
 

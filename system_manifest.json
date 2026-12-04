@@ -4,13 +4,13 @@
   "branch": "PreRelease-Branch",
   "version": "0.25",
   "commitNotes": "Unified autox/ USB layout & core system tools update",
-  "publishedAt": "2026-12-03T14:53:57.987Z",
-  "fileCount": 46,
+  "publishedAt": "2026-12-04T18:27:14.388Z",
+  "fileCount": 47,
   "zip": {
     "filename": "autox_system_tools.zip",
-    "md5": "ddf82fa77c20ac69eea4de6b78ddf202",
-    "sha256": "07963863bc9401f9ab38d4bfa2cdb78b953f9db7b247ed6a212f36ee17b7f8c9",
-    "bytes": 228890
+    "md5": "267aeda95507d2593d4b09573ef71586",
+    "sha256": "efeeb36dc7f7d686e0c763d45a75dcc0f6ec3ea6406b424067a57b123606f91e",
+    "bytes": 243296
   },
   "files": [
     {
@@ -71,9 +71,9 @@
     },
     {
       "path": "autox/cgi-bin/plugins.cgi",
-      "sha256": "3f50d9cdd4f257360188e500d125822526d8767894ab944ef34723c642b67e31",
-      "md5": "c35bd6b3787cc885c57fc6d0fe018b42",
-      "bytes": 19300,
+      "sha256": "af15fed58c56fbbad691004ac520e8fcbbb684e24a2e78870984a85b084e0bc3",
+      "md5": "4dfc374899d72ffad64deeb687fe810f",
+      "bytes": 19430,
       "encoding": "utf8",
       "executable": true
     },
@@ -167,17 +167,17 @@
     },
     {
       "path": "autox/index.html",
-      "sha256": "46abf182d1990385b26cc9c9ba57d8f36d69f482b0dcb678aca4170e6dca311f",
-      "md5": "0bd0eef4c33bc8d5b1118a93c443ad26",
-      "bytes": 183582,
+      "sha256": "573d8d27bf89e0266c3b31d0de0ab1d0a60d99e1a884b29ebc66edace355e076",
+      "md5": "d5673f4091e79d02acf1e5ff713b3d48",
+      "bytes": 185079,
       "encoding": "utf8",
       "executable": false
     },
     {
       "path": "autox/js/button.js",
-      "sha256": "818a61267c80e7165fbaf15fada1a055a9e708cae7e0a9949bd546b0749b0f24",
-      "md5": "f0f9f93162c6292c7e88b7bbf5bfac15",
-      "bytes": 13218,
+      "sha256": "4fda9c6fa57475174d9f6990d35ac06362a319cb811bd7d8f58e70ab2d8d90a8",
+      "md5": "936a724e8125a58294ad4845c3439b19",
+      "bytes": 13638,
       "encoding": "utf8",
       "executable": false
     },
@@ -231,49 +231,57 @@
     },
     {
       "path": "autox/plugins.js",
-      "sha256": "09160dd2974824cbcbbb30cc5d4df639e6e38d5448d64cf7c7f5b54314031db2",
-      "md5": "58eb9eb20703ff90dc07cfc34748524e",
-      "bytes": 1495,
+      "sha256": "23914bb896354ebe5ba6857238cc189a89a8db6473191b4dfaf942f713e7243c",
+      "md5": "373911091765a43de8ab2c2c82885a0a",
+      "bytes": 1532,
       "encoding": "utf8",
       "executable": false
     },
     {
       "path": "autox/plugins.json",
-      "sha256": "5aab4c2ea16e9c197236edbc16e923012ff719ad350950cf29536b36665f510c",
-      "md5": "fc3faf1e9d3194de3d1d13eecd58aa23",
-      "bytes": 1784,
+      "sha256": "234588d9244f293ab3adf2c5cde6bdc6c45328ab199cd54ea31901c5fa4c973a",
+      "md5": "3b79da05a8d928be773c94691e7017de",
+      "bytes": 1823,
       "encoding": "utf8",
       "executable": false
     },
     {
       "path": "autox/plugins/autox_aamod.sh",
-      "sha256": "2e7f3f9d11ad4c75b5783c496999a33f0fa8322ae7c7f6f8479973502a859e3d",
-      "md5": "24940c068403cea6f630c0786695e2ce",
-      "bytes": 26244,
+      "sha256": "c594db0755de611fce3509c86cd2c65a2b9e1d79e09ada16d84735c69cba0b8c",
+      "md5": "d6291b7ae0b42f9cd7fb09d985ee106d",
+      "bytes": 26301,
       "encoding": "utf8",
       "executable": true
     },
     {
       "path": "autox/plugins/autox_drive.sh",
-      "sha256": "ee5acf96b9b77b8bfe8010d687eee21c87d88b272b54957eb2f7e53842f08498",
-      "md5": "ae413223633bd5deda9b1b457bf20af4",
-      "bytes": 20395,
+      "sha256": "4d9c514ed277714518c7fa377f4b2b83caf30d9a3caee5d69fb350da3159c182",
+      "md5": "0797e0fc9c13c0cdba7d5a67465f1e95",
+      "bytes": 20452,
       "encoding": "utf8",
       "executable": true
     },
     {
+      "path": "autox/plugins/autox_drive.zip",
+      "sha256": "df454c523157f21543518fd396599ba0959e4415e7ec59883f05b840b9fa2731",
+      "md5": "99d48499b3f0cbdf068c13b56ddb5ec5",
+      "bytes": 49977,
+      "encoding": "base64",
+      "executable": false
+    },
+    {
       "path": "autox/plugins/autox_plugin_handler.sh",
-      "sha256": "462789f1347e0ac67b260a5deaeeb838bb071bb8dcfa8bd16106798f2c074802",
-      "md5": "235863db5baf1a049928cb3fc10bac8a",
-      "bytes": 37826,
+      "sha256": "992a3cbb302557508e1cba54304fb8e006b04831e5be134e65f47645b070f7dc",
+      "md5": "a2dad44a71095497f81abdbc5ddf73a2",
+      "bytes": 37937,
       "encoding": "utf8",
       "executable": true
     },
     {
       "path": "autox/plugins/autox_recovery.sh",
-      "sha256": "80f2c68387b020b64ec2fcd6c96f407d4a845e7e95ac3c16cefbe5fd0a9213b5",
-      "md5": "fc558d76bed2679ad5d85e2ab2a78db9",
-      "bytes": 22883,
+      "sha256": "3e909943f947b90116d0217624db45d1935548ccca0027af86f5608fb41bb8e4",
+      "md5": "6c300454984e13251a36e06b15796754",
+      "bytes": 22940,
       "encoding": "utf8",
       "executable": true
     },

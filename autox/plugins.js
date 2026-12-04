@@ -8,7 +8,8 @@ window.AUTOX_PLUGINS = [
     "version": "0.10",
     "status": "DISABLED",
     "show_in_gui": true,
-    "reboot_required": true
+    "reboot_required": true,
+    "plugin_action": "tap"
   },
   {
     "id": "wifi",
@@ -19,7 +20,7 @@ window.AUTOX_PLUGINS = [
     "version": "0.16",
     "status": "DISABLED",
     "show_in_gui": true,
-    "long_press": true
+    "plugin_action": "tap_hold"
   },
   {
     "id": "recovery",

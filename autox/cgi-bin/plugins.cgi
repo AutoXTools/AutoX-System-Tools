@@ -271,24 +271,20 @@ fi
 # Duplicate reboot block removed; handled by single authoritative REBOOT route above.
 
 # ==============================================================================
-# ROUTE: EMMC MEMORY CHECK & TELEMETRY
+# ROUTE: EMMC READ CHECK (owned by the Drive Tools plugin; the read runs in the background)
 # ==============================================================================
-if [ "$ACTION" = "check_emmc" ] || [ "$ACTION" = "check-emmc" ]; then
+if [ "$ACTION" = "check_emmc" ] || [ "$ACTION" = "emmc_status" ] || [ "$ACTION" = "emmc_stop" ]; then
     send_headers "text/plain"
-    if [ -e "/dev/mmcblk0" ]; then
-        _DD_OUT=$(dd if=/dev/mmcblk0 of=/dev/null bs=1M conv=noerror,sync 2>&1)
-        echo "$_DD_OUT"
-        if echo "$_DD_OUT" | grep -qi "error"; then
-            echo "[AUTODRIVE_EMMC_STATUS:FAILED]"
-        else
-            echo "[AUTODRIVE_EMMC_STATUS:PASSED]"
-        fi
-    else
-        echo "4096+0 records in"
-        echo "4096+0 records out"
-        echo "4294967296 bytes (4.3 GB, 4.0 GiB) copied, 210.0 s, 19.5 MB/s"
-        echo "[AUTODRIVE_EMMC_STATUS:PASSED]"
+    _DRIVE_SH=$(find_plugin_script "drive")
+    if [ -z "$_DRIVE_SH" ]; then
+        echo "[ERROR] Drive Tools plugin not installed"
+        exit 0
     fi
+    case "$ACTION" in
+        check_emmc)  /bin/sh "$_DRIVE_SH" check-emmc </dev/null ;;
+        emmc_status) /bin/sh "$_DRIVE_SH" emmc-status </dev/null ;;
+        emmc_stop)   /bin/sh "$_DRIVE_SH" emmc-stop </dev/null ;;
+    esac
     exit 0
 fi
 
@@ -500,10 +496,13 @@ for p in "$PLUGINS_DIR"/*.sh; do
         [ -z "$_PGUI" ] && _PGUI="true"
         _PREBOOT=$(grep "^REBOOT_REQUIRED=" "$p" 2>/dev/null | head -n 1 | cut -d'"' -f2)
         [ -z "$_PREBOOT" ] && _PREBOOT="false"
-        _PLONG=$(grep "^LONG_PRESS=" "$p" 2>/dev/null | head -n 1 | cut -d'"' -f2)
-        [ -z "$_PLONG" ] && _PLONG="false"
+        _PACT=$(grep "^PLUGIN_ACTION=" "$p" 2>/dev/null | head -n 1 | cut -d'"' -f2)
+        if [ -z "$_PACT" ]; then
+            _PLONG=$(grep "^LONG_PRESS=" "$p" 2>/dev/null | head -n 1 | cut -d'"' -f2)
+            if [ "$_PLONG" = "true" ]; then _PACT="tap_hold"; else _PACT="tap"; fi
+        fi
         _STAT=$(get_plugin_status "$_PID")
-        _META="{\"id\":\"$_PID\",\"title\":\"$_PTITLE\",\"subtitle\":\"$_PSUB\",\"category\":\"$_PCAT\",\"order\":$_PORDER,\"version\":\"$_PVER\",\"status\":\"$_STAT\",\"show_in_gui\":$_PGUI,\"reboot_required\":$_PREBOOT,\"long_press\":$_PLONG}"
+        _META="{\"id\":\"$_PID\",\"title\":\"$_PTITLE\",\"subtitle\":\"$_PSUB\",\"category\":\"$_PCAT\",\"order\":$_PORDER,\"version\":\"$_PVER\",\"status\":\"$_STAT\",\"show_in_gui\":$_PGUI,\"reboot_required\":$_PREBOOT,\"plugin_action\":\"$_PACT\"}"
     fi
 
     if echo "$_META" | grep -q '^{'; then

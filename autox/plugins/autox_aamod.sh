@@ -24,6 +24,7 @@ PLUGIN_CATEGORY="access"
 PLUGIN_ORDER=30
 SHOW_IN_GUI="true"
 REBOOT_REQUIRED="true"
+PLUGIN_ACTION="tap"
 AUTHOR="Vitaliy Kurokhtin (Packaged for AutoX)"
 VERSION="0.10"
 
@@ -616,7 +617,7 @@ case "$1" in
         ;;
     meta|--meta|info|--info)
         _STAT=$(get_aamod_status --raw 2>/dev/null)
-        echo "{\"id\":\"$PLUGIN_ID\",\"title\":\"$PLUGIN_TITLE\",\"subtitle\":\"$PLUGIN_SUBTITLE\",\"category\":\"$PLUGIN_CATEGORY\",\"order\":$PLUGIN_ORDER,\"version\":\"$VERSION\",\"status\":\"$_STAT\",\"show_in_gui\":true,\"reboot_required\":$REBOOT_REQUIRED}"
+        echo "{\"id\":\"$PLUGIN_ID\",\"title\":\"$PLUGIN_TITLE\",\"subtitle\":\"$PLUGIN_SUBTITLE\",\"category\":\"$PLUGIN_CATEGORY\",\"order\":$PLUGIN_ORDER,\"version\":\"$VERSION\",\"status\":\"$_STAT\",\"show_in_gui\":true,\"reboot_required\":$REBOOT_REQUIRED,\"plugin_action\":\"$PLUGIN_ACTION\"}"
         ;;
     json|--json)
         get_aamod_status --json

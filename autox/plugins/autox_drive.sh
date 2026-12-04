@@ -21,6 +21,7 @@ PLUGIN_TITLE="Drive Space Telemetry"
 PLUGIN_SUBTITLE="Dynamic calculation of NAND flash storage"
 PLUGIN_CATEGORY="core"
 SHOW_IN_GUI="false"
+PLUGIN_ACTION="tap"
 # INSTALL_STATE: "enabled" (auto-deploy telemetry on install) or "disabled"
 INSTALL_STATE="enabled"
 AUTOX_DIR="/tmp/mnt/data_persist/autox"
@@ -337,7 +338,7 @@ case "$1" in
         fi
         ;;
     meta|--meta|info|--info)
-        echo "{\"id\":\"$PLUGIN_ID\",\"title\":\"$PLUGIN_TITLE\",\"subtitle\":\"$PLUGIN_SUBTITLE\",\"category\":\"$PLUGIN_CATEGORY\",\"version\":\"$VERSION\",\"status\":\"OK\",\"show_in_gui\":false}"
+        echo "{\"id\":\"$PLUGIN_ID\",\"title\":\"$PLUGIN_TITLE\",\"subtitle\":\"$PLUGIN_SUBTITLE\",\"category\":\"$PLUGIN_CATEGORY\",\"version\":\"$VERSION\",\"status\":\"OK\",\"show_in_gui\":false,\"plugin_action\":\"$PLUGIN_ACTION\"}"
         ;;
     shutdown|--shutdown)
         log_event "Shutdown signal received - exiting cleanly"

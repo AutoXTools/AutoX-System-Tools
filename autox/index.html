@@ -559,6 +559,20 @@
       border-color: rgba(56, 189, 248, 0.65);
       box-shadow: 0 0 12px rgba(56, 189, 248, 0.22);
     }
+    .plugin-button.no-tap {
+      cursor: default;
+    }
+    .plugin-button.no-tap:hover {
+      background: #262B36;
+      background: -webkit-linear-gradient(top, #2E3442, #20242E);
+      background: -o-linear-gradient(top, #2E3442, #20242E);
+      background: linear-gradient(to bottom, #2E3442, #20242E);
+      border-color: #434B5D;
+    }
+    .plugin-button.no-tap:active {
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
     .plugin-content {
       position: relative;
       padding-right: 64px;
@@ -3780,16 +3794,32 @@
         guiIds.push(fg.id);
       }
 
+      function resolvePluginAction(p) {
+        var act = p && p.plugin_action ? String(p.plugin_action).toLowerCase() : "";
+        if (act === "tap" || act === "tap_hold" || act === "none") return act;
+        return (p && (p.long_press === true || p.long_press === "true")) ? "tap_hold" : "tap";
+      }
+
       var newKey = effectiveTab + ":" + guiIds.join(",");
       if (window._renderedPluginIdsKey === newKey && container.firstChild) {
         // Cards already mounted: update metadata in-place without wiping active spinners/LEDs
         for (var m = 0; m < guiPlugins.length; m++) {
           var mp = guiPlugins[m];
-          var mpLong = (mp.long_press === true || mp.long_press === "true");
+          var mpAction = resolvePluginAction(mp);
+          var mpLong = (mpAction === "tap_hold");
+          var mpNoTap = (mpAction === "none");
           var cardEl = document.getElementById("plugin-" + mp.id);
           if (cardEl) {
             cardEl.setAttribute("data-plugin-id", mp.id);
+            cardEl.setAttribute("data-plugin-action", mpAction);
             cardEl.setAttribute("data-long-press", mpLong ? "true" : "false");
+            if (mpNoTap) {
+              if (cardEl.className.indexOf("no-tap") === -1) cardEl.className += " no-tap";
+              cardEl.removeAttribute("onclick");
+            } else {
+              cardEl.className = cardEl.className.replace(/\bno-tap\b/g, "").replace(/\s+/g, " ").trim();
+              cardEl.setAttribute("onclick", "toggleTweak('" + mp.id + "')");
+            }
             var titleNode = cardEl.querySelector ? cardEl.querySelector(".plugin-title") : null;
             if (titleNode) titleNode.innerHTML = formatPluginTitle(mp.title || mp.id, mp.version);
             var descNode = document.getElementById("desc-" + mp.id);
@@ -3843,13 +3873,17 @@
         var isOddCol = (i % 2 === 0);
         var marginStyle = isOddCol ? "margin-right: 2.2%;" : "margin-right: 0;";
         var subSafe = (p.subtitle || "").replace(/"/g, "&quot;");
-        var isLongPress = (p.long_press === true || p.long_press === "true");
+        var pAction = resolvePluginAction(p);
+        var isLongPress = (pAction === "tap_hold");
+        var isNoTap = (pAction === "none");
+        var noTapClass = isNoTap ? " no-tap" : "";
+        var onclickAttr = isNoTap ? "" : ' onclick="toggleTweak(\'' + p.id + '\')"';
         var isPrerelease = (p.prerelease === true || p.prerelease === "true");
         var holdHintHtml = isLongPress ? '<div class="plugin-hold-hint">Press 2 Sec</div>' : '';
         var holdBarHtml = isLongPress ? '<div class="plugin-hold-bar"></div>' : '';
         var prBadgeHtml = isPrerelease ? '<div class="plugin-pr-badge">PR</div>' : '';
         
-        html += '<div class="plugin-button' + activeClass + '" id="plugin-' + p.id + '" data-plugin-id="' + escapeHtml(p.id) + '" data-long-press="' + (isLongPress ? 'true' : 'false') + '" style="' + marginStyle + '" onclick="toggleTweak(\'' + p.id + '\')">' +
+        html += '<div class="plugin-button' + activeClass + noTapClass + '" id="plugin-' + p.id + '" data-plugin-id="' + escapeHtml(p.id) + '" data-plugin-action="' + pAction + '" data-long-press="' + (isLongPress ? 'true' : 'false') + '" style="' + marginStyle + '"' + onclickAttr + '>' +
           prBadgeHtml +
           '<div class="plugin-content">' +
             '<div class="plugin-title">' + formatPluginTitle(p.title || p.id, p.version) + '</div>' +

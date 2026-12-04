@@ -17,6 +17,7 @@ PLUGIN_CATEGORY="core"
 PLUGIN_ORDER=5
 VERSION="0.13"
 SHOW_IN_GUI="false"
+PLUGIN_ACTION="tap"
 
 AUTOX_DIR="/tmp/mnt/data_persist/autox"
 PLUGINS_DIR="$AUTOX_DIR/plugins"
@@ -45,7 +46,7 @@ get_status() {
 
 get_meta() {
     _STAT=$(get_status)
-    echo "{\"id\":\"$PLUGIN_ID\",\"title\":\"$PLUGIN_TITLE\",\"subtitle\":\"$PLUGIN_SUBTITLE\",\"category\":\"$PLUGIN_CATEGORY\",\"order\":$PLUGIN_ORDER,\"version\":\"$VERSION\",\"status\":\"$_STAT\",\"show_in_gui\":false}"
+    echo "{\"id\":\"$PLUGIN_ID\",\"title\":\"$PLUGIN_TITLE\",\"subtitle\":\"$PLUGIN_SUBTITLE\",\"category\":\"$PLUGIN_CATEGORY\",\"order\":$PLUGIN_ORDER,\"version\":\"$VERSION\",\"status\":\"$_STAT\",\"show_in_gui\":false,\"plugin_action\":\"$PLUGIN_ACTION\"}"
 }
 
 # Ensure DNS Nameserver resolution is available (heal missing or loopback/AP resolvers)
@@ -505,6 +506,7 @@ _deploy_zip_core() {
                 cp -rf "$_EXTRACT_DIR/ui/"* "$AUTOX_DIR/www/plugins/ui/" 2>/dev/null || true
                 chmod 644 "$AUTOX_DIR/www/plugins/ui/"* 2>/dev/null
                 rm -f "$_EXTRACT_DIR/${_TARGET_ID}.js" "$PLUGINS_DIR/${_TARGET_ID}.js" 2>/dev/null
+                rm -rf "$_EXTRACT_DIR/ui" 2>/dev/null
             elif [ -f "$_EXTRACT_DIR/${_TARGET_ID}.js" ] && grep -q "AUTOX_PLUGIN_UI" "$_EXTRACT_DIR/${_TARGET_ID}.js" 2>/dev/null; then
                 mkdir -p "$AUTOX_DIR/www/plugins/ui" 2>/dev/null
                 cp -f "$_EXTRACT_DIR/${_TARGET_ID}.js" "$AUTOX_DIR/www/plugins/ui/${_TARGET_ID}.js" 2>/dev/null

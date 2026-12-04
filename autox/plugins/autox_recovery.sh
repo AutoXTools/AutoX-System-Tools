@@ -16,6 +16,7 @@ PLUGIN_TITLE="Boot Recovery Service"
 PLUGIN_SUBTITLE="AutoX recovery and bootloop prevention"
 PLUGIN_CATEGORY="core"
 SHOW_IN_GUI="false"
+PLUGIN_ACTION="tap"
 VERSION="0.11"
 
 AUTOX_DIR="/tmp/mnt/data_persist/autox"
@@ -528,7 +529,7 @@ case "$1" in
         get_status
         ;;
     meta|--meta|info|--info)
-        echo "{\"id\":\"$PLUGIN_ID\",\"title\":\"$PLUGIN_TITLE\",\"subtitle\":\"$PLUGIN_SUBTITLE\",\"category\":\"$PLUGIN_CATEGORY\",\"version\":\"$VERSION\",\"status\":\"ACTIVE\",\"show_in_gui\":false}"
+        echo "{\"id\":\"$PLUGIN_ID\",\"title\":\"$PLUGIN_TITLE\",\"subtitle\":\"$PLUGIN_SUBTITLE\",\"category\":\"$PLUGIN_CATEGORY\",\"version\":\"$VERSION\",\"status\":\"ACTIVE\",\"show_in_gui\":false,\"plugin_action\":\"$PLUGIN_ACTION\"}"
         ;;
     json|--json)
         get_status --json
