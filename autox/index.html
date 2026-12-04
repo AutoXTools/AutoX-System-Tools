@@ -3046,7 +3046,22 @@
     };
 
     var loadedPluginUI = {};
+    var _pluginUiStale = {};
     window.AUTOX_PLUGIN_UI = window.AUTOX_PLUGIN_UI || {};
+    window.AUTOX_PLUGIN_INIT = window.AUTOX_PLUGIN_INIT || {};
+    window.AUTOX_PLUGIN_CLOSE = window.AUTOX_PLUGIN_CLOSE || {};
+
+    window.invalidatePluginUiCache = function(pluginId) {
+      if (!pluginId) return;
+      delete loadedPluginUI[pluginId];
+      if (window.AUTOX_PLUGIN_UI) delete window.AUTOX_PLUGIN_UI[pluginId];
+      if (window.AUTOX_PLUGIN_INIT) delete window.AUTOX_PLUGIN_INIT[pluginId];
+      var scriptEl = document.getElementById("autox-plugin-ui-script-" + pluginId);
+      if (scriptEl && scriptEl.parentNode) {
+        scriptEl.parentNode.removeChild(scriptEl);
+      }
+      _pluginUiStale[pluginId] = true;
+    };
 
     // Dynamic modular UI templates are provided by plugins/ui/*.js
 
@@ -3142,32 +3157,46 @@
           log("[" + pluginId + "] Opened " + pluginId + " plugin modal.");
         }
         if (window.AUTOX_PLUGIN_INIT && typeof window.AUTOX_PLUGIN_INIT[pluginId] === "function") {
+          box.setAttribute("data-active-plugin-id", pluginId);
           try {
             window.AUTOX_PLUGIN_INIT[pluginId]();
           } catch(err) {
             log("[Error] Plugin init failure: " + err);
           }
+        } else {
+          box.setAttribute("data-active-plugin-id", pluginId);
         }
       }
 
+      var isStale = !!_pluginUiStale[pluginId];
+
       // Check if plugin UI is preloaded or cached in global registry
-      if (window.AUTOX_PLUGIN_UI && window.AUTOX_PLUGIN_UI[pluginId]) {
+      if (!isStale && window.AUTOX_PLUGIN_UI && window.AUTOX_PLUGIN_UI[pluginId]) {
         renderContent(window.AUTOX_PLUGIN_UI[pluginId]);
         return;
       }
-      if (loadedPluginUI[pluginId]) {
+      if (!isStale && loadedPluginUI[pluginId]) {
         renderContent(loadedPluginUI[pluginId]);
         return;
       }
 
-      // Dynamically load the independent plugin UI script if not yet loaded
+      // Dynamically load the independent plugin UI script if not yet loaded or if stale
       var scriptId = "autox-plugin-ui-script-" + pluginId;
       var existingScript = document.getElementById(scriptId);
+      if (isStale && existingScript && existingScript.parentNode) {
+        existingScript.parentNode.removeChild(existingScript);
+        existingScript = null;
+      }
       if (!existingScript) {
         var script = document.createElement("script");
         script.id = scriptId;
         script.type = "text/javascript";
-        script.src = "plugins/ui/" + pluginId + ".js";
+        script.src = isStale
+          ? ("plugins/ui/" + pluginId + ".js?t=" + (new Date()).getTime())
+          : ("plugins/ui/" + pluginId + ".js");
+        if (isStale) {
+          delete _pluginUiStale[pluginId];
+        }
         script.onload = function() {
           if (window.AUTOX_PLUGIN_UI && window.AUTOX_PLUGIN_UI[pluginId]) {
             renderContent(window.AUTOX_PLUGIN_UI[pluginId]);
@@ -3196,6 +3225,16 @@
     }
 
     function closeDynamicPluginModal() {
+      var box = document.getElementById("dynamic-plugin-modal-box");
+      var activeId = box ? box.getAttribute("data-active-plugin-id") : null;
+      if (activeId && window.AUTOX_PLUGIN_CLOSE && typeof window.AUTOX_PLUGIN_CLOSE[activeId] === "function") {
+        try {
+          window.AUTOX_PLUGIN_CLOSE[activeId]();
+        } catch(e) {}
+      }
+      if (box) {
+        box.removeAttribute("data-active-plugin-id");
+      }
       var modal = document.getElementById("dynamic-plugin-modal");
       if (modal) {
         modal.style.display = "none";

@@ -30,10 +30,6 @@ find_plugin_script() {
 get_plugin_status() {
     _ID="$1"
     case "$_ID" in
-        drive)
-            echo "OK"
-            return 0
-            ;;
         recovery)
             echo "ACTIVE"
             return 0
