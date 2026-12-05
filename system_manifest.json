@@ -2,15 +2,21 @@
   "schemaVersion": 2,
   "repo": "AutoXTools/AutoX-System-Tools",
   "branch": "PreRelease-Branch",
-  "version": "0.26",
+  "version": "0.27",
   "commitNotes": "Unified autox/ USB layout & core system tools update",
-  "publishedAt": "2026-12-05T16:46:00.365Z",
+  "publishedAt": "2026-12-05T17:02:43.852Z",
   "fileCount": 45,
   "zip": {
     "filename": "autox_system_tools.zip",
-    "md5": "5c4c2cdd118c9360a807ce4592601f93",
-    "sha256": "28829f5aeaf3ba9d170d8b0d0fccc27662b56f17f03c9bf22766622635f7f4cd",
-    "bytes": 234914
+    "md5": "b5463a89130ba0a452bd589baa518ccb",
+    "sha256": "ccdd4307b809487739b8918b85b6b2523864fb5b8e3579e5b1b1d92d72bad764",
+    "bytes": 229912
+  },
+  "validation": {
+    "status": "TESTING",
+    "testedOnFw": "74.00.324",
+    "updatedAt": "2026-12-05T17:02:43.852Z",
+    "zipMd5": "b5463a89130ba0a452bd589baa518ccb"
   },
   "files": [
     {
@@ -167,9 +173,9 @@
     },
     {
       "path": "autox/index.html",
-      "sha256": "515522fbfeabf540282c3375727cbee9be31b4223ee950009a5466381486602e",
-      "md5": "6312ba3e4ce65925ab2fc7b2fd05c5e8",
-      "bytes": 186752,
+      "sha256": "bac0fd037028ebfc935f8da9faca66126bb057ed5acfc8b7b7151f49c04d2f4f",
+      "md5": "11bab35b8d60555cd9fa1c67e7ba5024",
+      "bytes": 161462,
       "encoding": "utf8",
       "executable": false
     },
@@ -215,8 +221,8 @@
     },
     {
       "path": "autox/js/version.js",
-      "sha256": "6b9c7205f503786c227c893287b656fb9b0e5bec48a46d3ca942efbdd52ea9ca",
-      "md5": "8ff1ceac2e3200ff21e16c71b4a0c7d1",
+      "sha256": "4f804c9f516f1b255e922341d2081edb3604a6a99e2b9de44013acbed19c9091",
+      "md5": "561ddf8d61811c8e8c7a935fe2a4e977",
       "bytes": 38,
       "encoding": "utf8",
       "executable": false
@@ -359,8 +365,8 @@
     },
     {
       "path": "autox/VERSION",
-      "sha256": "a4fac0fe7d3dafee8e9674777bba98bb25a7e3a1a30199c0d56e1431b87c130d",
-      "md5": "9a85ddae17a7171469d93d2361f60fa3",
+      "sha256": "78ee04c43cf6c61ba6ed92c4d37acba6579d1884282372d0bc1f8fa947798ece",
+      "md5": "93f38203a8703ed3371e95936e970dda",
       "bytes": 5,
       "encoding": "utf8",
       "executable": false
@@ -373,12 +379,5 @@
       "encoding": "utf8",
       "executable": false
     }
-  ],
-  "validation": {
-    "status": "FAILED",
-    "testedOnFw": "74.00.324",
-    "updatedAt": "2026-12-05T17:02:17.022Z",
-    "zipMd5": "5c4c2cdd118c9360a807ce4592601f93",
-    "notes": "Required to cleanup index.html because of drive tools plugin being updated."
-  }
+  ]
 }
