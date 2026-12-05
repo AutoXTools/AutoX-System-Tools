@@ -2,22 +2,21 @@
   "schemaVersion": 2,
   "repo": "AutoXTools/AutoX-System-Tools",
   "branch": "PreRelease-Branch",
-  "version": "0.27",
+  "version": "0.28",
   "commitNotes": "Unified autox/ USB layout & core system tools update",
-  "publishedAt": "2026-12-05T17:02:43.852Z",
+  "publishedAt": "2026-12-05T17:13:39.320Z",
   "fileCount": 45,
   "zip": {
     "filename": "autox_system_tools.zip",
-    "md5": "b5463a89130ba0a452bd589baa518ccb",
-    "sha256": "ccdd4307b809487739b8918b85b6b2523864fb5b8e3579e5b1b1d92d72bad764",
-    "bytes": 229912
+    "md5": "ad44544117ab98276187bbbdca2b1858",
+    "sha256": "d29aad859874286785ff3dbf76f19379853db26df25f12c53e8455d18a399e27",
+    "bytes": 230056
   },
   "validation": {
-    "status": "FAILED",
+    "status": "TESTING",
     "testedOnFw": "74.00.324",
-    "updatedAt": "2026-12-05T17:13:26.625Z",
-    "zipMd5": "b5463a89130ba0a452bd589baa518ccb",
-    "notes": "Fixed an issue with wrong version being shown in OTA."
+    "updatedAt": "2026-12-05T17:13:39.319Z",
+    "zipMd5": "ad44544117ab98276187bbbdca2b1858"
   },
   "files": [
     {
@@ -118,9 +117,9 @@
     },
     {
       "path": "autox/cgi-bin/system_update.cgi",
-      "sha256": "5d417954c6c450dbe262d9dddfebabe70aa3840f24d7c184f8dc3c925926bd91",
-      "md5": "6247e4418aef80d466b5eee7cd6c3d26",
-      "bytes": 17213,
+      "sha256": "59f4da4ca4ffcc783dd5cdb08b1df6b146fc1010d6819519661774c230c88016",
+      "md5": "2129f913f50bbbd28ca9415b963cd7d5",
+      "bytes": 17608,
       "encoding": "utf8",
       "executable": true
     },
@@ -206,9 +205,9 @@
     },
     {
       "path": "autox/js/plugin_handler.js",
-      "sha256": "f424461776d1a2ff5b95147d391cd5a634a8ffda52f62e246d02ad6b8982693c",
-      "md5": "c3ae8d5660da3893adcf2387b61c50ec",
-      "bytes": 65439,
+      "sha256": "30cb9f0b05584cadd84bbbddb94823cd79d9b536d30f33ed16d1fe6eef6dd60d",
+      "md5": "bbcbf2f979e3442e9995e85368d9976f",
+      "bytes": 65798,
       "encoding": "utf8",
       "executable": false
     },
@@ -222,8 +221,8 @@
     },
     {
       "path": "autox/js/version.js",
-      "sha256": "4f804c9f516f1b255e922341d2081edb3604a6a99e2b9de44013acbed19c9091",
-      "md5": "561ddf8d61811c8e8c7a935fe2a4e977",
+      "sha256": "b67dd82a259683b846af3fd0c90427f1959e8ed1891eb7066971631f3341884d",
+      "md5": "85c84d22ba1e7c6285171786520b97d1",
       "bytes": 38,
       "encoding": "utf8",
       "executable": false
@@ -366,8 +365,8 @@
     },
     {
       "path": "autox/VERSION",
-      "sha256": "78ee04c43cf6c61ba6ed92c4d37acba6579d1884282372d0bc1f8fa947798ece",
-      "md5": "93f38203a8703ed3371e95936e970dda",
+      "sha256": "e8ba6f3eeadc7e71baf4f28a5136ffbcf145c0b41702f07a2fa96909be76ef08",
+      "md5": "15e0ed35be3604ab8745cdbe5129294d",
       "bytes": 5,
       "encoding": "utf8",
       "executable": false
