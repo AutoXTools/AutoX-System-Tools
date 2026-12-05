@@ -13,10 +13,11 @@
     "bytes": 230316
   },
   "validation": {
-    "status": "TESTING",
+    "status": "FAILED",
     "testedOnFw": "74.00.324",
-    "updatedAt": "2026-12-05T17:44:46.288Z",
-    "zipMd5": "68d73cc06a7f6be9fc0069f2cd8a30bd"
+    "updatedAt": "2026-12-05T18:36:57.454Z",
+    "zipMd5": "68d73cc06a7f6be9fc0069f2cd8a30bd",
+    "notes": "Validation failed on v0.29; bumped AutoX System Tools to v0.30"
   },
   "files": [
     {
