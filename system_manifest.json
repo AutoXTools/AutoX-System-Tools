@@ -2,22 +2,21 @@
   "schemaVersion": 2,
   "repo": "AutoXTools/AutoX-System-Tools",
   "branch": "PreRelease-Branch",
-  "version": "0.29",
+  "version": "0.30",
   "commitNotes": "Unified autox/ USB layout & core system tools update",
-  "publishedAt": "2026-12-05T17:44:46.288Z",
+  "publishedAt": "2026-12-05T18:37:17.249Z",
   "fileCount": 45,
   "zip": {
     "filename": "autox_system_tools.zip",
-    "md5": "68d73cc06a7f6be9fc0069f2cd8a30bd",
-    "sha256": "a61465371b67946056ea60bef52c2e2f427b89d73a3bf37f932b416a7be5196d",
-    "bytes": 230316
+    "md5": "a8735cf1a5b07b951aff7facf6f2ac52",
+    "sha256": "f13972b0c3b807691042212ca61809184fa4886b1807b8a474df019ce64a2e7a",
+    "bytes": 230315
   },
   "validation": {
-    "status": "FAILED",
+    "status": "TESTING",
     "testedOnFw": "74.00.324",
-    "updatedAt": "2026-12-05T18:36:57.454Z",
-    "zipMd5": "68d73cc06a7f6be9fc0069f2cd8a30bd",
-    "notes": "Validation failed on v0.29; bumped AutoX System Tools to v0.30"
+    "updatedAt": "2026-12-05T18:37:17.249Z",
+    "zipMd5": "a8735cf1a5b07b951aff7facf6f2ac52"
   },
   "files": [
     {
@@ -38,9 +37,9 @@
     },
     {
       "path": "autox/autoxrun.sh",
-      "sha256": "af2f61048a82408119c587566f7ada9f42ad0fd3acfa81473537eaaad1a7b445",
-      "md5": "d5848d9a55dbfff1f83a30e9a409fdba",
-      "bytes": 99726,
+      "sha256": "f1aeaa6711ec82c36076391b3b237c590684e4012f45508a40fe92ac12a4c49f",
+      "md5": "b1e18e6541e027bca42e3a678499bf18",
+      "bytes": 99749,
       "encoding": "utf8",
       "executable": true
     },
@@ -222,8 +221,8 @@
     },
     {
       "path": "autox/js/version.js",
-      "sha256": "f1bc519634249cfca9c95e875fde921751f38116c2f758a64a0248c8f0424ff4",
-      "md5": "6c08420991a44b426589dae80fa255f1",
+      "sha256": "42ee71c6fec09348a5b4fc3df40bab1cf0ff611027d65e396ccc5e49ef05f4ee",
+      "md5": "e799a6479d3fcee42aefe7803c398aed",
       "bytes": 38,
       "encoding": "utf8",
       "executable": false
@@ -270,9 +269,9 @@
     },
     {
       "path": "autox/plugins/autox_ota_handler.sh",
-      "sha256": "1a41290343e0c9189ff8e3adf79fdfb2f25d94baf910961e8e3f1b6a904a3871",
-      "md5": "514a1ba84437ad3d7c146e28cefe5c9d",
-      "bytes": 43208,
+      "sha256": "236a8032cdc275bc59231d1ba9c2c15a62567844ba9a233136c4190915b1b091",
+      "md5": "70277a9c3781d6eec1b417057ad5b189",
+      "bytes": 43160,
       "encoding": "utf8",
       "executable": true
     },
@@ -366,8 +365,8 @@
     },
     {
       "path": "autox/VERSION",
-      "sha256": "1cd5735a5db72de5519e0294346cd756e9206abf1d2d6cf60a0b91da07a543d1",
-      "md5": "ed118bcd9e5ff4ba169f7c576cc80ca8",
+      "sha256": "fcac13713bd0c03f05a9c01d2c059a4e337941610a791dea02decfed16eba0ed",
+      "md5": "13e77083cbb8aefed10fa32f3aca869f",
       "bytes": 5,
       "encoding": "utf8",
       "executable": false
