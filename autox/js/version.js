@@ -1,1 +1,0 @@
-window.AUTOX_SYSTEM_VERSION = '0.26';
