@@ -4,13 +4,13 @@
   "branch": "PreRelease-Branch",
   "version": "0.26",
   "commitNotes": "Unified autox/ USB layout & core system tools update",
-  "publishedAt": "2026-12-05T15:46:18.216Z",
-  "fileCount": 46,
+  "publishedAt": "2026-12-05T16:46:00.365Z",
+  "fileCount": 45,
   "zip": {
     "filename": "autox_system_tools.zip",
-    "md5": "bf923d8f70c02e3df36c067752bb5719",
-    "sha256": "a9ddb88eb3b500ae499dbb20f0a69d67c27cffab53187760094727aa3415c041",
-    "bytes": 230818
+    "md5": "5c4c2cdd118c9360a807ce4592601f93",
+    "sha256": "28829f5aeaf3ba9d170d8b0d0fccc27662b56f17f03c9bf22766622635f7f4cd",
+    "bytes": 234914
   },
   "files": [
     {
@@ -231,17 +231,17 @@
     },
     {
       "path": "autox/plugins.js",
-      "sha256": "23914bb896354ebe5ba6857238cc189a89a8db6473191b4dfaf942f713e7243c",
-      "md5": "373911091765a43de8ab2c2c82885a0a",
-      "bytes": 1532,
+      "sha256": "5b68db40739322b640206c9c6e33a56c5ae184b07a523cde7d9c83cbbbb82fd7",
+      "md5": "6518dca0d47f6530b188c94d33895556",
+      "bytes": 1607,
       "encoding": "utf8",
       "executable": false
     },
     {
       "path": "autox/plugins.json",
-      "sha256": "234588d9244f293ab3adf2c5cde6bdc6c45328ab199cd54ea31901c5fa4c973a",
-      "md5": "3b79da05a8d928be773c94691e7017de",
-      "bytes": 1823,
+      "sha256": "ecaf04183f2ee893fa7078085fab79df180e6a9313065b8e0b3bbaef59b0ba26",
+      "md5": "e622c24fde394ab752f66f8df0c59a93",
+      "bytes": 1904,
       "encoding": "utf8",
       "executable": false
     },
@@ -254,12 +254,12 @@
       "executable": true
     },
     {
-      "path": "autox/plugins/autox_drive.sh",
-      "sha256": "4d9c514ed277714518c7fa377f4b2b83caf30d9a3caee5d69fb350da3159c182",
-      "md5": "0797e0fc9c13c0cdba7d5a67465f1e95",
-      "bytes": 20452,
-      "encoding": "utf8",
-      "executable": true
+      "path": "autox/plugins/autox_drive.zip",
+      "sha256": "eb062cf7565f36ebeb06c9bcc5908163d7bf4440012d3ffef57d8ea0998f914a",
+      "md5": "673f5645fd84f5158ff8ff966ec0031c",
+      "bytes": 49821,
+      "encoding": "base64",
+      "executable": false
     },
     {
       "path": "autox/plugins/autox_plugin_handler.sh",
@@ -279,9 +279,9 @@
     },
     {
       "path": "autox/plugins/autox_wifi.zip",
-      "sha256": "a41b38304a9e236abdf0fe6ab56033e7a5f2f465eec6e40a7e5d64cdd4e0afa8",
-      "md5": "9fa2facc8d308f4a42474619c44ccdc0",
-      "bytes": 75619,
+      "sha256": "f1ea9fa28a812fa9dd386f4de49178f85ca29cadd53082492fc4eb9d110dd8bd",
+      "md5": "847832b08aa6d4d63615fa8c7f14d097",
+      "bytes": 79759,
       "encoding": "base64",
       "executable": false
     },
@@ -338,14 +338,6 @@
       "sha256": "abb74d236072039d6c2f5d1240d797a52f0504fd341ea1aaa23e9eaab4ea0c5f",
       "md5": "c72b4399ca6a5493ffb62bdba82cb447",
       "bytes": 1104,
-      "encoding": "utf8",
-      "executable": false
-    },
-    {
-      "path": "autox/plugins/ui/drive.js",
-      "sha256": "11ee1f03332015c91d1c77bd1ebc9ecc3928622de12b2e9d7e5c7d0a12c91c86",
-      "md5": "36e3280a47ee894492dc8fb2ac0d2d74",
-      "bytes": 23507,
       "encoding": "utf8",
       "executable": false
     },
