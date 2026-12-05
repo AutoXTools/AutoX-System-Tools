@@ -373,5 +373,12 @@
       "encoding": "utf8",
       "executable": false
     }
-  ]
+  ],
+  "validation": {
+    "status": "FAILED",
+    "testedOnFw": "74.00.324",
+    "updatedAt": "2026-12-05T17:02:17.022Z",
+    "zipMd5": "5c4c2cdd118c9360a807ce4592601f93",
+    "notes": "Required to cleanup index.html because of drive tools plugin being updated."
+  }
 }
