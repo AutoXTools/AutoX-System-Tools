@@ -13,10 +13,11 @@
     "bytes": 230056
   },
   "validation": {
-    "status": "TESTING",
+    "status": "FAILED",
     "testedOnFw": "74.00.324",
-    "updatedAt": "2026-12-05T17:13:39.319Z",
-    "zipMd5": "ad44544117ab98276187bbbdca2b1858"
+    "updatedAt": "2026-12-05T17:37:57.947Z",
+    "zipMd5": "ad44544117ab98276187bbbdca2b1858",
+    "notes": "We are changing the name from autox_plugin_handler to autox_ota_handler."
   },
   "files": [
     {
