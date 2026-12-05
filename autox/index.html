@@ -1,0 +1,4122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=800, height=480, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AutoX System Tools - Pro Dashboard</title>
+  <style>
+    /* Native Mazda Connect Typography: Zero external font overhead */
+    * {
+      box-sizing: border-box; margin: 0; padding: 0; -webkit-user-select: none; user-select: none;
+      scrollbar-width: thin;
+      scrollbar-color: #38BDF8 #10121A;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #10121A;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #38BDF8;
+      border-radius: 3px;
+      box-shadow: 0 0 6px rgba(56, 189, 248, 0.5);
+    }
+    ::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active {
+      background: #0EA5E9;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
+    }
+
+    /* Custom Thin Electric Blue Scroll Indicator for Opera Presto */
+    .autox-scroll-track {
+      position: absolute;
+      top: 48px;
+      right: 6px;
+      width: 4px;
+      bottom: 12px;
+      background: rgba(16, 18, 26, 0.6);
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 99;
+    }
+    .autox-scroll-thumb {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      background: #38BDF8;
+      border-radius: 2px;
+      box-shadow: 0 0 6px rgba(56, 189, 248, 0.85);
+      -webkit-box-shadow: 0 0 6px rgba(56, 189, 248, 0.85);
+      transition: opacity 0.3s ease;
+    }
+    html, body {
+      width: 800px; height: 480px; overflow: hidden; background: #101218;
+      font-family: 'AutoXBold', 'AutoXFont', 'Tipperary', 'HeiseiKakuGoth', 'MYingHei', Arial, Helvetica, sans-serif; position: relative; color: #E0E0E0;
+    }
+
+    .autox-logo-brand {
+      display: inline-block;
+      vertical-align: middle;
+      height: 30px;
+      width: auto;
+    }
+    .autox-brand-sub {
+      font-family: 'AutoXFont', 'Tipperary', Arial, Helvetica, sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #D1D5DB;
+      line-height: 1.1;
+      margin: 0;
+    }
+    
+    /* Main Floating Card - Sized to prevent border overflow */
+    .interface-card {
+      position: absolute; top: 8px; left: 10px; width: 780px; height: 456px;
+      background: #101218; border-radius: 8px;
+      
+      /* Crisp Outer Border & Lightweight Hardware Shadow */
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.85);
+      
+      padding: 10px 14px; box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    /* Top Bar Header */
+    .card-header { width: 100%; position: relative; margin-bottom: 6px; }
+    .card-title { float: left; height: 32px; }
+    .autox-logo-brand {
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .autox-logo-brand path {
+      fill: #FFFFFF;
+      transition: fill 0.15s ease;
+    }
+    /* Touch action color change ONLY on front screen */
+    #main-card .autox-logo-brand {
+      cursor: pointer;
+    }
+    #main-card .autox-logo-brand:hover path {
+      fill: #FF8080;
+    }
+    #main-card .autox-logo-brand:active path,
+    #main-card .autox-logo-brand.pressed path {
+      fill: #FF4D4D !important;
+    }
+    .version-tag {
+      font-family: 'AutoXFont', 'Tipperary', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      color: #F59E0B;
+      line-height: normal;
+      letter-spacing: 0.2px;
+      margin: 0;
+      margin-top: 2px;
+    }
+    .metric-text {
+      font-family: 'AutoXFont', 'Tipperary', Arial, sans-serif;
+      line-height: normal;
+      letter-spacing: 0.2px;
+    }
+    .header-divider-line {
+      width: 88%;
+      max-width: 670px;
+      margin: 0 auto;
+      height: 0;
+      border: 0;
+      border-bottom: 1px solid rgba(156, 163, 175, 0.75);
+      clear: both;
+      display: block;
+    }
+    
+    /* Header Badges */
+    .header-badges { float: right; padding-right: 36px; height: 32px; }
+    .status-badge {
+      display: inline-block; height: 30px; line-height: 20px; padding: 4px 7px; border-radius: 5px;
+      font-size: 10.5px; font-weight: bold; background: rgba(0, 255, 102, 0.12); border: 1px solid rgba(0, 255, 102, 0.35);
+      color: #00FF66; margin-left: 4px; cursor: pointer; vertical-align: middle; box-sizing: border-box;
+    }
+    .status-badge.inactive { background: rgba(176, 42, 42, 0.15); border-color: rgba(176, 42, 42, 0.4); color: #FF4D4D; }
+    .dot-indicator { display: inline-block; width: 6px; height: 6px; border-radius: 3px; background: #00FF66; box-shadow: 0 0 6px #00FF66; margin-right: 5px; vertical-align: middle; }
+    .dot-indicator.inactive { background: #FF4D4D; box-shadow: 0 0 6px #FF4D4D; }
+
+    /* Plugin Handler / Plugin Tools Screen Styles (ES5 / Opera 12) */
+    #plugin-tools-screen {
+      display: none;
+      width: 100%;
+      height: 436px;
+      box-sizing: border-box;
+      padding: 0 2px;
+      background: #101218;
+      overflow: hidden;
+    }
+    .ph-header-bar {
+      width: 100%;
+      position: relative;
+      margin-bottom: 4px;
+    }
+    .ph-back-btn {
+      float: right;
+      height: 30px;
+      line-height: 28px;
+      padding: 0 10px;
+      background: #252830;
+      border: 1px solid #3A3E4A;
+      color: #E0E0E0;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-right: 38px;
+    }
+    .ph-back-btn:active {
+      background: #0284C7;
+      border-color: #38BDF8;
+      color: #FFF;
+    }
+    .ph-net-banner {
+      width: 100%;
+      background: #14151C;
+      border: 1px solid #242732;
+      border-radius: 6px;
+      padding: 6px 10px;
+      margin-bottom: 6px;
+      box-sizing: border-box;
+    }
+    .ph-env-btn {
+      height: 26px;
+      line-height: 24px;
+      padding: 0 7px;
+      background: #161822;
+      border: 1px solid #2B3042;
+      color: #8E95AC;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 3px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      font-family: monospace, Courier, sans-serif;
+    }
+    .ph-env-btn.active-prod {
+      background: #064E3B;
+      border-color: #00FF66;
+      color: #FFFFFF;
+      box-shadow: 0 0 8px rgba(0,255,102,0.4);
+    }
+    .ph-env-btn.active-nonprod {
+      background: #78350F;
+      border-color: #F59E0B;
+      color: #FFFFFF;
+      box-shadow: 0 0 8px rgba(245,158,11,0.4);
+    }
+    .ph-env-btn.active-usb {
+      background: #0C4A6E;
+      border-color: #38BDF8;
+      color: #FFFFFF;
+      box-shadow: 0 0 8px rgba(56,189,248,0.4);
+    }
+    .ph-env-btn.active-installed {
+      background: #312E81;
+      border-color: #818CF8;
+      color: #FFFFFF;
+      box-shadow: 0 0 8px rgba(129,140,248,0.4);
+    }
+    .ph-btn-check {
+      height: 26px;
+      line-height: 24px;
+      padding: 0 9px;
+      background: #1F222C;
+      border: 1px solid #3A3E4A;
+      color: #00FF66;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-block;
+      vertical-align: middle;
+      box-sizing: border-box;
+    }
+    .ph-btn-check:active {
+      background: #00FF66;
+      color: #000;
+    }
+    .ph-btn-check:disabled {
+      opacity: 0.35 !important;
+      color: #6B7280 !important;
+      border-color: #374151 !important;
+      background: #14161F !important;
+      cursor: not-allowed !important;
+      pointer-events: none !important;
+    }
+    .ph-repo-info {
+      font-size: 17px;
+      color: #9CA3AF;
+      margin-bottom: 6px;
+      padding: 0 2px;
+    }
+    .ph-card {
+      background: #14151C;
+      border: 1px solid #282A34;
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      box-sizing: border-box;
+    }
+    .ph-card-highlight {
+      border: 1px solid rgba(0, 255, 102, 0.45);
+      background: rgba(16, 24, 20, 0.85);
+      box-shadow: 0 0 8px rgba(0, 255, 102, 0.15);
+    }
+    .ph-title-row {
+      margin-bottom: 2px;
+    }
+    .ph-title {
+      font-size: 22px;
+      font-weight: bold;
+      color: #FFFFFF;
+      margin-right: 6px;
+    }
+    .ph-ver-badge, .ph-ver-tag {
+      display: inline-block;
+      font-family: 'AutoXFont', 'Tipperary', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      color: #F59E0B;
+      letter-spacing: 0.2px;
+      margin-left: 6px;
+      vertical-align: baseline;
+    }
+    .ph-core-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: bold;
+      color: #A5B4FC;
+      background: rgba(49, 46, 129, 0.45);
+      border: 1px solid rgba(129, 140, 248, 0.55);
+      border-radius: 3px;
+      padding: 1px 5px;
+      margin-left: 6px;
+      vertical-align: middle;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .ph-poc-badge {
+      display: inline-block;
+      font-size: 15px;
+      font-weight: bold;
+      color: #00FF66;
+      background: rgba(0, 255, 102, 0.15);
+      border: 1px solid rgba(0, 255, 102, 0.4);
+      padding: 1px 5px;
+      border-radius: 3px;
+      letter-spacing: 0.5px;
+    }
+    .ph-subtitle {
+      font-size: 19px;
+      color: #CBD5E1;
+      margin-bottom: 2px;
+    }
+    .ph-meta {
+      font-size: 17px;
+      color: #8E95AC;
+    }
+    .ph-size {
+      font-family: 'AutoXFont', 'Tipperary', Arial, sans-serif;
+    }
+    .ph-btn-action {
+      font-family: 'AutoXFont', 'Tipperary', Arial, sans-serif;
+      height: 38px;
+      line-height: 36px;
+      padding: 0 12px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      box-sizing: border-box;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .ph-btn-action.download {
+      background: #0284C7;
+      border: 1px solid #38BDF8;
+      color: #FFFFFF;
+    }
+    .ph-btn-action.download:active {
+      background: #0369A1;
+    }
+    .ph-btn-action.installed {
+      background: #0D2418;
+      border: 1px solid #00FF66;
+      color: #00FF66;
+    }
+    .ph-btn-action.uninstall {
+      background: #2A1215;
+      border: 1px solid #FF4D4D;
+      color: #FF6B6B;
+      margin-left: 6px;
+      padding: 0 10px;
+      font-size: 14px;
+    }
+    .ph-btn-action.uninstall:active {
+      background: #7F1D1D;
+      color: #FFFFFF;
+    }
+    .ph-btn-action.uninstall.confirming {
+      background: #B91C1C;
+      border-color: #FCA5A5;
+      color: #FFFFFF;
+    }
+    .ph-btn-action.busy {
+      background: #2A1E0D;
+      border: 1px solid #F59E0B;
+      color: #F59E0B;
+    }
+    .ph-offline-prompt {
+      background: rgba(176, 42, 42, 0.15);
+      border: 1px solid rgba(255, 77, 77, 0.4);
+      border-radius: 6px;
+      padding: 12px;
+      text-align: center;
+      margin-top: 10px;
+    }
+    .ph-offline-title {
+      font-size: 24px;
+      font-weight: bold;
+      color: #FF4D4D;
+      margin-bottom: 5px;
+    }
+    .ph-offline-body {
+      font-size: 19px;
+      color: #E2E8F0;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+    .ph-btn-retry {
+      background: #B02A2A;
+      border: 1px solid #FF4D4D;
+      color: #FFFFFF;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .close-btn {
+      position: absolute; top: 0; right: 0; width: 32px; height: 32px; border-radius: 6px;
+      background: #252830; border: 1px solid #3A3E4A; color: #A0A0A5; font-size: 14px; font-weight: bold; line-height: 30px; text-align: center; cursor: pointer;
+    }
+    .close-btn:active { background: #B02A2A; color: #FFF; }
+
+    /* Main Single-Pane Body & Category Tabs (Opera 12 Presto Safe) */
+    .plugin-category-tabs {
+      width: 100%;
+      margin-top: 6px;
+      margin-bottom: 6px;
+      padding: 0 2px;
+      border-bottom: 1px solid #2B3042;
+      box-sizing: border-box;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .plugin-cat-tab {
+      display: inline-block;
+      vertical-align: bottom;
+      padding: 5px 12px;
+      margin-right: 5px;
+      margin-bottom: -1px;
+      background: #141720;
+      border: 1px solid #242836;
+      border-bottom: 1px solid #2B3042;
+      border-radius: 5px 5px 0 0;
+      color: #8E95AC;
+      font-size: 11.5px;
+      font-weight: bold;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+    }
+    .plugin-cat-tab:active {
+      background: #1A1E2A;
+      color: #FFFFFF;
+    }
+    .plugin-cat-tab.active {
+      background: #1B2230;
+      border-color: #38BDF8;
+      border-bottom: 2px solid #38BDF8;
+      color: #FFFFFF;
+    }
+    .ph-tabs-channel-tag {
+      float: right;
+      margin-top: 2px;
+      padding: 3px 9px;
+      background: #141720;
+      border: 1px solid #2A3040;
+      border-radius: 4px;
+      color: #8E95AC;
+      font-size: 11px;
+      font-family: monospace;
+      font-weight: bold;
+    }
+    .card-body { width: 100%; margin-top: 4px; height: 340px; overflow: hidden !important; padding-right: 4px; box-sizing: border-box; }
+
+    /* AutoX Viewport & Custom Scrollbar Indicator */
+    .autox-scroll-viewport {
+      position: relative;
+      overflow: hidden !important; /* Disables native OS grey scrollbars completely */
+      box-sizing: border-box;
+    }
+    .autox-scroll-content {
+      position: relative;
+      top: 0px;
+      width: 100%;
+      box-sizing: border-box;
+      -o-transition: top 0ms cubic-bezier(0.1, 0.57, 0.1, 1);
+      -webkit-transition: top 0ms cubic-bezier(0.1, 0.57, 0.1, 1);
+      transition: top 0ms cubic-bezier(0.1, 0.57, 0.1, 1);
+    }
+    .autox-scroll-indicator {
+      position: absolute;
+      right: 4px;
+      top: 4px;
+      width: 5px;
+      background: #38BDF8;
+      border-radius: 3px;
+      box-shadow: 0 0 6px rgba(56, 189, 248, 0.85);
+      -webkit-box-shadow: 0 0 6px rgba(56, 189, 248, 0.85);
+      pointer-events: none;
+      z-index: 100;
+      opacity: 0;
+      -o-transition: opacity 250ms ease, top 0ms linear;
+      -webkit-transition: opacity 250ms ease, top 0ms linear;
+      transition: opacity 250ms ease, top 0ms linear;
+    }
+
+    .pane-section-title { font-size: 11px; font-weight: bold; text-transform: uppercase; color: #38BDF8; letter-spacing: 0.9px; margin-bottom: 8px; }
+
+        /* Plugins Grid Layout (2-Column) */
+    .plugins-grid {
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .plugin-button {
+      display: inline-block;
+      width: 48.8%;
+      vertical-align: top;
+      margin-bottom: 10px;
+      margin-right: 2.2%;
+      background: #262B36;
+      background: -webkit-linear-gradient(top, #2E3442, #20242E);
+      background: -o-linear-gradient(top, #2E3442, #20242E);
+      background: linear-gradient(to bottom, #2E3442, #20242E);
+      border: 1px solid #434B5D;
+      border-top: 1px solid rgba(255, 255, 255, 0.35);
+      border-bottom: 2px solid #14171E;
+      border-radius: 6px;
+      padding: 10px 12px;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      user-select: none;
+      -webkit-user-select: none;
+      box-sizing: border-box;
+      position: relative;
+      overflow: hidden;
+      transition: filter 0.15s ease, border-color 0.15s ease;
+      -o-transition: filter 0.15s ease, border-color 0.15s ease;
+      -webkit-transition: filter 0.15s ease, border-color 0.15s ease;
+    }
+    .plugin-button:nth-child(2n) {
+      margin-right: 0;
+    }
+    .plugin-button:hover {
+      background: #353B4B;
+      border-color: #58637B;
+    }
+    .plugin-button:active, .plugin-button.active {
+      background: #141A24;
+      background: -webkit-linear-gradient(top, #1A2230, #111722);
+      background: -o-linear-gradient(top, #1A2230, #111722);
+      background: linear-gradient(to bottom, #1A2230, #111722);
+      border: 1px solid rgba(0, 255, 102, 0.45);
+      border-top: 1px solid rgba(0, 255, 102, 0.6);
+      border-bottom: 2px solid #090D14;
+      box-shadow: 0 0 12px rgba(0, 255, 102, 0.15), inset 0px 2px 4px rgba(0, 0, 0, 0.6);
+      padding-top: 11px;
+      padding-bottom: 9px;
+    }
+    .plugin-button.busy {
+      cursor: wait;
+      opacity: 0.96;
+      border-color: rgba(56, 189, 248, 0.65);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.22);
+    }
+    .plugin-button.no-tap {
+      cursor: default;
+    }
+    .plugin-button.no-tap:hover {
+      background: #262B36;
+      background: -webkit-linear-gradient(top, #2E3442, #20242E);
+      background: -o-linear-gradient(top, #2E3442, #20242E);
+      background: linear-gradient(to bottom, #2E3442, #20242E);
+      border-color: #434B5D;
+    }
+    .plugin-button.no-tap:active {
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+    .plugin-content {
+      position: relative;
+      padding-right: 64px;
+    }
+    .plugin-title {
+      font-size: 17px;
+      font-weight: bold;
+      color: #FFFFFF;
+      text-shadow: 0px 1px 2px rgba(0, 0, 0, 0.8);
+      margin: 0 0 3px 0;
+      display: block;
+      line-height: 1.2;
+    }
+    .plugin-version-tag {
+      font-family: 'AutoXFont', 'Tipperary', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      color: #F59E0B;
+      letter-spacing: 0.2px;
+      margin-left: 6px;
+      vertical-align: baseline;
+      display: inline-block;
+      text-transform: none;
+    }
+    .plugin-desc {
+      font-size: 12px;
+      color: #A3ADC0;
+      margin: 0;
+      line-height: 1.25;
+      display: block;
+    }
+    .plugin-hold-hint {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      margin-top: 8px;
+      width: 56px;
+      text-align: center;
+      font-size: 9px;
+      font-weight: bold;
+      color: #38BDF8;
+      letter-spacing: 0.1px;
+      line-height: 1.1;
+      white-space: nowrap;
+      display: block;
+    }
+    .plugin-hold-bar {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3px;
+      width: 0%;
+      background-color: #38BDF8;
+      pointer-events: none;
+      transition: none;
+      -webkit-transition: none;
+      -o-transition: none;
+    }
+    .plugin-hold-bar.holding {
+      width: 100%;
+      transition: width 2s linear;
+      -webkit-transition: width 2s linear;
+      -o-transition: width 2s linear;
+    }
+    .plugin-pr-badge {
+      position: absolute;
+      top: 3px;
+      right: 6px;
+      font-size: 9px;
+      font-weight: bold;
+      line-height: 1;
+      letter-spacing: 0.4px;
+      color: #FACC15;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.65);
+      border-radius: 3px;
+      padding: 1px 4px;
+      pointer-events: none;
+    }
+    .status-light, .card-led {
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      margin-top: -13px;
+      width: 20px;
+      height: 20px;
+      border-radius: 10px;
+      -webkit-border-radius: 10px;
+      -o-border-radius: 10px;
+      border: 2px solid #2A303C;
+      background-color: #4B5563;
+      box-shadow: inset 0px 1px 2px rgba(0, 0, 0, 0.65), 0px 1px 1px rgba(255, 255, 255, 0.08);
+      box-sizing: border-box;
+      -webkit-box-sizing: border-box;
+      -o-box-sizing: border-box;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .status-light.inactive, .card-led.inactive {
+      background-color: #4B5563;
+      border-color: #2A303C;
+      box-shadow: inset 0px 1px 2px rgba(0, 0, 0, 0.65), 0px 1px 1px rgba(255, 255, 255, 0.08);
+    }
+    .status-light.installed, .card-led.installed, .plugin-button.active:not(.busy) .status-light {
+      background-color: #22C55E !important;
+      border-color: #0F172A !important;
+      box-shadow: 0px 0px 8px #22C55E, inset 0px 1px 2px rgba(255, 255, 255, 0.4) !important;
+    }
+    .status-light.pending, .card-led.pending, .status-light.installing, .status-light.removing, .plugin-button.busy .status-light {
+      background-color: transparent !important;
+      border: 3px solid rgba(56, 189, 248, 0.22) !important;
+      border-top-color: #38BDF8 !important;
+      border-right-color: #38BDF8 !important;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.35) !important;
+      animation: autoxSpin 0.8s linear infinite;
+      -webkit-animation: autoxSpin 0.8s linear infinite;
+      -o-animation: autoxSpin 0.8s linear infinite;
+    }
+    .ph-spinner {
+      display: inline-block;
+      position: relative;
+      width: 12px;
+      height: 12px;
+      margin-right: 7px;
+      vertical-align: middle;
+      background: #2A1E0D;
+    }
+    .ph-q {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: #1E3A5F;
+    }
+    .ph-q0 { top: 0; left: 0; }
+    .ph-q1 { top: 0; left: 7px; }
+    .ph-q2 { top: 7px; left: 7px; }
+    .ph-q3 { top: 7px; left: 0; }
+    .ph-q.on {
+      background: #38BDF8;
+    }
+    @keyframes autoxSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @-webkit-keyframes autoxSpin {
+      0% { -webkit-transform: rotate(0deg); }
+      100% { -webkit-transform: rotate(360deg); }
+    }
+    @-o-keyframes autoxSpin {
+      0% { -o-transform: rotate(0deg); }
+      100% { -o-transform: rotate(360deg); }
+    }
+
+    .action-label-installing, .action-label-removing {
+      color: #38BDF8;
+      font-weight: bold;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    /* Terminal Console Box Right Pane (Recalculated to fit inside border) */
+    .console-box {
+      width: 100%; height: 380px; background: #08090C; border: 1px solid #2B2F3C; border-radius: 6px; overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+    .term-header { background: #14161F; border-bottom: 1px solid #2B2F3C; padding: 6px 10px; height: 30px; box-sizing: border-box; }
+    .term-title { font-size: 11px; font-weight: bold; color: #8E95AC; }
+    .btn-save-log { float: right; background: #202330; color: #00FF66; border: 1px solid rgba(0,255,102,0.3); padding: 1px 6px; border-radius: 3px; font-size: 10px; font-family: 'AutoXFont', 'AutoXBold', 'Tipperary', Arial, sans-serif; cursor: pointer; }
+    
+    .term-body-scroll { height: 348px; padding: 8px; overflow-y: auto; white-space: pre-wrap; font-family: 'AutoXFont', 'AutoXBold', 'Tipperary', Arial, sans-serif; font-size: 11px; color: #00FF66; box-sizing: border-box; }
+
+    /* About / System Management Modal & Progress Styles */
+    .confirm-modal { position: absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.75); z-index:999; display:none; }
+    .confirm-modal-box {
+      position: absolute; top: 8px; left: 10px; width: 780px; height: 456px;
+      background: rgba(16, 18, 24, 0.98); border: 2px solid #00FF66; border-radius: 8px;
+      padding: 10px 14px; text-align: left;
+      box-shadow: 0 0 14px rgba(0, 255, 102, 0.35), 0 14px 40px rgba(0, 0, 0, 0.95);
+      box-sizing: border-box; overflow: hidden;
+    }
+    .confirm-title { font-size: 16px; font-weight: bold; color: #FF4D4D; margin-top: 4px; margin-bottom: 6px; }
+    .confirm-desc { font-size: 13px; color: #D0D0D5; line-height: 1.45; margin-bottom: 14px; }
+    .btn-cancel { background: #2A2A30; color: #FFFFFF; border: 1px solid #3A3A42; padding: 8px 18px; border-radius: 4px; font-size: 13px; font-weight: bold; cursor: pointer; margin-right: 12px; }
+    .btn-confirm-danger { background: #B02A2A; color: #FFFFFF; border: 1px solid #FF4D4D; padding: 8px 18px; border-radius: 4px; font-size: 13px; font-weight: bold; cursor: pointer; }
+    .btn-nuke-all { background: #B02A2A; color: #FFFFFF; border: 1px solid #FF4D4D; padding: 8px 16px; border-radius: 4px; font-size: 13.5px; font-weight: bold; cursor: pointer; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
+    .btn-nuke-all:hover { background: #C23333; }
+    .btn-save-config { background: #D97706; color: #FFFFFF; border: 1px solid #F59E0B; padding: 8px 16px; border-radius: 4px; font-size: 13.5px; font-weight: bold; cursor: pointer; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
+    .btn-save-config:hover { background: #B45309; }
+    .btn-reinstall { background: #0284C7; color: #FFFFFF; border: 1px solid #38BDF8; padding: 8px 16px; border-radius: 4px; font-size: 13.5px; font-weight: bold; cursor: pointer; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
+    .btn-reinstall:hover { background: #0369A1; }
+    .btn-reinstall-silent { background: #0284C7; color: #FFFFFF; border: 1px solid #38BDF8; padding: 8px 16px; border-radius: 4px; font-size: 13.5px; font-weight: bold; cursor: pointer; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
+    .btn-reinstall-silent:hover { background: #0369A1; }
+
+    .about-col-header {
+      font-size: 16px; font-weight: 800; color: #FFFFFF; text-transform: uppercase; letter-spacing: 0.8px;
+      margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid #282A34; display: flex; align-items: center;
+    }
+    .about-info-item {
+      margin-bottom: 10px; font-size: 13px; line-height: 1.4; color: #D0D0D5;
+    }
+    .about-info-label {
+      color: #8E95AC; font-weight: bold; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px; display: block; margin-bottom: 2px;
+    }
+    .about-info-val {
+      color: #FFFFFF; font-weight: 600; font-size: 13.5px;
+    }
+    .about-contact-box {
+      margin-top: 14px; padding: 0; border: none; background: transparent;
+    }
+
+    .uninstall-steps-list {
+      background: #0E0F13; border: 1px solid #282A34; border-radius: 6px;
+      padding: 10px 16px; margin: 12px 0; text-align: left; font-family: 'AutoXFont', 'Tipperary', Arial, sans-serif; font-size: 13.5px;
+    }
+    .uninstall-step {
+      display: block;
+      width: 100%;
+      clear: both;
+      overflow: hidden;
+      padding: 6px 0; color: #8E95AC; border-bottom: 1px solid #1A1C24;
+      box-sizing: border-box;
+      font-size: 13px;
+    }
+    .uninstall-step:last-child { border-bottom: none; }
+    .uninstall-step.active { color: #38BDF8; font-weight: bold; }
+    .uninstall-step.done { color: #00FF66; }
+    .uninstall-step-badge {
+      float: right;
+      font-size: 11px; font-weight: bold; padding: 2px 8px; border-radius: 3px;
+      text-transform: uppercase; background: #1C1D24; color: #64748B;
+      display: inline-flex; align-items: center;
+    }
+    .uninstall-step.active .uninstall-step-badge { background: rgba(56,189,248,0.2); color: #38BDF8; border: 1px solid rgba(56,189,248,0.4); }
+    .uninstall-step.done .uninstall-step-badge { background: rgba(0,255,102,0.18); color: #00FF66; border: 1px solid rgba(0,255,102,0.35); }
+
+    .autox-spinner {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border: 2px solid rgba(56, 189, 248, 0.25);
+      border-top-color: #38BDF8;
+      border-radius: 50%;
+      -webkit-animation: autox-spin 0.8s linear infinite;
+      animation: autox-spin 0.8s linear infinite;
+      vertical-align: middle;
+      margin-right: 5px;
+    }
+    @-webkit-keyframes autox-spin {
+      0% { -webkit-transform: rotate(0deg); }
+      100% { -webkit-transform: rotate(360deg); }
+    }
+    @keyframes autox-spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .uninstall-countdown-card {
+      display: inline-block; background: rgba(0, 255, 102, 0.12);
+      border: 1px solid rgba(0, 255, 102, 0.4); border-radius: 6px;
+      padding: 8px 20px; font-size: 14px; font-weight: bold; color: #00FF66; margin-top: 8px;
+    }
+    .uninstall-countdown-card.rebooting {
+      background: rgba(255, 77, 77, 0.15);
+      border-color: rgba(255, 77, 77, 0.6);
+      color: #FF4D4D;
+      letter-spacing: 0.2px;
+    }
+
+    /* Drive Space Modal Styles */
+    .drive-space-modal-box {
+      position: absolute; top: 8px; left: 10px; width: 780px; height: 456px;
+      background: rgba(16, 18, 24, 0.98); border: 2px solid #00FF66; border-radius: 8px;
+      padding: 10px 14px; text-align: left;
+      box-shadow: 0 0 14px rgba(0, 255, 102, 0.35), 0 14px 40px rgba(0, 0, 0, 0.95);
+      box-sizing: border-box; overflow: hidden;
+    }
+    .drive-visualizer-container {
+      width: 100%; background: #0E0F14; border: 1px solid #242732;
+      border-radius: 6px; box-sizing: border-box; padding: 8px 12px; margin-bottom: 6px;
+    }
+    .drive-nand-section {
+      display: table; width: 100%; table-layout: fixed; margin-bottom: 6px;
+    }
+    .drive-pie-wrapper {
+      display: table-cell; width: 175px; vertical-align: middle; text-align: center;
+    }
+    .drive-legend-wrapper {
+      display: table-cell; vertical-align: middle; padding-left: 14px;
+    }
+    .drive-legend-title {
+      font-size: 11px; font-weight: bold; text-transform: uppercase; color: #8E95AC; letter-spacing: 0.6px; margin-bottom: 6px; border-bottom: 1px solid #1F222C; padding-bottom: 3px;
+    }
+    .drive-legend-grid {
+      display: table; width: 100%; table-layout: fixed;
+    }
+    .drive-legend-row {
+      display: table-row;
+    }
+    .drive-legend-col {
+      display: table-cell; width: 50%; vertical-align: top; padding-right: 8px;
+    }
+    .drive-legend-item {
+      display: block; margin-bottom: 5px; line-height: 1.15;
+    }
+    .drive-legend-swatch {
+      display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: middle; margin-right: 5px;
+    }
+    .drive-legend-name {
+      display: inline-block; vertical-align: middle; font-size: 12px; font-weight: bold; color: #FFFFFF;
+    }
+    .drive-legend-role {
+      font-size: 10.5px; color: #8E95AC; margin-left: 3px;
+    }
+    .drive-legend-val {
+      font-family: 'AutoXFont', 'Tipperary', Arial, sans-serif;
+      font-size: 11.5px; font-weight: bold; color: #E0E0E5; display: block; padding-left: 15px; margin-top: 1px;
+    }
+
+    /* USB Visual Bar Box */
+    .drive-usb-box {
+      background: #14151C; border: 1px solid #242732; border-radius: 6px; padding: 6px 10px; box-sizing: border-box;
+    }
+    .drive-usb-header {
+      display: table; width: 100%; margin-bottom: 4px;
+    }
+    .drive-usb-title {
+      display: table-cell; vertical-align: middle; font-size: 12px; color: #FFFFFF;
+    }
+    .drive-usb-badge-cell {
+      display: table-cell; vertical-align: middle; text-align: right; width: 140px;
+    }
+    .drive-usb-mount-pill {
+      display: inline-block; margin-left: 6px; background: #252834; color: #8E95AC; font-size: 10.5px; padding: 1px 6px; border-radius: 3px; font-family: 'AutoXFont', 'Tipperary', Arial, sans-serif;
+    }
+    .drive-usb-bar-track {
+      width: 100%; height: 12px; background: #252834; border-radius: 6px; overflow: hidden; position: relative; margin-bottom: 4px;
+    }
+    .drive-usb-bar-used {
+      height: 100%; background: #F59E0B; float: left;
+    }
+    .drive-usb-bar-free {
+      height: 100%; background: #00FF66; float: left;
+    }
+    .drive-usb-bar-empty-label {
+      width: 100%; height: 12px; line-height: 12px; text-align: center; font-size: 9.5px; font-weight: bold; color: #8E95AC; text-transform: uppercase;
+    }
+    .drive-usb-footer {
+      font-family: 'AutoXFont', 'Tipperary', Arial, sans-serif;
+      font-size: 11.5px; color: #8E95AC;
+    }
+    .drive-stat-sep {
+      margin: 0 5px; color: #3A3E4D;
+    }
+    .drive-badge-tag { display: inline-block; vertical-align: middle; white-space: nowrap; padding: 2px 7px; border-radius: 3px; font-size: 11px; font-weight: bold; text-transform: uppercase; }
+    .drive-badge-ok { background: rgba(0, 255, 102, 0.15); color: #00FF66; }
+    .drive-badge-low { background: rgba(245, 158, 11, 0.15); color: #F59E0B; }
+    .drive-badge-critical { background: rgba(255, 77, 77, 0.15); color: #FF4D4D; }
+    .drive-badge-idle { background: rgba(142, 149, 172, 0.15); color: #8E95AC; }
+    .drive-badge-scanning { background: rgba(56, 189, 248, 0.2); color: #38BDF8; }
+    .drive-badge-error { background: rgba(255, 77, 77, 0.2); color: #FF4D4D; }
+    .drive-emmc-box { background: #14151C; border: 1px solid #242732; border-radius: 6px; padding: 6px 10px; box-sizing: border-box; margin-top: 6px; }
+    .drive-emmc-header { display: table; width: 100%; margin-bottom: 4px; }
+    .drive-emmc-title { display: table-cell; vertical-align: middle; font-size: 12px; color: #FFFFFF; }
+    .drive-emmc-output { background: #090A0E; border: 1px solid #1E212A; border-radius: 4px; padding: 4px 6px; font-family: 'AutoXFont', 'Tipperary', monospace, sans-serif; font-size: 10px; line-height: 1.25; max-height: 40px; overflow-y: auto; box-sizing: border-box; }
+    .drive-emmc-output-text { color: #8E95AC; white-space: pre-wrap; word-break: break-all; }
+    .drive-emmc-output-success { color: #00FF66 !important; font-weight: bold; }
+    .drive-emmc-output-error { color: #FF4D4D !important; font-weight: bold; }
+    .drive-summary-card { display: table; table-layout: fixed; width: 100%; box-sizing: border-box; background: #14151C; border-radius: 6px; padding: 6px 2px; margin-top: 8px; margin-bottom: 8px; font-size: 13px; color: #A0A0A5; }
+    .drive-summary-item { display: table-cell; width: 25%; text-align: center; vertical-align: middle; box-sizing: border-box; padding: 2px 4px; border-right: 1px solid #242732; }
+    .drive-summary-item:last-child { border-right: none; }
+    .drive-summary-label { display: block; font-size: 10.5px; text-transform: uppercase; color: #8E95AC; font-weight: bold; letter-spacing: 0.5px; margin-bottom: 2px; white-space: nowrap; }
+    .drive-summary-val {
+      font-family: 'AutoXFont', 'Tipperary', Arial, sans-serif;
+      display: block; font-size: 13.2px; font-weight: bold; color: #FFFFFF; white-space: nowrap;
+    }
+    .btn-drive-refresh {
+      height: 32px; line-height: 30px; box-sizing: border-box; -webkit-box-sizing: border-box; -o-box-sizing: border-box;
+      background: #252830; color: #00FF66; border: 1px solid rgba(0, 255, 102, 0.45);
+      padding: 0 10px; border-radius: 6px; -webkit-border-radius: 6px; -o-border-radius: 6px;
+      font-size: 11.5px; font-weight: bold; cursor: pointer; display: inline-block; vertical-align: middle;
+    }
+    .btn-drive-refresh:hover, .btn-drive-refresh:active { background: #1C1D24; border-color: #00FF66; }
+  
+    /* Full Screen Console Modal Window */
+    .console-modal-box {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      width: 780px;
+      height: 456px;
+      background: rgba(16, 18, 24, 0.98);
+      border: 2px solid #00FF66;
+      border-radius: 8px;
+      -o-border-radius: 8px;
+      -webkit-border-radius: 8px;
+      padding: 8px 14px;
+      text-align: left;
+      box-shadow: 0 0 14px rgba(0, 255, 102, 0.35), 0 14px 40px rgba(0, 0, 0, 0.95);
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+    .btn-console-action {
+      height: 32px;
+      line-height: 30px;
+      box-sizing: border-box;
+      -webkit-box-sizing: border-box;
+      -o-box-sizing: border-box;
+      background: #252830;
+      border: 1px solid #3A3E4A;
+      color: #A0A0A5;
+      padding: 0 12px;
+      border-radius: 6px;
+      -webkit-border-radius: 6px;
+      -o-border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: bold;
+      font-family: 'AutoXFont', 'Tipperary', Arial, sans-serif;
+      cursor: pointer;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    .btn-console-action:hover, .btn-console-action:active {
+      background: #1C1D24;
+      border-color: #00FF66;
+      color: #00FF66;
+    }
+    .btn-console-action.save {
+      color: #00FF66;
+      border: 1px solid rgba(0, 255, 102, 0.45);
+    }
+    .console-modal-body {
+      width: 100%;
+      height: 388px;
+      padding: 4px 8px;
+      overflow: hidden !important;
+      font-family: 'AutoXFont', 'AutoXBold', 'Tipperary', Arial, sans-serif;
+      font-size: 11.5px;
+      color: #FFFFFF;
+      background: #0E0F14;
+      border: 1px solid #242732;
+      border-radius: 6px;
+      box-sizing: border-box;
+      white-space: normal;
+      line-height: 1.3;
+      margin-top: 0px;
+      margin-bottom: 0px;
+    }
+    .term-log-line {
+      margin: 0 0 2px 0;
+      padding: 0;
+      line-height: 1.3;
+      color: #FFFFFF;
+      white-space: pre-wrap;
+      word-break: break-all;
+      font-family: 'AutoXFont', 'AutoXBold', 'Tipperary', Arial, sans-serif;
+    }
+
+    /* Mazda Connect (JCI) Tactile Button Press Feedback - Instant 0ms Visual Response */
+    .pressed, button:active, .plugin-button:active, .close-btn:active {
+      transition: none !important;
+      -webkit-transition: none !important;
+      -o-transition: none !important;
+    }
+    .plugin-button.pressed {
+      background: #181E29 !important;
+      border: 1px solid #00FF66 !important;
+      border-top: 1px solid rgba(0, 255, 102, 0.8) !important;
+      box-shadow: 0 0 6px rgba(0, 255, 102, 0.35), inset 0px 2px 4px rgba(0, 0, 0, 0.8) !important;
+      padding-top: 11px !important;
+      padding-bottom: 9px !important;
+      transform: translateY(1px);
+      -webkit-transform: translateY(1px);
+      -o-transform: translateY(1px);
+    }
+    .status-badge.pressed {
+      background: rgba(0, 255, 102, 0.28) !important;
+      border-color: #00FF66 !important;
+      box-shadow: 0 0 8px rgba(0, 255, 102, 0.5) !important;
+      transform: translateY(1px);
+      -webkit-transform: translateY(1px);
+      -o-transform: translateY(1px);
+    }
+    .close-btn.pressed, .drive-modal-close-btn.pressed {
+      background: #B02A2A !important;
+      color: #FFFFFF !important;
+      border-color: #FF4D4D !important;
+      box-shadow: 0 0 8px rgba(255, 77, 77, 0.6) !important;
+      transform: translateY(1px);
+      -webkit-transform: translateY(1px);
+      -o-transform: translateY(1px);
+    }
+    .btn-confirm-danger.pressed {
+      background: #801818 !important;
+      border-color: #FF6B6B !important;
+      box-shadow: 0 0 10px rgba(255, 77, 77, 0.7) !important;
+      transform: translateY(1px);
+      -webkit-transform: translateY(1px);
+      -o-transform: translateY(1px);
+    }
+    .btn-cancel.pressed {
+      background: #1C1D24 !important;
+      border-color: #71717A !important;
+      transform: translateY(1px);
+      -webkit-transform: translateY(1px);
+      -o-transform: translateY(1px);
+    }
+    .btn-drive-refresh.pressed, .btn-console-action.pressed {
+      background: #252830 !important;
+      border-color: #00FF66 !important;
+      transform: translateY(1px);
+      -webkit-transform: translateY(1px);
+      -o-transform: translateY(1px);
+    }
+    .btn-save-log.pressed {
+      background: #00FF66 !important;
+      color: #08090C !important;
+      transform: translateY(1px);
+      -webkit-transform: translateY(1px);
+      -o-transform: translateY(1px);
+    }
+    .btn-nuke-all.pressed {
+      background: #801818 !important;
+      border-color: #FF6B6B !important;
+      transform: translateY(1px);
+      -webkit-transform: translateY(1px);
+      -o-transform: translateY(1px);
+    }
+    .btn-save-config.pressed {
+      background: #92400E !important;
+      border-color: #FBBF24 !important;
+      transform: translateY(1px);
+      -webkit-transform: translateY(1px);
+      -o-transform: translateY(1px);
+    }
+    .btn-reinstall.pressed {
+      background: #0369A1 !important;
+      border-color: #7DD3FC !important;
+      transform: translateY(1px);
+      -webkit-transform: translateY(1px);
+      -o-transform: translateY(1px);
+    }
+    .drive-mount-pill.pressed {
+      background: #3B4252 !important;
+      color: #FFFFFF !important;
+      transform: translateY(1px);
+      -webkit-transform: translateY(1px);
+      -o-transform: translateY(1px);
+    }
+    button.pressed, [data-fast-touch].pressed, [data-btn].pressed, .autox-btn.pressed {
+      filter: brightness(0.85);
+      transform: translateY(1px);
+      -webkit-transform: translateY(1px);
+      -o-transform: translateY(1px);
+    }
+</style>
+  <!-- AutoX Canonical System Version (Synchronous ES5 Global) -->
+  <script type="text/javascript" src="js/version.js"></script>
+
+  <!-- AutoX Universal Modular JavaScript Suite -->
+  <script type="text/javascript" src="js/core.js"></script>
+  <script type="text/javascript" src="js/button.js"></script>
+  <script type="text/javascript" src="js/scroll.js"></script>
+  <script type="text/javascript" src="js/modal.js"></script>
+
+  <!-- AutoX Dynamic Plugins Manifest (Synchronous OEM Load) -->
+  <script type="text/javascript" src="plugins.js"></script>
+
+  <!-- AutoX Modular Plugin UI Scripts (Independent plugin screens) -->
+  <script type="text/javascript" src="plugins/ui/drive.js"></script>
+  <script type="text/javascript" src="plugins/ui/recovery.js"></script>
+  <script type="text/javascript" src="js/plugin_handler.js"></script>
+</head>
+<body>
+
+  <div class="interface-card" id="main-card">
+    
+    <!-- Header -->
+    <div class="card-header">
+      <div class="card-title">
+        <table cellspacing="0" cellpadding="0" style="border: none; margin: 0; padding: 0; display: inline-table; vertical-align: middle;">
+          <tr>
+            <td style="vertical-align: middle; padding-right: 8px;">
+              <svg class="autox-logo-brand" viewBox="0 0 98 30" width="98" height="30" onclick="uninstallAutoX()" style="cursor: pointer;" title="About AutoX System Tools">
+                <path fill="#FFFFFF" d="M 11,3.5 L 15.8,3.5 L 22,27.5 L 16.6,27.5 L 15,21 L 7,21 L 5.4,27.5 L 0,27.5 Z M 11,8.5 L 8.1,16.5 L 13.9,16.5 Z M 24,9.5 L 29.4,9.5 L 29.4,21.5 C 29.4,23 30.5,23.5 31.8,23.5 C 33.1,23.5 34.2,23 34.2,21.5 L 34.2,9.5 L 39.5,9.5 L 39.5,27.5 L 34.4,27.5 L 34.4,25.2 C 33.2,26.8 30.8,27.5 28.5,27.5 C 25.5,27.5 24,25.6 24,22.4 Z M 43,4.5 L 48.2,4.5 L 48.2,9.5 L 52,9.5 L 52,13.8 L 48.2,13.8 L 48.2,21.2 C 48.2,22.6 49,23.2 50.4,23.2 L 52,23.2 L 52,27.5 C 49.5,27.5 47,27.5 45,26.4 C 43,25.2 43,23 43,20.8 L 43,13.8 L 40,13.8 L 40,9.5 L 43,9.5 Z M 61,9.5 C 66.2,9.5 70,13.3 70,18.5 C 70,23.7 66.2,27.5 61,27.5 C 55.8,27.5 52,23.7 52,18.5 C 52,13.3 55.8,9.5 61,9.5 Z M 61,14.2 C 58.5,14.2 57.5,16 57.5,18.5 C 57.5,21 58.5,22.8 61,22.8 C 63.5,22.8 64.5,21 64.5,18.5 C 64.5,16 63.5,14.2 61,14.2 Z M 73,4 L 79.8,4 L 84.5,11 L 89.2,4 L 96,4 L 88.5,15.5 L 96.5,27.5 L 89.7,27.5 L 84.5,19.8 L 79.3,27.5 L 72.5,27.5 L 80.5,15.5 Z"/>
+              </svg>
+            </td>
+            <td style="vertical-align: middle; line-height: 1.1;">
+              <div class="autox-brand-sub">System Tools</div>
+              <div class="version-tag" data-sys-ver="true"></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="header-badges">
+        <div id="system-status-pill" class="status-badge" style="cursor: pointer;" onclick="openRecoveryModal()" title="AutoX Recovery Active">
+          <span class="dot-indicator"></span><span id="recovery-title-text">Recovery Tools</span>
+        </div>
+        <div id="drive-space-badge" class="status-badge" onclick="openDriveSpaceModal()" title="Drive Tools - Storage & Partition Telemetry">
+          <span class="dot-indicator" id="drive-space-dot"></span><span id="drive-space-text">Drive Tools</span>
+        </div>
+        <div id="plugin-tools-badge" class="status-badge" style="color: #00FF66; background: rgba(0,255,102,0.12); border-color: rgba(0,255,102,0.35);" onclick="openPluginTools()" title="OTA Tools - System &amp; Plugin OTA">
+          <span class="dot-indicator" id="plugin-tools-dot"></span><span id="plugin-tools-text">OTA Tools</span>
+        </div>
+        <div id="console-badge" class="status-badge" style="color: #00FF66; background: rgba(0,255,102,0.12); border-color: rgba(0,255,102,0.35);" onclick="openConsoleModal()" title="System Console - Output Logs">
+          <span class="dot-indicator"></span>Console
+        </div>
+      </div>
+      <button class="close-btn" onclick="closeAutoX()">X</button>
+      <div style="clear: both; height: 8px; font-size: 1px; line-height: 1px;"></div>
+      <div class="header-divider-line"></div>
+    </div>
+
+    <!-- Category Tab Strip (Populated Categories Only) -->
+    <div id="plugin-category-tabs" class="plugin-category-tabs"></div>
+
+    <!-- Main Content: Full Screen Plugins List -->
+    <div class="card-body autox-scroll-viewport">
+      <div class="autox-scroll-content">
+        <div id="dynamic-plugins-list" class="plugins-grid"></div>
+      </div>
+      <div class="autox-scroll-indicator"></div>
+    </div>
+
+    <!-- OTA Tools (System & Plugin OTA Repository Handler) Screen -->
+    <div id="plugin-tools-screen" style="display: none;">
+      <!-- Header bar for OTA Tools Screen -->
+      <div class="ph-header-bar">
+        <table cellspacing="0" cellpadding="0" style="border: none; margin: 0; padding: 0; width: 100%; height: 32px;">
+          <tr>
+            <td style="vertical-align: middle; text-align: left;">
+              <table cellspacing="0" cellpadding="0" style="border: none; margin: 0; padding: 0; display: inline-table;">
+                <tr>
+                  <td style="vertical-align: middle; padding-right: 8px;">
+                    <svg class="autox-logo-brand" viewBox="0 0 98 30" width="98" height="30" style="cursor: default;">
+                      <path fill="#FFFFFF" d="M 11,3.5 L 15.8,3.5 L 22,27.5 L 16.6,27.5 L 15,21 L 7,21 L 5.4,27.5 L 0,27.5 Z M 11,8.5 L 8.1,16.5 L 13.9,16.5 Z M 24,9.5 L 29.4,9.5 L 29.4,21.5 C 29.4,23 30.5,23.5 31.8,23.5 C 33.1,23.5 34.2,23 34.2,21.5 L 34.2,9.5 L 39.5,9.5 L 39.5,27.5 L 34.4,27.5 L 34.4,25.2 C 33.2,26.8 30.8,27.5 28.5,27.5 C 25.5,27.5 24,25.6 24,22.4 Z M 43,4.5 L 48.2,4.5 L 48.2,9.5 L 52,9.5 L 52,13.8 L 48.2,13.8 L 48.2,21.2 C 48.2,22.6 49,23.2 50.4,23.2 L 52,23.2 L 52,27.5 C 49.5,27.5 47,27.5 45,26.4 C 43,25.2 43,23 43,20.8 L 43,13.8 L 40,13.8 L 40,9.5 L 43,9.5 Z M 61,9.5 C 66.2,9.5 70,13.3 70,18.5 C 70,23.7 66.2,27.5 61,27.5 C 55.8,27.5 52,23.7 52,18.5 C 52,13.3 55.8,9.5 61,9.5 Z M 61,14.2 C 58.5,14.2 57.5,16 57.5,18.5 C 57.5,21 58.5,22.8 61,22.8 C 63.5,22.8 64.5,21 64.5,18.5 C 64.5,16 63.5,14.2 61,14.2 Z M 73,4 L 79.8,4 L 84.5,11 L 89.2,4 L 96,4 L 88.5,15.5 L 96.5,27.5 L 89.7,27.5 L 84.5,19.8 L 79.3,27.5 L 72.5,27.5 L 80.5,15.5 Z"/>
+                    </svg>
+                  </td>
+                  <td style="vertical-align: middle; line-height: 1.1;">
+                    <div class="autox-brand-sub" id="ph-brand-sub-title" style="color: #D1D5DB;">OTA Tools <span class="plugin-version-tag" data-plugin-ver="plugin_handler" style="color: #F59E0B; font-size: 11px; font-weight: bold; margin-left: 5px;"></span></div>
+                    <div class="version-tag" style="color: #00FF66;">System &amp; Plugin OTA</div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+            <td style="vertical-align: middle; text-align: right; padding-right: 38px; white-space: nowrap;">
+              <span style="display: inline-block; vertical-align: middle; margin-right: 6px;">
+                <button id="ph-btn-env-prod" class="ph-env-btn active-prod" onclick="setPluginToolsEnvironment('prod')" title="Production Channel (Release-Branch)">Prod</button>
+                <button id="ph-btn-env-nonprod" class="ph-env-btn" onclick="setPluginToolsEnvironment('nonprod')" title="Testing Channel (PreRelease-Branch / Prerelease-Branch)">Non-Prod</button>
+                <button id="ph-btn-env-usb" class="ph-env-btn" onclick="setPluginToolsEnvironment('usb')" title="Offline USB Packages (autox/plugins/*.zip)">USB</button>
+                <button id="ph-btn-env-installed" class="ph-env-btn" onclick="setPluginToolsEnvironment('installed')" title="Installed Plugins on CMU">Installed</button>
+              </span>
+              <span id="ph-net-dot" class="dot-indicator" style="background: #F59E0B; box-shadow: 0 0 8px #F59E0B; width: 8px; height: 8px; vertical-align: middle; margin-right: 4px;"></span>
+              <span id="ph-net-text" style="color: #F59E0B; font-weight: bold; font-size: 13px; vertical-align: middle; margin-right: 6px;">Checking...</span>
+              <button id="ph-btn-check-net" class="ph-btn-check" onclick="refreshPluginToolsView()">Retry</button>
+            </td>
+          </tr>
+        </table>
+        <button class="close-btn" onclick="closePluginTools()">X</button>
+        <div style="clear: both; height: 6px; font-size: 1px; line-height: 1px;"></div>
+        <div class="header-divider-line"></div>
+      </div>
+
+      <!-- OTA Tools Category Tab Strip (Prod, Non-Prod, Installed; hidden in USB ZIP scan) -->
+      <div id="ph-category-tabs" class="plugin-category-tabs" style="display: none;"></div>
+
+      <!-- Catalog Scroll Container (Available Remote Packages) -->
+      <div id="ph-catalog-scroll" style="width: 100%; height: 370px; overflow-y: auto; padding-right: 2px; box-sizing: border-box; margin-top: 4px;">
+        <div id="ph-catalog-list"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Universal Plugin UI Modal Container -->
+  <div id="dynamic-plugin-modal" class="confirm-modal" style="display: none;">
+    <div id="dynamic-plugin-modal-box" class="drive-space-modal-box">
+      <!-- Dynamic plugin UI loaded asynchronously from plugins/ui/{plugin_id}.html -->
+    </div>
+  </div>
+
+  <!-- Unified Plugin Post-Enablement CMU Reboot Modal (REBOOT_REQUIRED="true") -->
+  <div id="plugin-reboot-modal" class="confirm-modal" style="display: none;">
+    <div style="position: absolute; top: 110px; left: 160px; width: 480px; background: rgba(16, 18, 24, 0.98); border: 2px solid #38BDF8; border-radius: 8px; padding: 16px 20px; text-align: left; box-shadow: 0 0 24px rgba(56, 189, 248, 0.35), 0 14px 40px rgba(0, 0, 0, 0.95); box-sizing: border-box; z-index: 1000;">
+      <!-- Card Top Header -->
+      <div style="margin-bottom: 12px; position: relative; height: 28px; border-bottom: 1px solid #282A34; padding-bottom: 6px;">
+        <table cellspacing="0" cellpadding="0" style="border: none; margin: 0; padding: 0; display: inline-table; vertical-align: middle;">
+          <tr>
+            <td style="vertical-align: middle; padding-right: 8px;">
+              <svg class="autox-logo-brand" viewBox="0 0 98 30" width="70" height="21">
+                <path fill="#FFFFFF" d="M 11,3.5 L 15.8,3.5 L 22,27.5 L 16.6,27.5 L 15,21 L 7,21 L 5.4,27.5 L 0,27.5 Z M 11,8.5 L 8.1,16.5 L 13.9,16.5 Z M 24,9.5 L 29.4,9.5 L 29.4,21.5 C 29.4,23 30.5,23.5 31.8,23.5 C 33.1,23.5 34.2,23 34.2,21.5 L 34.2,9.5 L 39.5,9.5 L 39.5,27.5 L 34.4,27.5 L 34.4,25.2 C 33.2,26.8 30.8,27.5 28.5,27.5 C 25.5,27.5 24,25.6 24,22.4 Z M 43,4.5 L 48.2,4.5 L 48.2,9.5 L 52,9.5 L 52,13.8 L 48.2,13.8 L 48.2,21.2 C 48.2,22.6 49,23.2 50.4,23.2 L 52,23.2 L 52,27.5 C 49.5,27.5 47,27.5 45,26.4 C 43,25.2 43,23 43,20.8 L 43,13.8 L 40,13.8 L 40,9.5 L 43,9.5 Z M 61,9.5 C 66.2,9.5 70,13.3 70,18.5 C 70,23.7 66.2,27.5 61,27.5 C 55.8,27.5 52,23.7 52,18.5 C 52,13.3 55.8,9.5 61,9.5 Z M 61,14.2 C 58.5,14.2 57.5,16 57.5,18.5 C 57.5,21 58.5,22.8 61,22.8 C 63.5,22.8 64.5,21 64.5,18.5 C 64.5,16 63.5,14.2 61,14.2 Z M 73,4 L 79.8,4 L 84.5,11 L 89.2,4 L 96,4 L 88.5,15.5 L 96.5,27.5 L 89.7,27.5 L 84.5,19.8 L 79.3,27.5 L 72.5,27.5 L 80.5,15.5 Z"/>
+              </svg>
+            </td>
+            <td style="vertical-align: middle; line-height: 1.1;">
+              <div style="font-size: 12px; font-weight: bold; color: #D1D5DB; text-transform: uppercase;">System Reboot Required</div>
+            </td>
+          </tr>
+        </table>
+        <button type="button" class="close-btn" onclick="closePluginRebootModal()" title="Close Window" style="position: absolute; right: 0; top: 0; font-size: 13px; line-height: 18px; width: 22px; height: 22px;">X</button>
+      </div>
+
+      <!-- Action Prompt View -->
+      <div id="plugin-reboot-view" style="width: 100%;">
+        <div style="background: #14151C; border: 1px solid #1E3A5F; border-left: 4px solid #38BDF8; border-radius: 6px; padding: 14px 16px; margin-bottom: 16px;">
+          <div id="plugin-reboot-title" style="color: #38BDF8; font-weight: 800; font-size: 16px; margin-bottom: 6px; letter-spacing: 0.3px;">
+            Plugin Enabled
+          </div>
+          <div style="color: #CBD5E1; font-size: 13px; line-height: 1.45;">
+            This plugin requires for the system to reboot in order to work.
+          </div>
+        </div>
+
+        <!-- Buttons: Reboot Later and Reboot Now -->
+        <table cellspacing="0" cellpadding="0" style="width: 100%; border: none;">
+          <tr>
+            <td style="text-align: right; padding-top: 2px;">
+              <button type="button" class="btn-cancel" onclick="closePluginRebootModal()" style="padding: 8px 20px; font-size: 13px; margin-right: 12px;">Reboot Later</button>
+              <button type="button" id="btn-plugin-reboot-confirm" class="btn-reinstall" onclick="executePluginSoftReboot()" style="background: #0284C7; border: 1px solid #38BDF8; padding: 8px 24px; font-size: 13px; font-weight: bold; color: #FFFFFF; cursor: pointer;">Reboot Now</button>
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- In-Progress Reboot View (5-second countdown like reinstall) -->
+      <div id="plugin-reboot-progress-view" style="display: none; width: 100%; margin-top: 18px; text-align: center; padding-bottom: 8px;">
+        <div style="font-size: 17px; font-weight: 800; color: #00FF66; margin-bottom: 8px; letter-spacing: 0.3px;">
+          Soft Reboot Initiated
+        </div>
+        <div style="font-size: 12px; color: #CBD5E1; margin-bottom: 12px;">
+          Setting <code style="color: #38BDF8; font-weight: bold;">clean_reboot</code> flag and restarting CMU...
+        </div>
+        <div id="plugin-countdown-msg">
+          <div class="uninstall-countdown-card">Rebooting CMU in <span id="plugin-reboot-seconds">5</span>s...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About & Uninstallation Modal -->
+  <div id="uninstall-modal" class="confirm-modal">
+    <div class="confirm-modal-box">
+      <!-- Card Top Header (Matches Overlay GUI) -->
+      <div class="card-header">
+        <div class="card-title">
+          <table cellspacing="0" cellpadding="0" style="border: none; margin: 0; padding: 0; display: inline-table; vertical-align: middle;">
+            <tr>
+              <td style="vertical-align: middle; padding-right: 8px;">
+                <svg class="autox-logo-brand" viewBox="0 0 98 30" width="98" height="30">
+                  <path fill="#FFFFFF" d="M 11,3.5 L 15.8,3.5 L 22,27.5 L 16.6,27.5 L 15,21 L 7,21 L 5.4,27.5 L 0,27.5 Z M 11,8.5 L 8.1,16.5 L 13.9,16.5 Z M 24,9.5 L 29.4,9.5 L 29.4,21.5 C 29.4,23 30.5,23.5 31.8,23.5 C 33.1,23.5 34.2,23 34.2,21.5 L 34.2,9.5 L 39.5,9.5 L 39.5,27.5 L 34.4,27.5 L 34.4,25.2 C 33.2,26.8 30.8,27.5 28.5,27.5 C 25.5,27.5 24,25.6 24,22.4 Z M 43,4.5 L 48.2,4.5 L 48.2,9.5 L 52,9.5 L 52,13.8 L 48.2,13.8 L 48.2,21.2 C 48.2,22.6 49,23.2 50.4,23.2 L 52,23.2 L 52,27.5 C 49.5,27.5 47,27.5 45,26.4 C 43,25.2 43,23 43,20.8 L 43,13.8 L 40,13.8 L 40,9.5 L 43,9.5 Z M 61,9.5 C 66.2,9.5 70,13.3 70,18.5 C 70,23.7 66.2,27.5 61,27.5 C 55.8,27.5 52,23.7 52,18.5 C 52,13.3 55.8,9.5 61,9.5 Z M 61,14.2 C 58.5,14.2 57.5,16 57.5,18.5 C 57.5,21 58.5,22.8 61,22.8 C 63.5,22.8 64.5,21 64.5,18.5 C 64.5,16 63.5,14.2 61,14.2 Z M 73,4 L 79.8,4 L 84.5,11 L 89.2,4 L 96,4 L 88.5,15.5 L 96.5,27.5 L 89.7,27.5 L 84.5,19.8 L 79.3,27.5 L 72.5,27.5 L 80.5,15.5 Z"/>
+                </svg>
+              </td>
+              <td style="vertical-align: middle; line-height: 1.1;">
+                <div class="autox-brand-sub">System Tools</div>
+                <div class="version-tag" data-sys-ver="true"></div>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <button type="button" class="close-btn" onclick="hideUninstallModal()" title="Close About GUI">X</button>
+        <div style="clear: both; height: 8px; font-size: 1px; line-height: 1px;"></div>
+        <div class="header-divider-line"></div>
+      </div>
+
+      <!-- Two-Column About & Uninstall View -->
+      <div id="uninstall-confirm-view" style="width: 100%; margin-top: 10px;">
+        <table cellspacing="0" cellpadding="0" style="width: 100%; border: none; border-collapse: collapse; table-layout: fixed;">
+          <tr>
+            <!-- Column 1: Uninstall & Reinstall (with 1px silver border separator) -->
+            <td style="width: 50%; vertical-align: top; padding-right: 18px; border-right: 1px solid #C0C0C8; text-align: left;">
+              <div class="about-col-header" style="color: #FF4D4D;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="display: inline-block; vertical-align: middle; margin-right: 6px;">
+                  <path d="M12 2L1 21h22L12 2z" fill="#FFC107" stroke="#FFB300" stroke-width="1"/>
+                  <path d="M12 8v5M12 16.5v1.5" stroke="#18181B" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+                Uninstall / Reinstall
+              </div>
+
+              <!-- Combined Uninstall Option Box (Nuke All + Save Config) -->
+              <div style="background: #14151C; border: 1px solid #4A232A; border-left: 4px solid #FF4D4D; border-radius: 5px; padding: 10px 12px; margin-bottom: 12px;">
+                <div style="color: #FF5A5A; font-weight: 800; margin-bottom: 4px; font-size: 14px; letter-spacing: 0.2px;">Uninstall</div>
+                <div style="color: #E2E4E9; font-size: 12.5px; line-height: 1.4; margin-bottom: 8px;">
+                  Reverts the CMU back to stock. Choose <strong>Nuke All</strong> to wipe all files, or <strong>Save Config</strong> to preserve your settings and logs.
+                </div>
+                <table cellspacing="0" cellpadding="0" style="width: 100%; border: none; border-collapse: collapse;">
+                  <tr>
+                    <td style="width: 50%; padding-right: 4px; vertical-align: middle;">
+                      <button class="btn-nuke-all" onclick="executeUninstall('nuke')" style="width: 100%; text-align: center; box-sizing: border-box; padding: 7px 8px; font-size: 12.5px;">Nuke All</button>
+                    </td>
+                    <td style="width: 50%; padding-left: 4px; vertical-align: middle;">
+                      <button class="btn-save-config" onclick="executeUninstall('save_config')" style="width: 100%; text-align: center; box-sizing: border-box; padding: 7px 8px; font-size: 12.5px;">Save Config</button>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+
+              <!-- Reinstall Option Box -->
+              <div style="background: #14151C; border: 1px solid #1E3A5F; border-left: 4px solid #38BDF8; border-radius: 5px; padding: 10px 12px; margin-bottom: 6px;">
+                <div style="color: #38BDF8; font-weight: 800; margin-bottom: 4px; font-size: 14px; letter-spacing: 0.2px;">Reinstall</div>
+                <div style="color: #E2E4E9; font-size: 12.5px; line-height: 1.4; margin-bottom: 8px;">
+                  Reinstalls or updates AutoX tools directly from USB without needing SSH, serial, or a keyboard (<code style="color: #38BDF8; font-family: 'AutoXFont', 'Tipperary', Arial, sans-serif; font-size: 11px;">sh /tmp/mnt/sda1/autox/autoxrun.sh</code>).
+                </div>
+                <button class="btn-reinstall" onclick="showReinstallPrompt()" style="width: 100%; text-align: center; box-sizing: border-box; padding: 8px 12px; font-size: 13.5px;">Reinstall</button>
+              </div>
+            </td>
+
+            <!-- Column 2: About AutoX System Tools -->
+            <td style="width: 50%; vertical-align: top; padding-left: 18px; text-align: left;">
+              <div class="about-col-header" style="color: #00FF66;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="display: inline-block; vertical-align: middle; margin-right: 6px;">
+                  <circle cx="12" cy="12" r="10" stroke="#00FF66" stroke-width="2"/>
+                  <line x1="12" y1="16" x2="12" y2="12" stroke="#00FF66" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="12" cy="8" r="1" fill="#00FF66"/>
+                </svg>
+                About
+              </div>
+
+              <div class="about-info-item">
+                <span class="about-info-label">Environment</span>
+                <span class="about-info-val">Firmware 74.00.324 (cmu-armv7l)</span>
+              </div>
+
+              <div class="about-info-item">
+                <span class="about-info-label">Architecture &amp; Engine</span>
+                <span class="about-info-val">Opera 12 Presto • Embedded CGI Bus</span>
+              </div>
+
+              <!-- Contact Information Box with Email QR Code (Enlarged, Borderless) -->
+              <div class="about-contact-box">
+                <table style="width: 100%; border-collapse: collapse;">
+                  <tr>
+                    <td style="vertical-align: top; padding-right: 10px;">
+                      <div style="font-size: 12px; font-weight: bold; color: #FFFFFF; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; text-align: left;">
+                        Contact &amp; Support
+                      </div>
+                      <div style="font-size: 12.5px; color: #D0D0D5; line-height: 1.5;">
+                        <div>Email: <a href="mailto:autoxadvice@gmail.com" style="color: #00FF66; text-decoration: none; font-weight: bold; font-size: 13px;">autoxadvice@gmail.com</a></div>
+                        <div style="font-size: 11px; color: #8E95AC; margin-top: 5px;">For bug reports, tweak requests, and CMU compatibility inquiries.</div>
+                      </div>
+                    </td>
+                    <td style="width: 104px; text-align: center; vertical-align: middle;">
+                      <div style="background: #FFFFFF; padding: 4px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,0.6); display: inline-block;">
+                        <svg width="96" height="96" viewBox="0 0 31 31" shape-rendering="crispEdges" style="display: block;">
+                          <path fill="#ffffff" d="M0 0h31v31H0z"/>
+                          <path stroke="#000000" d="M1 1.5h7m1 0h3m1 0h1m2 0h2m1 0h1m3 0h7M1 2.5h1m5 0h1m1 0h1m7 0h1m1 0h2m2 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h2m2 0h1m2 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m2 0h3m4 0h2m2 0h1m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h3m1 0h2m2 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m2 0h1m5 0h3m2 0h1m1 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 8.5h1m1 0h1m1 0h1m1 0h2m1 0h2M1 9.5h1m2 0h6m3 0h2m3 0h2m2 0h1m2 0h1m1 0h3M5 10.5h2m3 0h2m1 0h2m2 0h4m3 0h3M1 11.5h1m1 0h2m2 0h2m1 0h2m1 0h2m1 0h2m4 0h1m1 0h2m1 0h1M2 12.5h2m2 0h1m1 0h4m2 0h1m2 0h8m1 0h1m1 0h2M3 13.5h3m1 0h1m1 0h2m2 0h2m1 0h2m2 0h2m1 0h1m4 0h1M1 14.5h2m5 0h1m1 0h1m3 0h2m1 0h1m1 0h1m3 0h3m1 0h1m1 0h1M2 15.5h1m1 0h2m1 0h1m2 0h2m2 0h1m2 0h4m2 0h2m1 0h1m2 0h1M1 16.5h2m1 0h1m7 0h2m2 0h1m4 0h1m1 0h2m1 0h4M1 17.5h3m2 0h3m2 0h3m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1M1 18.5h1m7 0h1m3 0h3m1 0h1m1 0h1m1 0h2m2 0h3M1 19.5h2m2 0h1m1 0h2m1 0h3m3 0h1m3 0h1m2 0h3m3 0h1M1 20.5h4m5 0h1m1 0h1m2 0h1m4 0h1m2 0h6M1 21.5h3m3 0h1m2 0h2m2 0h5m1 0h6m1 0h1M9 22.5h1m2 0h2m1 0h1m2 0h2m1 0h1m3 0h1M1 23.5h7m1 0h1m1 0h1m3 0h1m2 0h1m1 0h2m1 0h1m1 0h1M1 24.5h1m5 0h1m1 0h5m1 0h2m1 0h1m1 0h2m3 0h2m2 0h1M1 25.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m2 0h9M1 26.5h1m1 0h3m1 0h1m1 0h1m2 0h3m3 0h2m2 0h1m1 0h1m1 0h3M1 27.5h1m1 0h3m1 0h1m3 0h3m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h2M1 28.5h1m5 0h1m3 0h4m2 0h3m4 0h4m1 0h1M1 29.5h7m1 0h2m1 0h2m2 0h1m1 0h1m1 0h2m3 0h2"/>
+                        </svg>
+                      </div>
+                      <div style="font-size: 9.5px; color: #8E95AC; margin-top: 4px; font-weight: bold; letter-spacing: 0.4px;">SCAN EMAIL</div>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- Interactive Reinstall Config Sub-View -->
+      <div id="reinstall-prompt-view" style="display: none; width: 100%; margin-top: 10px;">
+        <div style="background: #14151C; border: 1px solid #1E3A5F; border-left: 4px solid #38BDF8; border-radius: 6px; padding: 16px 18px; margin-bottom: 12px;">
+          <div style="color: #38BDF8; font-weight: 800; font-size: 18px; margin-bottom: 14px; letter-spacing: 0.3px; display: flex; align-items: center;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="display: inline-block; vertical-align: middle; margin-right: 10px;">
+              <path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Reinstall Configuration Options
+          </div>
+          
+          <!-- 1. SSH / Root Password Custom Toggle & Greyed-Out Input (100% Opera Presto Compatible) -->
+          <div id="reinstall-pwd-row" style="margin-bottom: 16px; background: #0E1017; border: 1px solid #282A34; padding: 14px 16px; border-radius: 6px; -webkit-user-select: none; user-select: none;">
+            <div onclick="toggleReinstallChangePassword()" style="cursor: pointer;">
+              <table cellspacing="0" cellpadding="0" style="width: 100%; border: none; border-collapse: collapse;">
+                <tr>
+                  <td style="width: 34px; vertical-align: middle; padding-right: 14px;">
+                    <div id="reinstall-pwd-custom-box" style="width: 28px; height: 28px; background: #0A0B10; border: 2px solid #4B5563; border-radius: 5px; text-align: center; line-height: 24px; box-sizing: border-box; display: block;">
+                    </div>
+                    <input type="checkbox" id="reinstall-pwd-check" style="display: none;" />
+                  </td>
+                  <td style="vertical-align: middle;">
+                    <div id="reinstall-pwd-title" style="color: #CBD5E1; font-size: 16px; font-weight: bold; line-height: 1.2;">
+                      Change CMU Root / SSH Password
+                    </div>
+                    <div style="font-size: 13.5px; color: #8E95AC; margin-top: 4px; line-height: 1.45;">
+                      Sets a new CMU root password for SSH and serial access. (Default: Off — retains current password).
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            
+            <div id="reinstall-pwd-input-wrap" style="margin-top: 12px; margin-left: 48px;">
+              <input type="text" id="reinstall-pwd-input" value="" disabled 
+                style="width: 100%; background: #0A0B10; border: 1px solid #282A34; color: #4B5563; font-family: 'AutoXFont', 'Tipperary', Arial, sans-serif; font-size: 16px; font-weight: bold; padding: 9px 12px; border-radius: 5px; box-sizing: border-box; outline: none; opacity: 0.45; cursor: not-allowed;"
+                placeholder="Check box above to set new password (e.g. jci)" />
+            </div>
+          </div>
+
+          <!-- 2. Full NAND Backup Option (Custom Large Toggle Box - 100% Opera Presto Compatible) -->
+          <div id="reinstall-nand-row" onclick="toggleReinstallNandBackup()" style="margin-bottom: 18px; background: #0E1017; border: 1px solid #282A34; padding: 14px 16px; border-radius: 6px; cursor: pointer; -webkit-user-select: none; user-select: none;">
+            <table cellspacing="0" cellpadding="0" style="width: 100%; border: none; border-collapse: collapse;">
+              <tr>
+                <td style="width: 34px; vertical-align: middle; padding-right: 14px;">
+                  <div id="reinstall-nand-custom-box" style="width: 28px; height: 28px; background: #0A0B10; border: 2px solid #4B5563; border-radius: 5px; text-align: center; line-height: 24px; box-sizing: border-box; display: block;">
+                  </div>
+                  <input type="checkbox" id="reinstall-nand-check" style="display: none;" />
+                </td>
+                <td style="vertical-align: middle;">
+                  <div id="reinstall-nand-title" style="color: #CBD5E1; font-size: 16px; font-weight: bold; line-height: 1.2;">
+                    Full NAND System Backup to USB
+                  </div>
+                  <div style="font-size: 13.5px; color: #8E95AC; margin-top: 4px; line-height: 1.45;">
+                    Copies complete stock NAND system files (/jci, /etc, /usr, /bin, /sbin, /lib, /var, /mnt/data) to USB (<code style="color: #38BDF8; font-family: 'AutoXFont', 'Tipperary', Arial, sans-serif; font-size: 13px; font-weight: bold;">usb/autox/MZD_OS</code>).
+                  </div>
+                </td>
+              </tr>
+            </table>
+          </div>
+
+          <!-- Action Buttons -->
+          <table cellspacing="0" cellpadding="0" style="width: 100%; border: none; border-collapse: collapse;">
+            <tr>
+              <td style="width: 50%; padding-right: 8px;">
+                <button type="button" class="btn-cancel" onclick="cancelReinstallPrompt()" style="width: 100%; padding: 11px 16px; font-size: 15px; font-weight: bold; text-align: center; box-sizing: border-box; cursor: pointer;">
+                  Cancel
+                </button>
+              </td>
+              <td style="width: 50%; padding-left: 8px;">
+                <button type="button" class="btn-reinstall" onclick="submitInteractiveReinstall()" style="width: 100%; padding: 11px 16px; font-size: 15px; font-weight: bold; text-align: center; box-sizing: border-box; cursor: pointer;">
+                  Start Reinstall
+                </button>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Live Progress & Countdown Phase View -->
+      <div id="uninstall-progress-view" style="display:none;">
+        <div id="uninstall-icon-container" style="margin-bottom: 6px; text-align: center;">
+          <svg id="uninstall-success-icon" width="38" height="38" viewBox="0 0 24 24" fill="none" style="display:none; margin: 0 auto;">
+            <circle cx="12" cy="12" r="10" fill="rgba(0,255,102,0.15)" stroke="#00FF66" stroke-width="2"/>
+            <path d="M7 12.5l3.5 3.5 7-7" stroke="#00FF66" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        
+        <div id="uninstall-progress-title" class="confirm-title" style="color:#FFFFFF; font-size:17px; margin-top:2px;">Uninstalling AutoX System Tools...</div>
+        <div id="uninstall-progress-sub" style="font-size:12px; color:#A0A0A5; margin-bottom:10px;">Restoring Mazda Connect FW 74.00.324 factory environment</div>
+
+        <!-- Step-by-step progress list -->
+        <div class="uninstall-steps-list">
+          <div id="u-step-1" class="uninstall-step">
+            <span>[1/5] Terminating background daemons</span>
+            <span class="uninstall-step-badge">QUEUED</span>
+          </div>
+          <div id="u-step-2" class="uninstall-step">
+            <span>[2/5] Restoring stock Mazda GUI &amp; systemApp.js</span>
+            <span class="uninstall-step-badge">QUEUED</span>
+          </div>
+          <div id="u-step-3" class="uninstall-step">
+            <span>[3/5] Executing independent plugin uninstallers</span>
+            <span class="uninstall-step-badge">QUEUED</span>
+          </div>
+          <div id="u-step-4" class="uninstall-step">
+            <span>[4/5] Removing /tmp/mnt/data_persist/autox persistence</span>
+            <span class="uninstall-step-badge">QUEUED</span>
+          </div>
+          <div id="u-step-5" class="uninstall-step">
+            <span>[5/5] Flushing disk buffers &amp; remounting Read-Only</span>
+            <span class="uninstall-step-badge">QUEUED</span>
+          </div>
+          <div id="u-step-6" class="uninstall-step" style="display: none;">
+            <span>[6/6] Reinstallation complete - AutoX ready</span>
+            <span class="uninstall-step-badge">QUEUED</span>
+          </div>
+        </div>
+
+        <div id="uninstall-countdown-msg" style="min-height: 28px;">
+          <span style="font-size: 11.5px; color: #8E95AC; font-family: 'AutoXFont', 'AutoXBold', 'Tipperary', Arial, sans-serif;">Executing uninstaller routine...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- Full Screen Console Modal -->
+  <div id="console-modal" class="confirm-modal" style="display: none;">
+    <div class="console-modal-box">
+      <!-- Card Top Header (Matches Main Screen, Drive Tools & About GUI) -->
+      <div class="card-header">
+        <div class="card-title">
+          <table cellspacing="0" cellpadding="0" style="border: none; margin: 0; padding: 0; display: inline-table; vertical-align: middle;">
+            <tr>
+              <td style="vertical-align: middle; padding-right: 8px;">
+                <svg class="autox-logo-brand" viewBox="0 0 98 30" width="98" height="30">
+                  <path fill="#FFFFFF" d="M 11,3.5 L 15.8,3.5 L 22,27.5 L 16.6,27.5 L 15,21 L 7,21 L 5.4,27.5 L 0,27.5 Z M 11,8.5 L 8.1,16.5 L 13.9,16.5 Z M 24,9.5 L 29.4,9.5 L 29.4,21.5 C 29.4,23 30.5,23.5 31.8,23.5 C 33.1,23.5 34.2,23 34.2,21.5 L 34.2,9.5 L 39.5,9.5 L 39.5,27.5 L 34.4,27.5 L 34.4,25.2 C 33.2,26.8 30.8,27.5 28.5,27.5 C 25.5,27.5 24,25.6 24,22.4 Z M 43,4.5 L 48.2,4.5 L 48.2,9.5 L 52,9.5 L 52,13.8 L 48.2,13.8 L 48.2,21.2 C 48.2,22.6 49,23.2 50.4,23.2 L 52,23.2 L 52,27.5 C 49.5,27.5 47,27.5 45,26.4 C 43,25.2 43,23 43,20.8 L 43,13.8 L 40,13.8 L 40,9.5 L 43,9.5 Z M 61,9.5 C 66.2,9.5 70,13.3 70,18.5 C 70,23.7 66.2,27.5 61,27.5 C 55.8,27.5 52,23.7 52,18.5 C 52,13.3 55.8,9.5 61,9.5 Z M 61,14.2 C 58.5,14.2 57.5,16 57.5,18.5 C 57.5,21 58.5,22.8 61,22.8 C 63.5,22.8 64.5,21 64.5,18.5 C 64.5,16 63.5,14.2 61,14.2 Z M 73,4 L 79.8,4 L 84.5,11 L 89.2,4 L 96,4 L 88.5,15.5 L 96.5,27.5 L 89.7,27.5 L 84.5,19.8 L 79.3,27.5 L 72.5,27.5 L 80.5,15.5 Z"/>
+                </svg>
+              </td>
+              <td style="vertical-align: middle; line-height: 1.1;">
+                <div class="autox-brand-sub">System Console <span class="plugin-version-tag" data-plugin-ver="console" style="color: #F59E0B; font-size: 11px; font-weight: bold; margin-left: 5px;"></span></div>
+                <div style="font-size: 11px; font-weight: 800; color: #00FF66; line-height: 1.1; margin: 0; margin-top: 2px;">Logs &amp; Terminal</div>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div style="float: right; padding-right: 38px; height: 32px; line-height: 32px;">
+          <button type="button" class="btn-console-action" onclick="clearTermLogs()">Clear</button>
+          <button type="button" class="btn-console-action save" onclick="saveLogFile(event)">Save Log</button>
+        </div>
+        <button type="button" class="close-btn" onclick="closeConsoleModal()" title="Close Console">X</button>
+        <div style="clear: both; height: 8px; font-size: 1px; line-height: 1px;"></div>
+        <div class="header-divider-line"></div>
+      </div>
+
+      <!-- Body (Full Height Log Viewer) -->
+      <div id="term-output" class="console-modal-body autox-scroll-viewport">
+        <div id="term-logs-container" class="autox-scroll-content">
+          <div class="term-log-line"><span style="color: #00FF66; font-weight: bold;">[BOOT]</span> Initializing AutoX Suite Framework <span id="boot-sys-version"></span> (FW 74.00.324)...</div>
+        </div>
+        <div class="autox-scroll-indicator"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Universal Local CGI Routing: When running from CMU local flash (file://), route CGI calls to local Lua daemon (port 8080)
+    var CGI_BASE = (window.location && window.location.protocol === "file:") ? "http://127.0.0.1:8080/" : "";
+    if (CGI_BASE && typeof XMLHttpRequest !== "undefined" && XMLHttpRequest.prototype) {
+      var _origXhrOpen = XMLHttpRequest.prototype.open;
+      XMLHttpRequest.prototype.open = function(method, url, async, user, pass) {
+        if (typeof url === "string" && url.indexOf("cgi-bin/") === 0) {
+          url = CGI_BASE + url;
+        }
+        return _origXhrOpen.apply(this, arguments);
+      };
+    }
+
+    // Global Helper Delegation (powered by modular /js/ suite with safe Presto fallbacks)
+    var safeTrim = window.safeTrim || function(s) { return s ? String(s).replace(/^\s+|\s+$/g, "") : ""; };
+    var escapeHtml = window.escapeHtml || function(t) {
+      if (!t) return "";
+      return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    };
+    var openConsoleModal = window.openConsoleModal || function() {
+      var m = document.getElementById('console-modal');
+      if (m) {
+        m.style.display = 'block';
+        if (typeof window.hydratePluginVersions === 'function') window.hydratePluginVersions(m);
+      }
+    };
+    var closeConsoleModal = window.closeConsoleModal || function() {
+      var m = document.getElementById('console-modal'); if (m) m.style.display = 'none';
+    };
+
+    // Dashboard Specific Handlers (Universal Touch, Buttons, Scroll & Modals powered by /js/ suite)
+    function saveLogFile(e) {
+      if (e && e.stopPropagation) e.stopPropagation();
+      try {
+        var container = document.getElementById("term-logs-container");
+        var lines = [];
+        if (container) {
+          var lineNodes = container.getElementsByClassName ? container.getElementsByClassName("term-log-line") : container.children;
+          if (lineNodes && lineNodes.length > 0) {
+            for (var i = 0; i < lineNodes.length; i++) {
+              var t = (lineNodes[i].innerText || lineNodes[i].textContent || "").replace(/<[^>]*>/g, "").replace(/^\s+|\s+$/g, "");
+              if (t) lines.push(t);
+            }
+          }
+        }
+        var text = lines.length > 0 ? lines.join("\n") + "\n" : (container ? (container.innerText || container.textContent || "").replace(/<[^>]*>/g, "") : "AutoX Terminal Output Log\n");
+        log("[LOG SUBSYSTEM] Saving terminal log...");
+
+        var xhr = new XMLHttpRequest();
+        xhr.open("POST", "cgi-bin/save_log.cgi", true);
+        xhr.setRequestHeader("Content-Type", "text/plain");
+        xhr.onreadystatechange = function() {
+          if (xhr.readyState === 4) {
+            log("[LOG SUBSYSTEM] Log appended to /tmp/mnt/data_persist/autox/logs/terminal_service.log.");
+          }
+        };
+        xhr.send(text);
+      } catch(e) {
+        log("[LOG SUBSYSTEM] Log save triggered: " + e);
+      }
+    }
+
+    function checkSystemStatus() {
+      try {
+        var pill = document.getElementById("system-status-pill");
+        if (pill) {
+          pill.className = "status-badge";
+          pill.innerHTML = '<span class="dot-indicator"></span>Recovery Tools';
+        }
+      } catch(e) {}
+    }
+
+    var parseJsonSafe = window.parseJsonSafe || function(text) {
+      if (!text) return null;
+      try {
+        var str = safeTrim(text);
+        var start = str.indexOf("{");
+        var end = str.lastIndexOf("}");
+        if (start !== -1 && end !== -1 && end > start) {
+          return JSON.parse(str.substring(start, end + 1));
+        }
+        return JSON.parse(str);
+      } catch(e) {
+        return null;
+      }
+    };
+
+    function getStoredPluginStatus(id) {
+      try {
+        if (window.localStorage && id) {
+          return window.localStorage.getItem("autox_stat_" + id);
+        }
+      } catch(e) {}
+      return null;
+    }
+
+    function setStoredPluginStatus(id, stat) {
+      try {
+        if (window.localStorage && id && stat) {
+          window.localStorage.setItem("autox_stat_" + id, stat);
+        }
+      } catch(e) {}
+    }
+
+    var WIFI_POLL_TIMER = null;
+    var STATUS_SYNC_IN_FLIGHT = false;
+    var LAST_STATUS_SYNC_AT = 0;
+
+    function syncCachedManifestStatus(id, stat) {
+      if (!id || !stat) return;
+      if (typeof SYSTEM_PLUGINS !== "undefined" && SYSTEM_PLUGINS && SYSTEM_PLUGINS.length) {
+        for (var i = 0; i < SYSTEM_PLUGINS.length; i++) {
+          if (SYSTEM_PLUGINS[i] && SYSTEM_PLUGINS[i].id === id) {
+            SYSTEM_PLUGINS[i].status = stat;
+          }
+        }
+      }
+      if (window.AUTOX_PLUGINS && window.AUTOX_PLUGINS.length) {
+        for (var j = 0; j < window.AUTOX_PLUGINS.length; j++) {
+          if (window.AUTOX_PLUGINS[j] && window.AUTOX_PLUGINS[j].id === id) {
+            window.AUTOX_PLUGINS[j].status = stat;
+          }
+        }
+      }
+    }
+
+    function updateAllPluginBullets(statusMap) {
+      if (!statusMap) return;
+      for (var id in statusMap) {
+        if (!statusMap.hasOwnProperty(id)) continue;
+        if (TOGGLE_IN_PROGRESS && TOGGLE_IN_PROGRESS[id]) continue;
+        var val = statusMap[id];
+        setStoredPluginStatus(id, val);
+        syncCachedManifestStatus(id, val);
+        var bullet = document.getElementById("bullet-" + id);
+        var card = document.getElementById("plugin-" + id);
+        if (val === "CONNECTING") {
+          if (bullet) bullet.className = "status-light installing";
+          if (card && card.className.indexOf("busy") === -1) card.className += " busy";
+          if (id === "wifi" && !WIFI_POLL_TIMER) {
+            pollWifiUntilSettled();
+          }
+          continue;
+        }
+        var isAct = (val === "ENABLED" || val === "ACTIVE" || val === true || val === "true");
+        if (bullet) {
+          bullet.className = isAct ? "status-light installed" : "status-light inactive";
+        }
+        if (card) {
+          card.className = card.className.replace(/\bbusy\b/g, "").trim();
+          if (isAct) {
+            if (card.className.indexOf("active") === -1) card.className += " active";
+          } else {
+            card.className = card.className.replace(/\bactive\b/g, "").trim();
+          }
+        }
+      }
+    }
+
+    function syncAllPluginStatuses(force) {
+      var now = new Date().getTime();
+      if (STATUS_SYNC_IN_FLIGHT) return;
+      if (!force && (now - LAST_STATUS_SYNC_AT < 500)) return;
+      STATUS_SYNC_IN_FLIGHT = true;
+      LAST_STATUS_SYNC_AT = now;
+
+      try {
+        var xhr = new XMLHttpRequest();
+        var syncDone = false;
+        var syncTimer = setTimeout(function() {
+          if (syncDone) return;
+          syncDone = true;
+          STATUS_SYNC_IN_FLIGHT = false;
+          try { xhr.abort(); } catch(e) {}
+        }, 8000);
+        xhr.open("GET", "cgi-bin/plugins.cgi?action=status&id=all&t=" + now, true);
+        xhr.onreadystatechange = function() {
+          if (xhr.readyState === 4) {
+            if (syncDone) return;
+            syncDone = true;
+            clearTimeout(syncTimer);
+            STATUS_SYNC_IN_FLIGHT = false;
+            try {
+              if (xhr.status >= 200 && xhr.status < 300) {
+                var statusMap = parseJsonSafe(xhr.responseText);
+                if (statusMap && typeof statusMap === "object") {
+                  updateAllPluginBullets(statusMap);
+                }
+              }
+            } catch(e) {}
+          }
+        };
+        xhr.onerror = function() {
+          if (syncDone) return;
+          syncDone = true;
+          clearTimeout(syncTimer);
+          STATUS_SYNC_IN_FLIGHT = false;
+        };
+        xhr.send();
+      } catch(e) {
+        STATUS_SYNC_IN_FLIGHT = false;
+      }
+    }
+    window.syncAllPluginStatuses = syncAllPluginStatuses;
+
+    function pollWifiUntilSettled() {
+      if (WIFI_POLL_TIMER) clearInterval(WIFI_POLL_TIMER);
+      var attempts = 0;
+      WIFI_POLL_TIMER = setInterval(function() {
+        attempts++;
+        try {
+          var cxhr = new XMLHttpRequest();
+          cxhr.open("GET", "cgi-bin/plugins.cgi?action=status&id=wifi&t=" + new Date().getTime(), true);
+          cxhr.onreadystatechange = function() {
+            if (cxhr.readyState === 4) {
+              if (cxhr.status >= 200 && cxhr.status < 300) {
+                var s = safeTrim(cxhr.responseText);
+                if (s === "ENABLED" || s.indexOf('"status":"ENABLED"') !== -1 || (s.indexOf("ENABLED") !== -1 && s.indexOf("DISABLED") === -1)) {
+                  clearInterval(WIFI_POLL_TIMER);
+                  WIFI_POLL_TIMER = null;
+                  setStoredPluginStatus("wifi", "ENABLED");
+                  syncCachedManifestStatus("wifi", "ENABLED");
+                  setPluginFinalUI("wifi", true);
+                } else if (s === "DISABLED" || s.indexOf('"status":"DISABLED"') !== -1 || s.indexOf("DISABLED") !== -1) {
+                  clearInterval(WIFI_POLL_TIMER);
+                  WIFI_POLL_TIMER = null;
+                  setStoredPluginStatus("wifi", "DISABLED");
+                  syncCachedManifestStatus("wifi", "DISABLED");
+                  setPluginFinalUI("wifi", false);
+                }
+              }
+            }
+          };
+          cxhr.send();
+        } catch(e) {}
+        if (attempts >= 15) {
+          clearInterval(WIFI_POLL_TIMER);
+          WIFI_POLL_TIMER = null;
+          checkTweakStatus("wifi", "bullet-wifi", true);
+        }
+      }, 1500);
+    }
+
+    function checkTweakStatus(tweakName, bulletId, resolveConnecting, promptRebootOnEnable) {
+      if (TOGGLE_IN_PROGRESS && TOGGLE_IN_PROGRESS[tweakName]) return;
+      try {
+        var xhr = new XMLHttpRequest();
+        var checkDone = false;
+        var checkTimer = setTimeout(function() {
+          if (checkDone) return;
+          checkDone = true;
+          try { xhr.abort(); } catch(e) {}
+          var cached = getStoredPluginStatus(tweakName);
+          setPluginFinalUI(tweakName, cached === "ENABLED" || cached === "ACTIVE");
+        }, 8000);
+        xhr.open("GET", "cgi-bin/plugins.cgi?action=status&id=" + encodeURIComponent(tweakName) + "&t=" + new Date().getTime(), true);
+        xhr.onreadystatechange = function() {
+          if (xhr.readyState === 4) {
+            if (checkDone) return;
+            checkDone = true;
+            clearTimeout(checkTimer);
+            try {
+              var bullet = document.getElementById(bulletId || ("bullet-" + tweakName));
+              var card = document.getElementById("plugin-" + tweakName);
+              if (xhr.status >= 200 && xhr.status < 300 && bullet) {
+                var res = safeTrim(xhr.responseText);
+                if (!resolveConnecting && (res === "CONNECTING" || res.indexOf('"status":"CONNECTING"') !== -1)) {
+                  setStoredPluginStatus(tweakName, "CONNECTING");
+                  syncCachedManifestStatus(tweakName, "CONNECTING");
+                  bullet.className = "status-light installing";
+                  if (card && card.className.indexOf("busy") === -1) card.className += " busy";
+                  return;
+                }
+                var isDis = (res === "DISABLED" || res === "INACTIVE" || res === "CONNECTING" || res.indexOf('"enabled":false') !== -1 || res.indexOf('"status":"DISABLED"') !== -1);
+                var isAct = !isDis && (res === "ENABLED" || res === "ACTIVE" || res.indexOf('"enabled":true') !== -1 || res.indexOf('"status":"ENABLED"') !== -1 || res === "true");
+                var normStat = isAct ? "ENABLED" : "DISABLED";
+                if (resolveConnecting && res === "CONNECTING") {
+                  log("[WARN] " + tweakName + " connection timed out before ready.");
+                }
+                setStoredPluginStatus(tweakName, normStat);
+                syncCachedManifestStatus(tweakName, normStat);
+                setPluginFinalUI(tweakName, isAct);
+                if (promptRebootOnEnable && isAct && isPluginRebootRequired(tweakName)) {
+                  showPluginRebootModal(tweakName);
+                }
+              } else {
+                var cached = getStoredPluginStatus(tweakName);
+                setPluginFinalUI(tweakName, cached === "ENABLED" || cached === "ACTIVE");
+              }
+            } catch(e) {}
+          }
+        };
+        xhr.onerror = function() {
+          if (checkDone) return;
+          checkDone = true;
+          clearTimeout(checkTimer);
+          var cached = getStoredPluginStatus(tweakName);
+          setPluginFinalUI(tweakName, cached === "ENABLED" || cached === "ACTIVE");
+        };
+        xhr.send();
+      } catch(e) {}
+    }
+
+    var TOGGLE_IN_PROGRESS = window.TOGGLE_IN_PROGRESS = {};
+
+    function setPluginBusyUI(tweakName, isRemoving) {
+      var bullet = document.getElementById("bullet-" + tweakName);
+      var card = document.getElementById("plugin-" + tweakName);
+      var desc = document.getElementById("desc-" + tweakName);
+
+      if (bullet) bullet.className = isRemoving ? "status-light removing" : "status-light installing";
+      if (card && card.className.indexOf("busy") === -1) card.className += " busy";
+      if (desc) {
+        var label = isRemoving ? "Disabling plugin..." : (tweakName === "wifi" ? "Connecting to Wi-Fi..." : "Enabling plugin...");
+        var cssClass = isRemoving ? "action-label-removing" : "action-label-installing";
+        desc.innerHTML = '<span class="' + cssClass + '">' + label + '</span>';
+      }
+    }
+
+    function restorePluginDesc(tweakName) {
+      var desc = document.getElementById("desc-" + tweakName);
+      if (desc) {
+        var orig = desc.getAttribute("data-subtitle");
+        if (orig === null || orig === undefined || orig === "") {
+          if (typeof SYSTEM_PLUGINS !== "undefined") {
+            for (var i = 0; i < SYSTEM_PLUGINS.length; i++) {
+              if (SYSTEM_PLUGINS[i].id === tweakName) {
+                orig = SYSTEM_PLUGINS[i].subtitle;
+                break;
+              }
+            }
+          }
+        }
+        desc.textContent = orig || "";
+      }
+    }
+
+    function setPluginFinalUI(tweakName, isEnabled) {
+      if (TOGGLE_IN_PROGRESS) {
+        TOGGLE_IN_PROGRESS[tweakName] = false;
+      }
+      var bullet = document.getElementById("bullet-" + tweakName);
+      var card = document.getElementById("plugin-" + tweakName);
+      restorePluginDesc(tweakName);
+      if (card) card.className = card.className.replace(/\bbusy\b/g, "").trim();
+      if (isEnabled) {
+        if (bullet) bullet.className = "status-light installed";
+        if (card && card.className.indexOf("active") === -1) card.className += " active";
+      } else {
+        if (bullet) bullet.className = "status-light inactive";
+        if (card) card.className = card.className.replace(/\bactive\b/g, "").trim();
+      }
+    }
+    window.setPluginFinalUI = setPluginFinalUI;
+    window.setStoredPluginStatus = setStoredPluginStatus;
+
+    function toggleTweak(tweakName) {
+      if (TOGGLE_IN_PROGRESS[tweakName]) return; // Guard against rapid duplicate clicks
+      TOGGLE_IN_PROGRESS[tweakName] = true;
+
+      var bullet = document.getElementById("bullet-" + tweakName);
+      var card = document.getElementById("plugin-" + tweakName) || (bullet ? (bullet.closest ? bullet.closest(".plugin-button") : null) : null);
+      var cachedStat = getStoredPluginStatus(tweakName);
+
+      var isCurrentlyActive = false;
+      if (card && card.className.indexOf("active") !== -1) {
+        isCurrentlyActive = true;
+      } else if (bullet && bullet.className.indexOf("installed") !== -1) {
+        isCurrentlyActive = true;
+      } else if (cachedStat === "ENABLED" || cachedStat === "ACTIVE" || cachedStat === true || cachedStat === "true") {
+        isCurrentlyActive = true;
+      }
+
+      var isRemoving = isCurrentlyActive;
+      var targetAction = isRemoving ? "disable" : "enable";
+      setPluginBusyUI(tweakName, isRemoving);
+
+      // Notify parent OperaSimulator telemetry only (SimXHR owns settled state transition)
+      sendParentMessage({
+        type: "autox_tweak_busy",
+        tweak: tweakName,
+        removing: isRemoving
+      });
+
+      try {
+        log((isRemoving ? "Disabling " : "Enabling ") + tweakName + "...");
+        var xhr = new XMLHttpRequest();
+        var reqCompleted = false;
+        var reqAbortTimer = setTimeout(function() {
+          if (reqCompleted) return;
+          reqCompleted = true;
+          TOGGLE_IN_PROGRESS[tweakName] = false;
+          try { xhr.abort(); } catch(e) {}
+          log("[ERROR] " + tweakName + " " + targetAction + " timed out after 25s. Verifying actual state...");
+          var cached = getStoredPluginStatus(tweakName);
+          setPluginFinalUI(tweakName, cached === "ENABLED" || cached === "ACTIVE");
+          checkTweakStatus(tweakName, "bullet-" + tweakName, true, !isRemoving);
+        }, 25000);
+
+        xhr.open("GET", "cgi-bin/plugins.cgi?action=" + targetAction + "&id=" + encodeURIComponent(tweakName) + "&t=" + new Date().getTime(), true);
+        xhr.onreadystatechange = function() {
+          if (xhr.readyState === 4) {
+            if (reqCompleted) return;
+            reqCompleted = true;
+            clearTimeout(reqAbortTimer);
+            TOGGLE_IN_PROGRESS[tweakName] = false;
+
+            if (xhr.status >= 200 && xhr.status < 300) {
+              try {
+                var resText = safeTrim(xhr.responseText);
+                var data = parseJsonSafe(resText);
+
+                if (data && data.status) {
+                  if (data.status === "CONNECTING") {
+                    setStoredPluginStatus(tweakName, "CONNECTING");
+                    syncCachedManifestStatus(tweakName, "CONNECTING");
+                    setPluginBusyUI(tweakName, false);
+                    pollWifiUntilSettled();
+                    return;
+                  }
+                  var isEnabled = (data.status === "ENABLED" || data.status === "ACTIVE" || data.status === true || data.status === "true");
+                  var finalStat = isEnabled ? "ENABLED" : "DISABLED";
+                  setStoredPluginStatus(tweakName, finalStat);
+                  syncCachedManifestStatus(tweakName, finalStat);
+                  setPluginFinalUI(tweakName, isEnabled);
+                  if (data.busy === true || data.rc === 2) {
+                    log("[BUSY] " + tweakName + " is currently locked by another operation. Restored verified state: " + finalStat);
+                    return;
+                  }
+                  if (data.rc && data.rc !== 0) {
+                    log("[ERROR] " + tweakName + " " + targetAction + " exited with code " + data.rc + (data.message ? ": " + data.message : ""));
+                  } else if (data.message) {
+                    log(data.message);
+                  } else {
+                    log(tweakName + " status verified: " + finalStat);
+                  }
+                  if (!isRemoving && isEnabled && (data.reboot_required === true || data.reboot_required === "true" || isPluginRebootRequired(tweakName))) {
+                    showPluginRebootModal(tweakName);
+                  }
+                  return;
+                }
+
+                if (resText) log(resText);
+              } catch(e) {}
+
+              // Unrecognized response format: query ground-truth status rather than guessing
+              restorePluginDesc(tweakName);
+              checkTweakStatus(tweakName, "bullet-" + tweakName, true, !isRemoving);
+              return;
+            }
+
+            // Non-200 HTTP response: do not fake state; query ground-truth backend status
+            log("[ERROR] " + tweakName + " " + targetAction + " returned HTTP " + xhr.status + ". Re-syncing status...");
+            restorePluginDesc(tweakName);
+            checkTweakStatus(tweakName, "bullet-" + tweakName, true, !isRemoving);
+          }
+        };
+
+        xhr.onerror = function() {
+          if (reqCompleted) return;
+          reqCompleted = true;
+          clearTimeout(reqAbortTimer);
+          TOGGLE_IN_PROGRESS[tweakName] = false;
+          log("[ERROR] " + tweakName + " " + targetAction + " request error. Verifying actual state...");
+          restorePluginDesc(tweakName);
+          checkTweakStatus(tweakName, "bullet-" + tweakName, true, !isRemoving);
+        };
+
+        xhr.send();
+      } catch(e) {
+        TOGGLE_IN_PROGRESS[tweakName] = false;
+        log("[ERROR] Failed to dispatch " + targetAction + " for " + tweakName + ": " + e);
+        restorePluginDesc(tweakName);
+        checkTweakStatus(tweakName, "bullet-" + tweakName, true);
+      }
+    }
+
+    function getPluginMetaEntry(pluginId) {
+      var list = (typeof SYSTEM_PLUGINS !== "undefined" && SYSTEM_PLUGINS && SYSTEM_PLUGINS.length) ? SYSTEM_PLUGINS : (window.AUTOX_PLUGINS || []);
+      for (var i = 0; i < list.length; i++) {
+        if (list[i] && list[i].id === pluginId) {
+          return list[i];
+        }
+      }
+      var fallbackList = window.AUTOX_PLUGINS || [];
+      for (var j = 0; j < fallbackList.length; j++) {
+        if (fallbackList[j] && fallbackList[j].id === pluginId) {
+          return fallbackList[j];
+        }
+      }
+      return null;
+    }
+
+    function isPluginRebootRequired(pluginId) {
+      var entry = getPluginMetaEntry(pluginId);
+      if (entry) {
+        return (entry.reboot_required === true || entry.reboot_required === "true");
+      }
+      return false;
+    }
+
+    window._pluginRebootTimer = null;
+    window._pluginRebootInProgress = false;
+    window._pluginRebootTargetId = "";
+
+    function showPluginRebootModal(pluginId) {
+      if (window._pluginRebootTimer) {
+        clearInterval(window._pluginRebootTimer);
+        window._pluginRebootTimer = null;
+      }
+      window._pluginRebootInProgress = false;
+      window._pluginRebootTargetId = pluginId || "";
+
+      var modal = document.getElementById("plugin-reboot-modal");
+      var view = document.getElementById("plugin-reboot-view");
+      var prog = document.getElementById("plugin-reboot-progress-view");
+      var titleEl = document.getElementById("plugin-reboot-title");
+      var cMsg = document.getElementById("plugin-countdown-msg");
+
+      if (titleEl) {
+        var meta = pluginId ? getPluginMetaEntry(pluginId) : null;
+        var label = (meta && meta.title) ? meta.title : (pluginId || "Plugin");
+        titleEl.textContent = label + " Enabled";
+      }
+      if (cMsg) {
+        cMsg.innerHTML = "<div class='uninstall-countdown-card'>Rebooting CMU in <span id='plugin-reboot-seconds'>5</span>s...</div>";
+      }
+      if (view) view.style.display = "block";
+      if (prog) prog.style.display = "none";
+      if (modal) modal.style.display = "block";
+    }
+
+    function closePluginRebootModal() {
+      if (window._pluginRebootInProgress) return;
+      var modal = document.getElementById("plugin-reboot-modal");
+      if (modal) modal.style.display = "none";
+    }
+
+    function executePluginSoftReboot() {
+      if (window._pluginRebootInProgress) return;
+      window._pluginRebootInProgress = true;
+
+      var view = document.getElementById("plugin-reboot-view");
+      var prog = document.getElementById("plugin-reboot-progress-view");
+      var cMsg = document.getElementById("plugin-countdown-msg");
+      if (view) view.style.display = "none";
+      if (prog) prog.style.display = "block";
+
+      var targetLabel = window._pluginRebootTargetId || "Plugin";
+      log("[" + targetLabel + "] CMU reboot initiated. Restarting Mazda Connect in 5 seconds...");
+
+      var countdownSeconds = 5;
+      if (cMsg) {
+        cMsg.innerHTML = "<div class='uninstall-countdown-card'>Rebooting CMU in <span id='plugin-reboot-seconds'>5</span>s...</div>";
+      }
+
+      window._pluginRebootTimer = setInterval(function() {
+        countdownSeconds--;
+        var secEl = document.getElementById("plugin-reboot-seconds");
+        if (secEl) secEl.textContent = countdownSeconds;
+
+        if (countdownSeconds <= 0) {
+          clearInterval(window._pluginRebootTimer);
+          window._pluginRebootTimer = null;
+
+          if (cMsg) {
+            cMsg.innerHTML = "<div class='uninstall-countdown-card rebooting'>Persisting clean_reboot token and restarting CMU...</div>";
+          }
+
+          log("[" + targetLabel + "] Requesting verified clean_reboot handshake via plugins.cgi...");
+
+          try {
+            var rx = new XMLHttpRequest();
+            var rebootReqDone = false;
+            var rebootReqTimer = setTimeout(function() {
+              if (rebootReqDone) return;
+              rebootReqDone = true;
+              window._pluginRebootInProgress = false;
+              try { rx.abort(); } catch(e) {}
+              if (cMsg) {
+                cMsg.innerHTML = "<div class='uninstall-countdown-card'>Reboot request timed out. Please retry.</div>";
+              }
+              log("[ERROR] CMU reboot handshake timed out after 10s.");
+            }, 10000);
+
+            rx.open("GET", "cgi-bin/plugins.cgi?action=reboot&t=" + (new Date()).getTime(), true);
+            rx.onreadystatechange = function() {
+              if (rx.readyState === 4) {
+                if (rebootReqDone) return;
+                rebootReqDone = true;
+                clearTimeout(rebootReqTimer);
+                var resp = parseJsonSafe(safeTrim(rx.responseText));
+                if (rx.status >= 200 && rx.status < 300 && resp && resp.clean_reboot === true && resp.status === "REBOOTING") {
+                  if (cMsg) {
+                    cMsg.innerHTML = "<div class='uninstall-countdown-card rebooting'>System is rebooting... Please wait.</div>";
+                  }
+                  log("[" + targetLabel + "] clean_reboot verified on /tmp/mnt/data_persist/autox/recovery. Rebooting CMU...");
+                  sendParentMessage({
+                    type: "reboot_autox",
+                    reason: targetLabel + " enabled with REBOOT_REQUIRED=true. Verified clean_reboot soft reboot."
+                  });
+                } else {
+                  window._pluginRebootInProgress = false;
+                  var errMsg = (resp && resp.message) ? resp.message : ("HTTP " + rx.status + " reboot handshake failed");
+                  if (cMsg) {
+                    cMsg.innerHTML = "<div class='uninstall-countdown-card'>Reboot failed: " + escapeHtml(errMsg) + "</div>";
+                  }
+                  log("[ERROR] Reboot aborted: " + errMsg);
+                }
+              }
+            };
+            rx.onerror = function() {
+              if (rebootReqDone) return;
+              rebootReqDone = true;
+              clearTimeout(rebootReqTimer);
+              window._pluginRebootInProgress = false;
+              if (cMsg) {
+                cMsg.innerHTML = "<div class='uninstall-countdown-card'>Reboot connection error. Please retry.</div>";
+              }
+              log("[ERROR] Reboot CGI request failed.");
+            };
+            rx.send(null);
+          } catch(e) {
+            window._pluginRebootInProgress = false;
+            log("[ERROR] Failed to send reboot request: " + e);
+          }
+        }
+      }, 1000);
+    }
+
+    window.showPluginRebootModal = showPluginRebootModal;
+    window.closePluginRebootModal = closePluginRebootModal;
+    window.executePluginSoftReboot = executePluginSoftReboot;
+
+    function uninstallAutoX() {
+      showUninstallModal();
+    }
+
+    function showUninstallModal() {
+      var modal = document.getElementById("uninstall-modal");
+      var confirmView = document.getElementById("uninstall-confirm-view");
+      var promptView = document.getElementById("reinstall-prompt-view");
+      var progressView = document.getElementById("uninstall-progress-view");
+      if (confirmView) confirmView.style.display = "block";
+      if (promptView) promptView.style.display = "none";
+      if (progressView) progressView.style.display = "none";
+      if (modal) modal.style.display = "block";
+    }
+
+    function hideUninstallModal() {
+      var modal = document.getElementById("uninstall-modal");
+      var confirmView = document.getElementById("uninstall-confirm-view");
+      var promptView = document.getElementById("reinstall-prompt-view");
+      var progressView = document.getElementById("uninstall-progress-view");
+      if (confirmView) confirmView.style.display = "block";
+      if (promptView) promptView.style.display = "none";
+      if (progressView) progressView.style.display = "none";
+      if (modal) modal.style.display = "none";
+    }
+
+    window.reinstallChangePassword = false;
+    window.reinstallBackupNand = false;
+
+    function toggleReinstallChangePassword() {
+      window.reinstallChangePassword = !window.reinstallChangePassword;
+      updateReinstallPwdUI();
+    }
+
+    var bindInputKeyboardIsolation = (window.AutoX && window.AutoX.bindKeyboardIsolation) ? window.AutoX.bindKeyboardIsolation : function(inputEl) {
+      if (!inputEl || inputEl._autoxIsolated) return;
+      inputEl._autoxIsolated = true;
+      var trapHandler = function(e) {
+        if (e.stopPropagation) e.stopPropagation();
+        if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      };
+      inputEl.addEventListener("keydown", trapHandler, false);
+      inputEl.addEventListener("keyup", trapHandler, false);
+      inputEl.addEventListener("keypress", trapHandler, false);
+    };
+
+    function updateReinstallPwdUI() {
+      var box = document.getElementById("reinstall-pwd-custom-box");
+      var check = document.getElementById("reinstall-pwd-check");
+      var row = document.getElementById("reinstall-pwd-row");
+      var title = document.getElementById("reinstall-pwd-title");
+      var pwdInput = document.getElementById("reinstall-pwd-input");
+
+      if (pwdInput) {
+        bindInputKeyboardIsolation(pwdInput);
+      }
+
+      if (check) check.checked = !!window.reinstallChangePassword;
+
+      if (box) {
+        if (window.reinstallChangePassword) {
+          box.style.background = "#0284C7";
+          box.style.borderColor = "#38BDF8";
+          box.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="display:inline-block; vertical-align:middle; margin-top:2px;"><path d="M5 13l4 4L19 7" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        } else {
+          box.style.background = "#0A0B10";
+          box.style.borderColor = "#4B5563";
+          box.innerHTML = "";
+        }
+      }
+      if (row) {
+        row.style.borderColor = window.reinstallChangePassword ? "#1E3A5F" : "#282A34";
+        row.style.background = window.reinstallChangePassword ? "#101926" : "#0E1017";
+      }
+      if (title) {
+        title.style.color = window.reinstallChangePassword ? "#FFFFFF" : "#CBD5E1";
+      }
+      if (pwdInput) {
+        if (window.reinstallChangePassword) {
+          pwdInput.disabled = false;
+          pwdInput.style.opacity = "1";
+          pwdInput.style.color = "#00FF66";
+          pwdInput.style.borderColor = "#3B4252";
+          pwdInput.style.cursor = "text";
+          if (!pwdInput.value) {
+            pwdInput.value = "jci";
+          }
+          pwdInput.placeholder = "Enter new root password (default: jci)";
+          try { pwdInput.focus(); } catch(e) {}
+        } else {
+          pwdInput.disabled = true;
+          pwdInput.style.opacity = "0.45";
+          pwdInput.style.color = "#4B5563";
+          pwdInput.style.borderColor = "#282A34";
+          pwdInput.style.cursor = "not-allowed";
+          pwdInput.value = "";
+          pwdInput.placeholder = "Check box above to set new password (e.g. jci)";
+        }
+      }
+    }
+
+    function toggleReinstallNandBackup() {
+      window.reinstallBackupNand = !window.reinstallBackupNand;
+      updateReinstallNandUI();
+    }
+
+    function updateReinstallNandUI() {
+      var box = document.getElementById("reinstall-nand-custom-box");
+      var check = document.getElementById("reinstall-nand-check");
+      var row = document.getElementById("reinstall-nand-row");
+      var title = document.getElementById("reinstall-nand-title");
+      
+      if (check) check.checked = !!window.reinstallBackupNand;
+      
+      if (box) {
+        if (window.reinstallBackupNand) {
+          box.style.background = "#0284C7";
+          box.style.borderColor = "#38BDF8";
+          box.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="display:inline-block; vertical-align:middle; margin-top:2px;"><path d="M5 13l4 4L19 7" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        } else {
+          box.style.background = "#0A0B10";
+          box.style.borderColor = "#4B5563";
+          box.innerHTML = "";
+        }
+      }
+      if (row) {
+        row.style.borderColor = window.reinstallBackupNand ? "#1E3A5F" : "#282A34";
+        row.style.background = window.reinstallBackupNand ? "#101926" : "#0E1017";
+      }
+      if (title) {
+        title.style.color = window.reinstallBackupNand ? "#FFFFFF" : "#CBD5E1";
+      }
+    }
+
+    function showReinstallPrompt() {
+      var confirmView = document.getElementById("uninstall-confirm-view");
+      var promptView = document.getElementById("reinstall-prompt-view");
+      var progressView = document.getElementById("uninstall-progress-view");
+      if (confirmView) confirmView.style.display = "none";
+      if (progressView) progressView.style.display = "none";
+      if (promptView) promptView.style.display = "block";
+      window.reinstallChangePassword = false;
+      window.reinstallBackupNand = false;
+      updateReinstallPwdUI();
+      updateReinstallNandUI();
+    }
+
+    function cancelReinstallPrompt() {
+      var confirmView = document.getElementById("uninstall-confirm-view");
+      var promptView = document.getElementById("reinstall-prompt-view");
+      if (promptView) promptView.style.display = "none";
+      var modal = document.getElementById("uninstall-modal");
+      if (confirmView && confirmView.style.display !== "none") {
+        confirmView.style.display = "block";
+      } else if (modal && modal.style.display !== "none") {
+        hideUninstallModal();
+      } else {
+        if (typeof window.closeAutoX === "function") window.closeAutoX();
+      }
+    }
+
+    function submitInteractiveReinstall() {
+      var pwdInput = document.getElementById("reinstall-pwd-input");
+      var password = "";
+      if (window.reinstallChangePassword && pwdInput) {
+        password = safeTrim(pwdInput.value) || "jci";
+      }
+      var backupNand = !!window.reinstallBackupNand;
+      var promptView = document.getElementById("reinstall-prompt-view");
+      if (promptView) promptView.style.display = "none";
+      executeReinstall({
+        mode: "interactive",
+        password: password,
+        backupNand: backupNand
+      });
+    }
+
+    function setUninstallStep(stepNum, status) {
+      var el = document.getElementById("u-step-" + stepNum);
+      if (!el) return;
+      var badge = el.querySelector ? el.querySelector(".uninstall-step-badge") : el.getElementsByTagName("span")[1];
+      var isNand = el.getAttribute("data-isnand") === "1";
+      if (status === "active") {
+        el.className = "uninstall-step active";
+        if (badge) {
+          if (isNand) {
+            badge.innerHTML = '<span class="autox-spinner"></span>RUNNING';
+          } else {
+            badge.textContent = "RUNNING";
+          }
+          badge.style.background = "";
+          badge.style.borderColor = "";
+          badge.style.color = "";
+        }
+      } else if (status === "done") {
+        el.className = "uninstall-step done";
+        if (badge) {
+          badge.textContent = "OK";
+          badge.style.background = "";
+          badge.style.borderColor = "";
+          badge.style.color = "";
+        }
+      } else if (status === "error") {
+        el.className = "uninstall-step error";
+        if (badge) {
+          badge.textContent = "FAILED";
+          badge.style.background = "rgba(176, 42, 42, 0.25)";
+          badge.style.borderColor = "#FF4D4D";
+          badge.style.color = "#FF4D4D";
+        }
+      } else {
+        el.className = "uninstall-step";
+        if (badge) {
+          badge.textContent = "QUEUED";
+          badge.style.background = "";
+          badge.style.borderColor = "";
+          badge.style.color = "";
+        }
+      }
+    }
+
+    function startRebootCountdown(actionType) {
+      var isReinstall = (actionType === "reinstall");
+      log(isReinstall ? "[SUCCESS] AutoX System Tools reinstalled successfully." : "[SUCCESS] AutoX System Tools completely uninstalled.");
+
+      // Show green checkmark
+      var successIcon = document.getElementById("uninstall-success-icon");
+      var title = document.getElementById("uninstall-progress-title");
+      var sub = document.getElementById("uninstall-progress-sub");
+      var msg = document.getElementById("uninstall-countdown-msg");
+
+      if (successIcon) successIcon.style.display = "block";
+      if (title) {
+        title.textContent = isReinstall ? "AutoX System Tools Reinstallation Complete!" : "AutoX System Tools Uninstallation Complete!";
+        title.style.color = "#00FF66";
+      }
+      if (sub) {
+        sub.textContent = isReinstall
+          ? "AutoX suite, startup hooks, and plugins updated. System will reload in 5 seconds."
+          : "Stock Mazda Connect restored. System will reboot in 5 seconds to complete uninstallation.";
+      }
+
+      // Start visual 5-second countdown for the user
+      var countdownSeconds = 5;
+      if (msg) {
+        msg.innerHTML = "<div class='uninstall-countdown-card'>" + (isReinstall ? "Reloading AutoX in " : "Rebooting Mazda Connect in ") + "<span id='u-seconds'>5</span>s...</div>";
+      }
+
+      var cdTimer = setInterval(function() {
+        countdownSeconds--;
+        var secEl = document.getElementById("u-seconds");
+        if (secEl) secEl.textContent = countdownSeconds;
+
+        if (countdownSeconds <= 0) {
+          clearInterval(cdTimer);
+          // Keep window visible and locked on screen while uninstaller completes system reboot
+          if (msg) {
+            msg.innerHTML = "<div class='uninstall-countdown-card rebooting'>" + (isReinstall ? "AutoX is reloading... Please wait." : "System is rebooting... Please wait.") + "</div>";
+          }
+          try {
+            var rx = new XMLHttpRequest();
+            rx.open("GET", "cgi-bin/reboot.cgi?t=" + (new Date()).getTime(), true);
+            rx.send(null);
+          } catch(e) {}
+        }
+      }, 1000);
+    }
+
+    function executeUninstall(mode) {
+      if (!mode) mode = "nuke";
+      var confirmView = document.getElementById("uninstall-confirm-view");
+      var progressView = document.getElementById("uninstall-progress-view");
+      var progressTitle = document.getElementById("uninstall-progress-title");
+      var progressSub = document.getElementById("uninstall-progress-sub");
+      var step1El = document.getElementById("u-step-1");
+      var step2El = document.getElementById("u-step-2");
+      var step3El = document.getElementById("u-step-3");
+      var step4El = document.getElementById("u-step-4");
+      var step5El = document.getElementById("u-step-5");
+      var step6El = document.getElementById("u-step-6");
+
+      if (confirmView) confirmView.style.display = "none";
+      if (progressView) progressView.style.display = "block";
+      if (step6El) step6El.style.display = "none";
+
+      if (step1El) step1El.innerHTML = "<span>[1/5] Terminating background daemons</span><span class='uninstall-step-badge'>QUEUED</span>";
+      if (step2El) step2El.innerHTML = "<span>[2/5] Restoring stock Mazda GUI &amp; systemApp.js</span><span class='uninstall-step-badge'>QUEUED</span>";
+      if (step3El) step3El.innerHTML = "<span>[3/5] Executing independent plugin uninstallers</span><span class='uninstall-step-badge'>QUEUED</span>";
+      if (step5El) step5El.innerHTML = "<span>[5/5] Flushing disk buffers &amp; remounting Read-Only</span><span class='uninstall-step-badge'>QUEUED</span>";
+
+      if (mode === "save_config") {
+        if (progressTitle) progressTitle.textContent = "Removing AutoX (Saving Config & Logs)...";
+        if (progressSub) progressSub.textContent = "Preserving logs and plugins/enabled, removing hooks, plugins, and tools";
+        if (step4El) {
+          step4El.innerHTML = "<span>[4/5] Preserving config &amp; logs, cleaning persistence</span><span class='uninstall-step-badge'>QUEUED</span>";
+        }
+      } else {
+        if (progressTitle) progressTitle.textContent = "Nuking AutoX System Tools (Stock Reset)...";
+        if (progressSub) progressSub.textContent = "Reverting CMU back to stock, removing all hooks, plugins, and tools";
+        if (step4El) {
+          step4El.innerHTML = "<span>[4/5] Removing /tmp/mnt/data_persist/autox persistence</span><span class='uninstall-step-badge'>QUEUED</span>";
+        }
+      }
+
+      log("$ /bin/sh /tmp/mnt/data_persist/autox/autoxrun.sh uninstall " + mode);
+      log("CGI Request: GET cgi-bin/uninstall.cgi?confirm=yes&mode=" + mode);
+      log("[AutoX] Initializing synchronized " + (mode === "save_config" ? "Save Config" : "Nuke All") + " uninstallation sequence...");
+
+      for (var s = 1; s <= 5; s++) {
+        setUninstallStep(s, "queued");
+      }
+
+      var currentDisplayStep = 1;
+      var stepStartTime = (new Date()).getTime();
+      setUninstallStep(1, "active");
+
+      // Dispatch backend uninstallation request to CGI script once
+      try {
+        var xhr = new XMLHttpRequest();
+        xhr.open("GET", "cgi-bin/uninstall.cgi?confirm=yes&mode=" + encodeURIComponent(mode), true);
+        xhr.onreadystatechange = function() {
+          if (xhr.readyState === 4) {
+            var res = safeTrim(xhr.responseText);
+            if (res) log("[AutoX Uninstaller] " + res);
+          }
+        };
+        xhr.send();
+      } catch(e) {}
+
+      var backendStep = 0;
+      var backendState = "idle";
+      var backendComplete = false;
+      var loggedEvents = {};
+      var pollFailures = 0;
+
+      // Active polling loop: queries backend every 300ms using /cgi-bin/uninstall_status.cgi
+      var lastDisplayedStep = 0;
+      var busPollFailures = 0;
+      var animTick = 0;
+      var spinnerFrames = ['|', '/', '-', '\\'];
+      var currentActionMsg = "Executing uninstaller background routine...";
+
+      var tickerTimer = setInterval(function() {
+        animTick++;
+        var cMsg = document.getElementById("uninstall-countdown-msg");
+        if (cMsg && lastDisplayedStep < 5) {
+          var spinChar = spinnerFrames[animTick % spinnerFrames.length];
+          cMsg.innerHTML = "<span style='color: #38BDF8; font-weight: bold; font-family: monospace; font-size: 12px;'>[ " + spinChar + " ]</span> " +
+                           "<span style='color: #00FF66; font-family: \"AutoXFont\", \"AutoXBold\", \"Tipperary\", Arial, sans-serif; font-size: 11.5px;'>" + escapeHtml(currentActionMsg) + "</span>";
+        }
+      }, 350);
+
+      var px = null;
+      var busTimer = setInterval(function() {
+        try {
+          if (px && px.readyState !== 4) {
+             px.abort();
+          }
+          px = new XMLHttpRequest();
+          px.open("GET", "cgi-bin/com_bus.cgi?t=" + (new Date()).getTime(), true);
+          px.onreadystatechange = function() {
+            if (px.readyState === 4 && (px.status === 200 || px.status === 0)) {
+              var raw = safeTrim(px.responseText);
+              
+              if (raw && raw.indexOf("UNINSTALL STATUS") !== -1) {
+                var lines = raw.split(/\r\n|\n|\r/);
+                var targetLine = "";
+                for (var l = 0; l < lines.length; l++) {
+                  if (lines[l].indexOf("UNINSTALL STATUS") !== -1) {
+                    targetLine = safeTrim(lines[l]);
+                    break;
+                  }
+                }
+                if (!targetLine) return;
+                var parts = targetLine.split(" ");
+                var step = parseInt(parts[3], 10);
+                var msg = parts.slice(4).join(" ");
+                
+                if (!isNaN(step) && step >= 1) {
+                  if (msg) currentActionMsg = msg;
+                  if (step > lastDisplayedStep) {
+                    for (var i = 1; i < step; i++) {
+                      setUninstallStep(i, "done");
+                    }
+                    setUninstallStep(step, "active");
+                    lastDisplayedStep = step;
+                  }
+                  
+                  if (step >= 5) {
+                    setUninstallStep(5, "done");
+                    clearInterval(busTimer);
+                    clearInterval(tickerTimer);
+                    var cMsg = document.getElementById("uninstall-countdown-msg");
+                    if (cMsg) {
+                      cMsg.innerHTML = "<span style='color: #00FF66; font-weight: bold; font-family: monospace;'>[ OK ]</span> <span style='color: #00FF66; font-family: \"AutoXFont\", \"AutoXBold\", \"Tipperary\", Arial, sans-serif; font-size: 11.5px;'>" + escapeHtml(currentActionMsg) + "</span>";
+                    }
+                    startRebootCountdown();
+                  }
+                }
+              }
+            }
+          };
+          px.send(null);
+        } catch(e) {
+          busPollFailures++;
+        }
+      }, 800);
+    }
+
+    function executeReinstall(options) {
+      var opts = (typeof options === "object" && options !== null) ? options : {};
+      var password = opts.password || "";
+      var backupNand = (opts.backupNand !== undefined) ? opts.backupNand : false;
+
+      var confirmView = document.getElementById("uninstall-confirm-view");
+      var promptView = document.getElementById("reinstall-prompt-view");
+      var progressView = document.getElementById("uninstall-progress-view");
+      var progressTitle = document.getElementById("uninstall-progress-title");
+      var progressSub = document.getElementById("uninstall-progress-sub");
+
+      if (confirmView) confirmView.style.display = "none";
+      if (promptView) promptView.style.display = "none";
+      if (progressView) progressView.style.display = "block";
+
+      if (progressTitle) {
+        progressTitle.textContent = "Installing AutoX System Tools...";
+        progressTitle.style.color = "#38BDF8";
+      }
+      if (progressSub) {
+        progressSub.textContent = "Executing automated installer from USB...";
+      }
+
+      // Dynamically assemble pipeline steps (including Full NAND Backup and Root Password if selected)
+      var stepsList = [
+        { title: "Environment & /jci Partition Check" },
+        { title: "Storage Space & Recovery Vault Prep" }
+      ];
+      if (backupNand) {
+        stepsList.push({ title: "Full NAND System Backup to USB (4GB)", isNand: true });
+      }
+      if (password) {
+        stepsList.push({ title: "Setting CMU Root Password (" + escapeHtml(password) + ")" });
+      }
+      stepsList.push({ title: "Deploying Web UI Assets & Core Daemons" });
+      stepsList.push({ title: "Registering Plugin Manifest & Permissions" });
+      stepsList.push({ title: "Patching systemApp.js & Boot Hooks" });
+      stepsList.push({ title: "Final Verification & System Reboot" });
+
+      var stepsContainer = document.querySelector(".uninstall-steps-list");
+      if (stepsContainer) {
+        var stepsHtml = "";
+        for (var sIdx = 0; sIdx < stepsList.length; sIdx++) {
+          var stepNum = sIdx + 1;
+          stepsHtml += '<div id="u-step-' + stepNum + '" class="uninstall-step" data-isnand="' + (stepsList[sIdx].isNand ? '1' : '0') + '">' +
+                       '<span>[' + stepNum + '/' + stepsList.length + '] ' + stepsList[sIdx].title + '</span>' +
+                       '<span class="uninstall-step-badge">QUEUED</span>' +
+                       '</div>';
+        }
+        stepsContainer.innerHTML = stepsHtml;
+      }
+
+      var cgiParams = "confirm=yes&mode=interactive";
+      if (password) {
+        cgiParams += "&password=" + encodeURIComponent(password);
+        log("[AutoX] Target Root/SSH Password: [CONFIGURED]");
+      } else {
+        log("[AutoX] Target Root/SSH Password: UNCHANGED");
+      }
+      if (backupNand) {
+        cgiParams += "&backup_nand=1";
+        log("[AutoX] NAND Full Backup: ENABLED (Saving to usb/autox/MZD_OS)");
+      } else {
+        cgiParams += "&backup_nand=0";
+        log("[AutoX] NAND Full Backup: SKIPPED");
+      }
+      log("$ Checking /tmp/mnt/sd[a-c]* for AutoX package...");
+      log("CGI Request: GET cgi-bin/reinstall.cgi?" + cgiParams);
+      log("[AutoX] Initializing automated USB reinstallation sequence...");
+
+      for (var s = 1; s <= stepsList.length; s++) {
+        setUninstallStep(s, "queued");
+      }
+
+      setUninstallStep(1, "active");
+
+      var errorCloseTimer = null;
+      function handleReinstallError(errText, failedStep) {
+        // Stop rotating spinner and polling processes immediately
+        if (busTimer) { clearInterval(busTimer); busTimer = null; }
+        if (tickerTimer) { clearInterval(tickerTimer); tickerTimer = null; }
+        if (px && px.readyState !== 4) {
+          try { px.abort(); } catch(e) {}
+        }
+
+        var errStep = failedStep || lastDisplayedStep || 1;
+        setUninstallStep(errStep, "error");
+        if (progressTitle) {
+          progressTitle.textContent = "Installation Halted";
+          progressTitle.style.color = "#FF4D4D";
+        }
+        if (progressSub) {
+          if (errText && errText.indexOf("data_persist") !== -1) {
+            progressSub.textContent = "Insufficient storage headroom on /tmp/mnt/data_persist (<10% free)";
+          } else {
+            progressSub.textContent = "No valid AutoX USB package detected under /tmp/mnt/";
+          }
+          progressSub.style.color = "#FF8080";
+        }
+
+        var cleanErr = (errText || "No valid AutoX USB package found.").replace(/^\[ERROR\]\s*/i, "").replace(/^Error:\s*/i, "");
+        var countdownSecs = 5;
+
+        var cMsg = document.getElementById("uninstall-countdown-msg");
+        function updateErrorUI() {
+          if (cMsg) {
+            cMsg.innerHTML = "<div style='color: #FF4D4D; font-size: 16px; font-weight: bold; line-height: 1.35; margin-bottom: 8px; text-shadow: 0 0 8px rgba(255, 77, 77, 0.45);'>" +
+                             "[ ERROR ] " + escapeHtml(cleanErr) + "</div>" +
+                             "<div style='color: #E2E8F0; font-size: 13px; font-family: monospace;'>" +
+                             "Closing screen in <span style='color: #FF4D4D; font-weight: bold; font-size: 15px;'>" + countdownSecs + "</span>s to retry...</div>";
+          }
+        }
+
+        updateErrorUI();
+
+        if (errorCloseTimer) clearInterval(errorCloseTimer);
+        errorCloseTimer = setInterval(function() {
+          countdownSecs--;
+          if (countdownSecs <= 0) {
+            clearInterval(errorCloseTimer);
+            errorCloseTimer = null;
+            hideUninstallModal();
+          } else {
+            updateErrorUI();
+          }
+        }, 1000);
+      }
+
+      try {
+        var xhr = new XMLHttpRequest();
+        var cgiUrl = "cgi-bin/reinstall.cgi?" + cgiParams;
+        xhr.open("GET", cgiUrl, true);
+        xhr.onreadystatechange = function() {
+          if (xhr.readyState === 4) {
+            var res = safeTrim(xhr.responseText);
+            if (res) log("[AutoX Reinstaller] " + res);
+            if (res && res.indexOf("[ERROR]") !== -1) {
+              handleReinstallError(res, 1);
+            }
+          }
+        };
+        xhr.send();
+      } catch(e) {}
+
+      var lastDisplayedStep = 0;
+      var busPollFailures = 0;
+      var animTick = 0;
+      var spinnerFrames = ['|', '/', '-', '\\'];
+      var currentActionMsg = "Connecting to USB installer background process...";
+
+      var tickerTimer = setInterval(function() {
+        animTick++;
+        var cMsg = document.getElementById("uninstall-countdown-msg");
+        if (cMsg && lastDisplayedStep < stepsList.length) {
+          var spinChar = spinnerFrames[animTick % spinnerFrames.length];
+          var curStepEl = document.getElementById("u-step-" + lastDisplayedStep);
+          var isNandActive = curStepEl && curStepEl.getAttribute("data-isnand") === "1";
+          if (isNandActive) {
+            cMsg.innerHTML = "<span class='autox-spinner'></span> " +
+                             "<span style='color: #38BDF8; font-weight: bold; font-family: monospace; font-size: 13px;'>[ " + spinChar + " ]</span> " +
+                             "<span style='color: #00FF66; font-family: \"AutoXFont\", \"AutoXBold\", \"Tipperary\", Arial, sans-serif; font-size: 13px;'>Full NAND backup in progress... (May take several minutes)</span>";
+          } else {
+            cMsg.innerHTML = "<span style='color: #38BDF8; font-weight: bold; font-family: monospace; font-size: 12.5px;'>[ " + spinChar + " ]</span> " +
+                             "<span style='color: #00FF66; font-family: \"AutoXFont\", \"AutoXBold\", \"Tipperary\", Arial, sans-serif; font-size: 12.5px;'>" + escapeHtml(currentActionMsg) + "</span>";
+          }
+        }
+      }, 350);
+
+      var px = null;
+      var busPollInFlight = false;
+      var busTimer = null;
+      var busFinished = false;
+
+      function scheduleBusPoll(delayMs) {
+        if (busFinished) return;
+        busTimer = setTimeout(pollComBus, delayMs);
+      }
+
+      function pollComBus() {
+        if (busFinished || busPollInFlight) return;
+        try {
+          busPollInFlight = true;
+          px = new XMLHttpRequest();
+          px.open("GET", "cgi-bin/com_bus.cgi?t=" + (new Date()).getTime(), true);
+          px.onreadystatechange = function() {
+            if (px.readyState === 4) {
+              busPollInFlight = false;
+              var nextDelay = 500;
+              if (px.status === 200 || px.status === 0) {
+                var raw = safeTrim(px.responseText);
+                
+                if (raw && raw.indexOf("UNINSTALL STATUS") !== -1) {
+                  var lines = raw.split(/\r\n|\n|\r/);
+                  var targetLine = "";
+                  for (var l = 0; l < lines.length; l++) {
+                    if (lines[l].indexOf("UNINSTALL STATUS") !== -1) {
+                      targetLine = safeTrim(lines[l]);
+                      break;
+                    }
+                  }
+                  if (targetLine) {
+                    var parts = targetLine.split(" ");
+                    var step = parseInt(parts[3], 10);
+                    var msg = parts.slice(4).join(" ");
+                    
+                    if (!isNaN(step) && step >= 1) {
+                      if (msg) currentActionMsg = msg;
+                      if (msg && msg.indexOf("Error:") !== -1) {
+                        handleReinstallError(msg, step);
+                        return;
+                      }
+                      if (step === 1 && msg) {
+                        var matchMount = msg.match(/(\/tmp\/mnt\/[a-zA-Z0-9_]+)/);
+                        if (matchMount && progressSub) {
+                          progressSub.textContent = "Executing sh " + matchMount[1] + "/autox/autoxrun.sh reinstall" + (backupNand ? " (with full NAND backup)" : "");
+                        }
+                      }
+                      if (step > lastDisplayedStep) {
+                        for (var i = 1; i < step; i++) {
+                          setUninstallStep(i, "done");
+                        }
+                        setUninstallStep(step, "active");
+                        lastDisplayedStep = step;
+                      }
+
+                      var curStepEl = document.getElementById("u-step-" + step);
+                      var isNandActive = curStepEl && curStepEl.getAttribute("data-isnand") === "1";
+                      if (isNandActive) {
+                        nextDelay = 1500;
+                      } else {
+                        nextDelay = 500;
+                      }
+                      
+                      if (step >= stepsList.length) {
+                        busFinished = true;
+                        setUninstallStep(stepsList.length, "done");
+                        if (busTimer) clearTimeout(busTimer);
+                        clearInterval(tickerTimer);
+                        var cMsg = document.getElementById("uninstall-countdown-msg");
+                        if (cMsg) {
+                          cMsg.innerHTML = "<span style='color: #00FF66; font-weight: bold; font-family: monospace;'>[ OK ]</span> <span style='color: #00FF66; font-family: \"AutoXFont\", \"AutoXBold\", \"Tipperary\", Arial, sans-serif; font-size: 13px;'>" + escapeHtml(currentActionMsg) + "</span>";
+                        }
+                        startRebootCountdown("reinstall");
+                        return;
+                      }
+                    }
+                  }
+                }
+              }
+              scheduleBusPoll(nextDelay);
+            }
+          };
+          px.send(null);
+        } catch(e) {
+          busPollInFlight = false;
+          busPollFailures++;
+          scheduleBusPoll(1000);
+        }
+      }
+
+      scheduleBusPoll(300);
+
+      // Inform user if waiting for background process
+      setTimeout(function() {
+        if (lastDisplayedStep === 0) {
+          var cMsg = document.getElementById("uninstall-countdown-msg");
+          if (cMsg) {
+            cMsg.innerHTML = "<span style='font-size: 12px; color: #F59E0B;'>Connecting to USB installer background process...</span>";
+          }
+          log("[AutoX Reinstaller] Awaiting progress updates from autoxrun.sh via com_bus...");
+        }
+      }, 6000);
+    }
+
+    // Track Wi-Fi OTA System Tools Reinstall started by cgi-bin/system_update.cgi
+    window.startOtaReinstallProgress = function(targetVer, md5Hex) {
+      var modal = document.getElementById("uninstall-modal");
+      var confirmView = document.getElementById("uninstall-confirm-view");
+      var promptView = document.getElementById("reinstall-prompt-view");
+      var progressView = document.getElementById("uninstall-progress-view");
+      var progressTitle = document.getElementById("uninstall-progress-title");
+      var progressSub = document.getElementById("uninstall-progress-sub");
+      var rebootView = document.getElementById("reboot-view");
+
+      if (modal) modal.style.display = "block";
+      if (confirmView) confirmView.style.display = "none";
+      if (promptView) promptView.style.display = "none";
+      if (rebootView) rebootView.style.display = "none";
+      if (progressView) progressView.style.display = "block";
+
+      if (progressTitle) {
+        progressTitle.textContent = "Installing AutoX System Tools v" + (targetVer || "") + " (Wi-Fi OTA)";
+        progressTitle.style.color = "#00FF66";
+      }
+      if (progressSub) {
+        progressSub.textContent = "MD5 Verified: " + (md5Hex || "OK") + " — Executing silent reinstall";
+        progressSub.style.color = "#38BDF8";
+      }
+
+      var stepsList = [
+        { title: "MD5 Checksum & OTA Package Extraction" },
+        { title: "Storage Space & Recovery Vault Prep" },
+        { title: "Deploying Web UI Assets & Core Daemons" },
+        { title: "Registering Plugin Manifest & Permissions" },
+        { title: "Patching systemApp.js & Boot Hooks" },
+        { title: "Final Verification & System Reboot" }
+      ];
+
+      var stepsContainer = document.querySelector(".uninstall-steps-list");
+      if (stepsContainer) {
+        var stepsHtml = "";
+        for (var sIdx = 0; sIdx < stepsList.length; sIdx++) {
+          var stepNum = sIdx + 1;
+          stepsHtml += '<div id="u-step-' + stepNum + '" class="uninstall-step" data-isnand="0">' +
+                       '<span>[' + stepNum + '/' + stepsList.length + '] ' + stepsList[sIdx].title + '</span>' +
+                       '<span class="uninstall-step-badge">QUEUED</span>' +
+                       '</div>';
+        }
+        stepsContainer.innerHTML = stepsHtml;
+      }
+
+      for (var s = 1; s <= stepsList.length; s++) {
+        setUninstallStep(s, "queued");
+      }
+      setUninstallStep(1, "active");
+
+      var lastDisplayedStep = 1;
+      var animTick = 0;
+      var spinnerFrames = ['|', '/', '-', '\\'];
+      var currentActionMsg = "Wi-Fi OTA MD5 verified. Applying system update...";
+      var busFinished = false;
+      var busPollInFlight = false;
+      var busTimer = null;
+      var px = null;
+
+      var tickerTimer = setInterval(function() {
+        animTick++;
+        var cMsg = document.getElementById("uninstall-countdown-msg");
+        if (cMsg && !busFinished) {
+          var spinChar = spinnerFrames[animTick % spinnerFrames.length];
+          cMsg.innerHTML = "<span style='color: #38BDF8; font-weight: bold; font-family: monospace; font-size: 12.5px;'>[ " + spinChar + " ]</span> " +
+                           "<span style='color: #00FF66; font-family: \"AutoXFont\", \"AutoXBold\", \"Tipperary\", Arial, sans-serif; font-size: 12.5px;'>" + escapeHtml(currentActionMsg) + "</span>";
+        }
+      }, 350);
+
+      function pollOtaBus() {
+        if (busFinished || busPollInFlight) return;
+        try {
+          busPollInFlight = true;
+          px = new XMLHttpRequest();
+          px.open("GET", "cgi-bin/com_bus.cgi?t=" + (new Date()).getTime(), true);
+          px.onreadystatechange = function() {
+            if (px.readyState === 4) {
+              busPollInFlight = false;
+              if (px.status === 200 || px.status === 0) {
+                var raw = safeTrim(px.responseText);
+                if (raw && raw.indexOf("UNINSTALL STATUS") !== -1) {
+                  var lines = raw.split(/\r\n|\n|\r/);
+                  var targetLine = "";
+                  for (var l = 0; l < lines.length; l++) {
+                    if (lines[l].indexOf("UNINSTALL STATUS") !== -1) {
+                      targetLine = safeTrim(lines[l]);
+                      break;
+                    }
+                  }
+                  if (targetLine) {
+                    var parts = targetLine.split(" ");
+                    var step = parseInt(parts[3], 10);
+                    var msg = parts.slice(4).join(" ");
+                    if (!isNaN(step) && step >= 1) {
+                      if (msg) currentActionMsg = msg;
+                      if (step > lastDisplayedStep) {
+                        for (var i = 1; i < step; i++) {
+                          setUninstallStep(i, "done");
+                        }
+                        setUninstallStep(step, "active");
+                        lastDisplayedStep = step;
+                      }
+                      if (step >= stepsList.length) {
+                        busFinished = true;
+                        setUninstallStep(stepsList.length, "done");
+                        if (busTimer) clearTimeout(busTimer);
+                        clearInterval(tickerTimer);
+                        var cMsg = document.getElementById("uninstall-countdown-msg");
+                        if (cMsg) {
+                          cMsg.innerHTML = "<span style='color: #00FF66; font-weight: bold; font-family: monospace;'>[ OK ]</span> <span style='color: #00FF66; font-size: 13px;'>" + escapeHtml(currentActionMsg) + "</span>";
+                        }
+                        startRebootCountdown("reinstall");
+                        return;
+                      }
+                    }
+                  }
+                }
+              }
+              if (!busFinished) busTimer = setTimeout(pollOtaBus, 500);
+            }
+          };
+          px.send(null);
+        } catch(e) {
+          busPollInFlight = false;
+          if (!busFinished) busTimer = setTimeout(pollOtaBus, 1000);
+        }
+      }
+
+      busTimer = setTimeout(pollOtaBus, 400);
+    };
+
+    var loadedPluginUI = {};
+    var _pluginUiStale = {};
+    window.AUTOX_PLUGIN_UI = window.AUTOX_PLUGIN_UI || {};
+    window.AUTOX_PLUGIN_INIT = window.AUTOX_PLUGIN_INIT || {};
+    window.AUTOX_PLUGIN_CLOSE = window.AUTOX_PLUGIN_CLOSE || {};
+
+    window.invalidatePluginUiCache = function(pluginId) {
+      if (!pluginId) return;
+      delete loadedPluginUI[pluginId];
+      if (window.AUTOX_PLUGIN_UI) delete window.AUTOX_PLUGIN_UI[pluginId];
+      if (window.AUTOX_PLUGIN_INIT) delete window.AUTOX_PLUGIN_INIT[pluginId];
+      var scriptEl = document.getElementById("autox-plugin-ui-script-" + pluginId);
+      if (scriptEl && scriptEl.parentNode) {
+        scriptEl.parentNode.removeChild(scriptEl);
+      }
+      _pluginUiStale[pluginId] = true;
+    };
+
+    // Dynamic modular UI templates are provided by plugins/ui/*.js
+
+    window.refreshRecoveryData = function() {
+      log("[Recovery] Refreshed recovery safeguards status.");
+      if (typeof window.updateRecoveryCrashUI === "function") {
+        window.updateRecoveryCrashUI("None");
+      }
+      try {
+        var xhr = new XMLHttpRequest();
+        xhr.open("GET", "cgi-bin/plugins.cgi?action=status&id=recovery", true);
+        xhr.onreadystatechange = function() {
+          if (xhr.readyState === 4 && xhr.status === 200 && xhr.responseText) {
+            var m = xhr.responseText.match(/Last crash:\s*([^)\r\n]+)/i);
+            if (m && typeof window.updateRecoveryCrashUI === "function") {
+              window.updateRecoveryCrashUI(m[1].replace(/^\s+|\s+$/g, ""));
+            }
+          }
+        };
+        xhr.send(null);
+      } catch(e) {}
+    };
+
+    window.resetRecoveryCounter = function() {
+      log("[Recovery] Cleared crash counter and last crash record.");
+      if (typeof window.updateRecoveryCrashUI === "function") {
+        window.updateRecoveryCrashUI("None");
+      }
+      try {
+        var xhr = new XMLHttpRequest();
+        xhr.open("GET", "cgi-bin/plugins.cgi?action=reset&id=recovery", true);
+        xhr.send(null);
+      } catch(e) {}
+    };
+
+    window.showDirtyRebootConfirm = function() {
+      var initBtn = document.getElementById("btn-dirty-reboot-init");
+      var box = document.getElementById("dirty-reboot-confirm-box");
+      if (initBtn) initBtn.style.display = "none";
+      if (box) box.style.display = "block";
+    };
+
+    window.cancelDirtyReboot = function() {
+      var initBtn = document.getElementById("btn-dirty-reboot-init");
+      var box = document.getElementById("dirty-reboot-confirm-box");
+      if (box) box.style.display = "none";
+      if (initBtn) initBtn.style.display = "block";
+    };
+
+    window.executeDirtyRebootNow = function() {
+      log("[Recovery] Arming dirty crash test and executing immediate CMU hardware reboot...");
+      try {
+        if (typeof sendParentMessage === "function") {
+          sendParentMessage({ type: "dirty_reboot" });
+        } else if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: "dirty_reboot" }, "*");
+        }
+      } catch(e) {}
+      try {
+        var xhr = new XMLHttpRequest();
+        xhr.open("GET", "cgi-bin/plugins.cgi?action=dirty-reboot&id=recovery", true);
+        xhr.send(null);
+      } catch(e) {}
+    };
+
+    window.triggerDirtyReboot = function() {
+      window.showDirtyRebootConfirm();
+    };
+
+    function openPluginModal(pluginId) {
+      var modal = document.getElementById("dynamic-plugin-modal");
+      var box = document.getElementById("dynamic-plugin-modal-box");
+      if (!modal || !box) return;
+
+      function renderContent(html) {
+        box.innerHTML = html;
+        if (typeof window.hydratePluginVersions === "function") {
+          window.hydratePluginVersions(box);
+        }
+        modal.style.display = "block";
+        if (pluginId === "drive") {
+          sendParentMessage("open_drive_space");
+          log("[NAND Storage] Opened Drive Space & Partition Breakdown.");
+          if (window._lastDriveSpaceData) {
+            updateDriveSpace(window._lastDriveSpaceFreePct, window._lastDriveSpaceData);
+          }
+          refreshDriveSpaceData();
+        } else if (pluginId === "recovery") {
+          sendParentMessage("open_recovery_tools");
+          log("[Recovery Subsystem] Opened Recovery Tools screen.");
+        } else {
+          sendParentMessage("open_" + pluginId + "_modal");
+          log("[" + pluginId + "] Opened " + pluginId + " plugin modal.");
+        }
+        if (window.AUTOX_PLUGIN_INIT && typeof window.AUTOX_PLUGIN_INIT[pluginId] === "function") {
+          box.setAttribute("data-active-plugin-id", pluginId);
+          try {
+            window.AUTOX_PLUGIN_INIT[pluginId]();
+          } catch(err) {
+            log("[Error] Plugin init failure: " + err);
+          }
+        } else {
+          box.setAttribute("data-active-plugin-id", pluginId);
+        }
+      }
+
+      var isStale = !!_pluginUiStale[pluginId];
+
+      // Check if plugin UI is preloaded or cached in global registry
+      if (!isStale && window.AUTOX_PLUGIN_UI && window.AUTOX_PLUGIN_UI[pluginId]) {
+        renderContent(window.AUTOX_PLUGIN_UI[pluginId]);
+        return;
+      }
+      if (!isStale && loadedPluginUI[pluginId]) {
+        renderContent(loadedPluginUI[pluginId]);
+        return;
+      }
+
+      // Dynamically load the independent plugin UI script if not yet loaded or if stale
+      var scriptId = "autox-plugin-ui-script-" + pluginId;
+      var existingScript = document.getElementById(scriptId);
+      if (isStale && existingScript && existingScript.parentNode) {
+        existingScript.parentNode.removeChild(existingScript);
+        existingScript = null;
+      }
+      if (!existingScript) {
+        var script = document.createElement("script");
+        script.id = scriptId;
+        script.type = "text/javascript";
+        script.src = isStale
+          ? ("plugins/ui/" + pluginId + ".js?t=" + (new Date()).getTime())
+          : ("plugins/ui/" + pluginId + ".js");
+        if (isStale) {
+          delete _pluginUiStale[pluginId];
+        }
+        script.onload = function() {
+          if (window.AUTOX_PLUGIN_UI && window.AUTOX_PLUGIN_UI[pluginId]) {
+            renderContent(window.AUTOX_PLUGIN_UI[pluginId]);
+          } else {
+            var fallback = buildFallbackPluginUI(pluginId);
+            renderContent(fallback);
+          }
+        };
+        script.onerror = function() {
+          var fallback = buildFallbackPluginUI(pluginId);
+          renderContent(fallback);
+        };
+        document.getElementsByTagName("head")[0].appendChild(script);
+      } else {
+        var fallback = buildFallbackPluginUI(pluginId);
+        renderContent(fallback);
+      }
+    }
+    window.openPluginModal = openPluginModal;
+
+    function buildFallbackPluginUI(pluginId) {
+      if (window.AUTOX_PLUGIN_UI && window.AUTOX_PLUGIN_UI[pluginId]) {
+        return window.AUTOX_PLUGIN_UI[pluginId];
+      }
+      return '<div class="card-header"><div class="card-title"><div class="autox-brand-sub">' + pluginId.toUpperCase() + '</div></div><button type="button" class="close-btn" onclick="closeDynamicPluginModal()">X</button></div><div style="padding:20px;color:#fff;">Loaded ' + pluginId + ' module.</div>';
+    }
+
+    function closeDynamicPluginModal() {
+      var box = document.getElementById("dynamic-plugin-modal-box");
+      var activeId = box ? box.getAttribute("data-active-plugin-id") : null;
+      if (activeId && window.AUTOX_PLUGIN_CLOSE && typeof window.AUTOX_PLUGIN_CLOSE[activeId] === "function") {
+        try {
+          window.AUTOX_PLUGIN_CLOSE[activeId]();
+        } catch(e) {}
+      }
+      if (box) {
+        box.removeAttribute("data-active-plugin-id");
+      }
+      var modal = document.getElementById("dynamic-plugin-modal");
+      if (modal) {
+        modal.style.display = "none";
+      }
+      sendParentMessage("close_plugin_modal");
+      sendParentMessage("close_drive_space");
+      sendParentMessage("close_recovery_tools");
+    }
+
+    function openRecoveryModal() {
+      openPluginModal("recovery");
+    }
+
+    function closeRecoveryModal() {
+      closeDynamicPluginModal();
+      sendParentMessage("close_recovery_tools");
+    }
+
+    function openDriveSpaceModal() {
+      openPluginModal("drive");
+      checkDriveSpace();
+    }
+
+    function closeDriveSpaceModal() {
+      closeDynamicPluginModal();
+      sendParentMessage("close_drive_space");
+    }
+
+    function refreshDriveSpaceData() {
+      checkDriveSpace();
+    }
+
+    function polarToCartesian(centerX, centerY, radius, angleInDegrees) {
+      var angleInRadians = (angleInDegrees - 90) * Math.PI / 180.0;
+      return {
+        x: Math.round((centerX + (radius * Math.cos(angleInRadians))) * 100) / 100,
+        y: Math.round((centerY + (radius * Math.sin(angleInRadians))) * 100) / 100
+      };
+    }
+
+    function describeDonutSlice(centerX, centerY, rOuter, rInner, startAngle, endAngle) {
+      var angleDiff = endAngle - startAngle;
+      if (angleDiff <= 0.05) return "";
+      if (angleDiff >= 359.9) {
+        var midAngle = startAngle + 180;
+        return describeDonutSlice(centerX, centerY, rOuter, rInner, startAngle, midAngle) + " " +
+               describeDonutSlice(centerX, centerY, rOuter, rInner, midAngle, endAngle);
+      }
+      var p1 = polarToCartesian(centerX, centerY, rOuter, startAngle);
+      var p2 = polarToCartesian(centerX, centerY, rOuter, endAngle);
+      var p3 = polarToCartesian(centerX, centerY, rInner, endAngle);
+      var p4 = polarToCartesian(centerX, centerY, rInner, startAngle);
+      var largeArc = angleDiff > 180 ? 1 : 0;
+      return "M " + p1.x + " " + p1.y + " A " + rOuter + " " + rOuter + " 0 " + largeArc + " 1 " + p2.x + " " + p2.y +
+             " L " + p3.x + " " + p3.y + " A " + rInner + " " + rInner + " 0 " + largeArc + " 0 " + p4.x + " " + p4.y + " Z";
+    }
+
+    function parseSizeInMb(str, gbVal) {
+      if (!str || typeof str !== "string") {
+        if (typeof gbVal === "number") return gbVal * 1024;
+        if (typeof gbVal === "string" && !isNaN(parseFloat(gbVal))) return parseFloat(gbVal) * 1024;
+        return null;
+      }
+      if (str.indexOf("error") >= 0 || str.indexOf("*") >= 0) return null;
+      var num = parseFloat(str);
+      if (isNaN(num)) return null;
+      if (str.indexOf("GB") >= 0 || str.indexOf("gb") >= 0) return num * 1024;
+      if (str.indexOf("MB") >= 0 || str.indexOf("mb") >= 0) return num;
+      if (str.indexOf("KB") >= 0 || str.indexOf("kb") >= 0) return num / 1024;
+      return num;
+    }
+
+    function updateDriveSpace(freePercent, rawData) {
+      try {
+        if (rawData && rawData.partitions) {
+          window._lastDriveSpaceData = rawData;
+          window._lastDriveSpaceFreePct = freePercent;
+        }
+
+        var badge = document.getElementById("drive-space-badge");
+        var text = document.getElementById("drive-space-text");
+        var dot = document.getElementById("drive-space-dot");
+        var summaryFreePct = document.getElementById("drive-summary-free-pct");
+        var modalDot = document.getElementById("drive-modal-dot");
+        var modalStatusTag = document.getElementById("drive-modal-status-tag");
+        
+        var pct = (typeof freePercent === "number" && !isNaN(freePercent)) ? freePercent : 76;
+        if (text) text.textContent = "Drive Tools";
+        if (badge) badge.title = "Drive Tools (" + pct + "% Free Storage)";
+
+        var statusColor = "#00FF66";
+        var statusTagText = "System OK";
+        var statusTagClass = "drive-badge-tag drive-badge-ok";
+
+        if (pct <= 10) {
+          statusColor = "#FF4D4D";
+          statusTagText = "CRITICAL (Low Space)";
+          statusTagClass = "drive-badge-tag drive-badge-critical";
+          if (dot) dot.className = "dot-indicator inactive";
+          if (badge) badge.className = "status-badge inactive";
+        } else if (pct < 20) {
+          statusColor = "#F59E0B";
+          statusTagText = "WARNING (Low Space)";
+          statusTagClass = "drive-badge-tag drive-badge-low";
+          if (dot) dot.className = "dot-indicator";
+          if (badge) badge.className = "status-badge";
+        } else {
+          statusColor = "#00FF66";
+          statusTagText = "System Storage OK";
+          statusTagClass = "drive-badge-tag drive-badge-ok";
+          if (dot) dot.className = "dot-indicator";
+          if (badge) badge.className = "status-badge";
+        }
+
+        var isGlobalError = (rawData && rawData.status === "READ_ERROR");
+
+        if (summaryFreePct) {
+          if (isGlobalError) {
+            summaryFreePct.innerHTML = '<span style="color:#EF4444; font-weight:bold;">&lt;*error&gt;</span>';
+          } else {
+            summaryFreePct.textContent = pct + "% Available";
+            summaryFreePct.style.color = statusColor;
+          }
+        }
+
+        if (modalDot) {
+          modalDot.style.background = isGlobalError ? "#EF4444" : statusColor;
+          modalDot.style.boxShadow = "0 0 6px " + (isGlobalError ? "#EF4444" : statusColor);
+        }
+
+        if (modalStatusTag) {
+          modalStatusTag.textContent = isGlobalError ? "READ ERROR" : statusTagText;
+          modalStatusTag.className = isGlobalError ? "drive-badge-tag drive-badge-critical" : statusTagClass;
+        }
+
+        // Process Partitions
+        var partitions = (rawData && rawData.partitions) ? rawData.partitions : [];
+        var jciPart = null;
+        var autoxDirPart = null;
+        var persistPart = null;
+        var rootPart = null;
+        var tmpPart = null;
+
+        for (var pIdx = 0; pIdx < partitions.length; pIdx++) {
+          var part = partitions[pIdx];
+          var m = part.mount || "";
+          var pName = part.name || "";
+          if (m === "/jci") jciPart = part;
+          else if (m === "/tmp/mnt/data_persist/autox" || pName === "AutoX Directory") autoxDirPart = part;
+          else if (m === "/tmp/mnt/data_persist" || pName === "Data Persist Partition") persistPart = part;
+          else if (m.indexOf("data_persist") >= 0 && !persistPart) persistPart = part;
+          else if (m === "/") rootPart = part;
+          else if (m === "/tmp") tmpPart = part;
+        }
+
+        if (!autoxDirPart && persistPart) {
+          autoxDirPart = persistPart;
+        }
+
+        if (!jciPart && rootPart) {
+          jciPart = rootPart;
+        }
+
+        function isPartInError(part) {
+          if (!part) return false;
+          if (part.status === "READ_ERROR") return true;
+          if (part.total_display && part.total_display.indexOf("error") >= 0) return true;
+          if (part.used_display && part.used_display.indexOf("error") >= 0) return true;
+          return false;
+        }
+
+        // Check if primary NAND partitions have an unrecoverable system error
+        var isNandError = isGlobalError;
+        if (!isNandError && partitions.length > 0) {
+          var coreReadable = 0;
+          if (jciPart && !isPartInError(jciPart)) coreReadable++;
+          if (rootPart && !isPartInError(rootPart)) coreReadable++;
+          if (tmpPart && !isPartInError(tmpPart)) coreReadable++;
+          if (coreReadable === 0) {
+            isNandError = true;
+          }
+        }
+
+        // Calculate NAND Slices (Total 4.00 GB = 4096 MB)
+        var nandTotalMb = 4096;
+        var jciMb = 0;
+        var persistMb = 0;
+        var rootMb = 0;
+        var tmpMb = 0;
+        var hasValidData = (!isNandError && partitions.length > 0);
+
+        var autoxDirMb = 0;
+        if (hasValidData) {
+          if (jciPart && !isPartInError(jciPart)) jciMb = parseSizeInMb(jciPart.used_display, jciPart.used_gb) || 0;
+          if (autoxDirPart && !isPartInError(autoxDirPart)) autoxDirMb = parseSizeInMb(autoxDirPart.used_display, autoxDirPart.used_gb) || 0;
+          if (persistPart && !isPartInError(persistPart)) persistMb = parseSizeInMb(persistPart.used_display, persistPart.used_gb) || 0;
+          if (rootPart && !isPartInError(rootPart)) rootMb = parseSizeInMb(rootPart.used_display, rootPart.used_gb) || 0;
+          if (tmpPart && !isPartInError(tmpPart)) tmpMb = parseSizeInMb(tmpPart.used_display, tmpPart.used_gb) || 0;
+        }
+
+        var totalUsedMb = jciMb + persistMb + rootMb + tmpMb;
+        var freeMb = Math.max(0, nandTotalMb - totalUsedMb);
+
+        var freeSlicePct = Math.round((freeMb / nandTotalMb) * 1000) / 10;
+        var jciSlicePct = Math.round((jciMb / nandTotalMb) * 1000) / 10;
+        var autoxDirSlicePct = Math.round((autoxDirMb / nandTotalMb) * 1000) / 10;
+        var persistSlicePct = Math.round((persistMb / nandTotalMb) * 1000) / 10;
+        var rootSlicePct = Math.round((rootMb / nandTotalMb) * 1000) / 10;
+        var tmpSlicePct = Math.round((tmpMb / nandTotalMb) * 1000) / 10;
+
+        var unifiedNandPct = hasValidData ? Math.round(freeSlicePct) : pct;
+
+        // Ensure Top Bar maintains Drive Tools title and Modal Summary displays donut percentage
+        if (!isGlobalError) {
+          if (text) text.textContent = "Drive Tools";
+          if (badge) badge.title = "Drive Tools (" + (hasValidData ? unifiedNandPct + "% Free Storage" : "--% Free") + ")";
+          if (summaryFreePct) summaryFreePct.textContent = hasValidData ? unifiedNandPct + "% Available" : "--% Available";
+        }
+
+        // Render NAND Pie Chart SVG
+        var pieContainer = document.getElementById("nand-pie-container");
+        if (pieContainer) {
+          if (isNandError) {
+            pieContainer.innerHTML = '<svg viewBox="0 0 190 190" width="165" height="165">' +
+              '<circle cx="95" cy="95" r="78" fill="none" stroke="#252834" stroke-width="32" />' +
+              '<circle cx="95" cy="95" r="78" fill="none" stroke="#FF4D4D" stroke-width="32" stroke-dasharray="100 390" />' +
+              '<circle cx="95" cy="95" r="44" fill="#14151C" />' +
+              '<text x="95" y="87" text-anchor="middle" fill="#EF4444" font-family=\'AutoXFont, Tipperary, sans-serif\' font-size="13.5" font-weight="bold">&lt;*error&gt;</text>' +
+              '<text x="95" y="103" text-anchor="middle" fill="#8E95AC" font-family=\'AutoXFont, Tipperary, sans-serif\' font-size="8.5" font-weight="bold">READ ERROR</text>' +
+            '</svg>';
+          } else {
+            var slices = [
+              { color: "#00FF66", pct: freeSlicePct },
+              { color: "#38BDF8", pct: jciSlicePct },
+              { color: "#A855F7", pct: persistSlicePct },
+              { color: "#F59E0B", pct: rootSlicePct },
+              { color: "#EC4899", pct: tmpSlicePct }
+            ];
+            var currentAngle = 0;
+            var svgPaths = "";
+            for (var sIdx = 0; sIdx < slices.length; sIdx++) {
+              var sl = slices[sIdx];
+              var sliceSweep = (sl.pct / 100) * 360;
+              if (sliceSweep > 0.05) {
+                var startA = currentAngle;
+                var endA = currentAngle + sliceSweep;
+                var pathD = describeDonutSlice(95, 95, 78, 46, startA, endA);
+                svgPaths += '<path d="' + pathD + '" fill="' + sl.color + '" />\n';
+                currentAngle = endA;
+              }
+            }
+            pieContainer.innerHTML = '<svg viewBox="0 0 190 190" width="165" height="165">' +
+              '<circle cx="95" cy="95" r="78" fill="none" stroke="#1A1C24" stroke-width="32" />' +
+              svgPaths +
+              '<circle cx="95" cy="95" r="44" fill="#14151C" />' +
+              '<text x="95" y="86" text-anchor="middle" fill="#FFFFFF" font-family=\'AutoXFont, Tipperary, sans-serif\' font-size="14" font-weight="bold">4.00 GB</text>' +
+              '<text x="95" y="100" text-anchor="middle" fill="#8E95AC" font-family=\'AutoXFont, Tipperary, sans-serif\' font-size="8.5" font-weight="bold" letter-spacing="0.6">FULL NAND</text>' +
+              '<text x="95" y="114" text-anchor="middle" fill="#00FF66" font-family=\'AutoXFont, Tipperary, sans-serif\' font-size="11" font-weight="bold">' + (hasValidData ? unifiedNandPct + '% Free' : '--% Free') + '</text>' +
+            '</svg>';
+          }
+        }
+
+        // Update Legend Values
+        var legFree = document.getElementById("legend-val-free");
+        var legJci = document.getElementById("legend-val-jci");
+        var legPersist = document.getElementById("legend-val-persist");
+        var legRoot = document.getElementById("legend-val-root");
+        var legTmp = document.getElementById("legend-val-tmp");
+        var legPersistTotal = document.getElementById("legend-val-datapersist-total");
+
+        function renderPartLegend(part, defaultMb, slicePct) {
+          if (isPartInError(part)) {
+            return '<span style="color:#EF4444; font-weight:bold;">&lt;*error&gt;</span>';
+          }
+          if (part && part.used_display) {
+            return part.used_display + " (" + slicePct + "%)";
+          }
+          return "-- MB (--%)";
+        }
+
+        if (isNandError) {
+          var errHtml = '<span style="color:#EF4444; font-weight:bold;">&lt;*error&gt;</span>';
+          if (legFree) legFree.innerHTML = errHtml;
+          if (legJci) legJci.innerHTML = errHtml;
+          if (legPersist) legPersist.innerHTML = errHtml;
+          if (legRoot) legRoot.innerHTML = errHtml;
+          if (legTmp) legTmp.innerHTML = errHtml;
+          if (legPersistTotal) legPersistTotal.innerHTML = errHtml;
+        } else {
+          if (legFree) legFree.textContent = hasValidData ? (freeMb / 1024).toFixed(2) + " GB (" + freeSlicePct + "%)" : "-- GB (--%)";
+          if (legJci) legJci.innerHTML = renderPartLegend(jciPart, jciMb, jciSlicePct);
+          if (legPersist) legPersist.innerHTML = renderPartLegend(autoxDirPart, autoxDirMb, autoxDirSlicePct);
+          if (legRoot) legRoot.innerHTML = renderPartLegend(rootPart, rootMb, rootSlicePct);
+          if (legTmp) legTmp.innerHTML = renderPartLegend(tmpPart, tmpMb, tmpSlicePct);
+          if (legPersistTotal) {
+            if (isPartInError(persistPart)) {
+              legPersistTotal.innerHTML = '<span style="color:#EF4444; font-weight:bold;">&lt;*error&gt;</span>';
+            } else if (persistPart && persistPart.used_display) {
+              var totStr = persistPart.total_display ? " / " + persistPart.total_display : "";
+              var pctStr = (typeof persistPart.used_pct === "number") ? " (" + persistPart.used_pct + "% used)" : "";
+              legPersistTotal.textContent = persistPart.used_display + totStr + pctStr;
+            } else {
+              legPersistTotal.textContent = "-- MB (--%)";
+            }
+          }
+        }
+
+        // Update 3 Removable Storage Slots (/tmp/mnt/sd* dynamic discovery: sda1, sdb1, sdc1, sd_nav)
+        var dynamicUsbList = [];
+        var slot1Part = null;
+        var slot2Part = null;
+        var sdNavPart = null;
+
+        for (var pIdx = 0; pIdx < partitions.length; pIdx++) {
+          var pItem = partitions[pIdx];
+          var m = pItem.mount || "";
+          var pName = pItem.name || "";
+
+          if (m.indexOf("sd_nav") >= 0 || pName.indexOf("sd_nav") >= 0) {
+            sdNavPart = pItem;
+          } else if (pName.indexOf("Slot 1") >= 0 || pName.indexOf("slot 1") >= 0) {
+            slot1Part = pItem;
+          } else if (pName.indexOf("Slot 2") >= 0 || pName.indexOf("slot 2") >= 0) {
+            slot2Part = pItem;
+          } else if (m.indexOf("sd") >= 0 && m !== "Not Inserted") {
+            dynamicUsbList.push(pItem);
+          }
+        }
+
+        if (!slot1Part && dynamicUsbList.length > 0) {
+          slot1Part = dynamicUsbList[0];
+        }
+        if (!slot2Part && dynamicUsbList.length > 1) {
+          slot2Part = dynamicUsbList[1];
+        }
+
+        function updateStorageSlot(suffix, defaultMnt, part) {
+          var pill = document.getElementById("drive-usb-mount-pill" + suffix);
+          var badge = document.getElementById("drive-usb-badge" + suffix);
+          var barUsed = document.getElementById("drive-usb-bar-used" + suffix);
+          var barFree = document.getElementById("drive-usb-bar-free" + suffix);
+          var barEmpty = document.getElementById("drive-usb-bar-empty" + suffix);
+          var statUsd = document.getElementById("usb-stat-used" + suffix);
+          var statFre = document.getElementById("usb-stat-avail" + suffix);
+          var statTot = document.getElementById("usb-stat-total" + suffix);
+
+          if (pill) pill.textContent = (part && part.mount && part.status !== "NO_DRIVE" && part.mount !== "Not Inserted") ? part.mount : defaultMnt;
+
+          var isError = part && (part.status === "READ_ERROR" || (part.total_display && part.total_display.indexOf("error") >= 0));
+          var isNoDrive = !part || 
+            part.status === "NO_DRIVE" || 
+            part.mount === "Not Mounted" || 
+            part.mount === "Not Inserted" || 
+            !part.total_display || 
+            part.total_display === "--" || 
+            part.total_display === "0.0 MB" || 
+            part.total_display === "0.00 GB";
+
+          if (isError) {
+            if (badge) { badge.textContent = "ERROR"; badge.className = "drive-badge-tag drive-badge-critical"; }
+            if (barUsed) barUsed.style.display = "none";
+            if (barFree) barFree.style.display = "none";
+            if (barEmpty) { barEmpty.style.display = "block"; barEmpty.innerHTML = '<span style="color:#EF4444; font-weight:bold;">&lt;*error&gt;</span>'; }
+            if (statUsd) statUsd.innerHTML = '<span style="color:#EF4444; font-weight:bold;">&lt;*error&gt;</span>';
+            if (statFre) statFre.innerHTML = '<span style="color:#EF4444; font-weight:bold;">&lt;*error&gt;</span>';
+            if (statTot) statTot.innerHTML = '<span style="color:#EF4444; font-weight:bold;">&lt;*error&gt;</span>';
+          } else if (isNoDrive) {
+            if (badge) { badge.textContent = "NO DRIVE"; badge.className = "drive-badge-tag drive-badge-idle"; }
+            if (barUsed) barUsed.style.display = "none";
+            if (barFree) barFree.style.display = "none";
+            if (barEmpty) { barEmpty.style.display = "block"; barEmpty.textContent = "No Removable Storage Inserted"; barEmpty.style.color = "#8E95AC"; }
+            if (statUsd) statUsd.innerHTML = '--';
+            if (statFre) statFre.innerHTML = '--';
+            if (statTot) statTot.innerHTML = '--';
+          } else {
+            var uUsedPct = (typeof part.used_pct === "number") ? part.used_pct : 0;
+            var uFreePct = 100 - uUsedPct;
+            var uTotStr = part.total_display || (part.total_gb ? part.total_gb + " GB" : "--");
+            var uUsdStr = part.used_display || (part.used_gb ? part.used_gb + " GB" : "--");
+            var uFreStr = part.avail_display || (part.avail_gb ? part.avail_gb + " GB" : "--");
+
+            if (badge) { badge.textContent = "READY"; badge.className = "drive-badge-tag drive-badge-ok"; }
+            if (barEmpty) barEmpty.style.display = "none";
+            if (barUsed) { barUsed.style.display = "block"; barUsed.style.width = uUsedPct + "%"; }
+            if (barFree) { barFree.style.display = "block"; barFree.style.width = uFreePct + "%"; }
+            if (statUsd) statUsd.innerHTML = uUsdStr + ' (' + uUsedPct + '%)';
+            if (statFre) statFre.innerHTML = uFreStr + ' (' + uFreePct + '%)';
+            if (statTot) statTot.innerHTML = uTotStr;
+          }
+        }
+
+        updateStorageSlot("-slot1", (slot1Part && slot1Part.mount && slot1Part.status !== "NO_DRIVE" && slot1Part.mount !== "Not Inserted") ? slot1Part.mount : "USB Port 1", slot1Part);
+        updateStorageSlot("-slot2", (slot2Part && slot2Part.mount && slot2Part.status !== "NO_DRIVE" && slot2Part.mount !== "Not Inserted") ? slot2Part.mount : "USB Port 2", slot2Part);
+        updateStorageSlot("-slot-sd", (sdNavPart && sdNavPart.mount && sdNavPart.status !== "NO_DRIVE" && sdNavPart.mount !== "Not Inserted") ? sdNavPart.mount : "/tmp/mnt/sd_nav", sdNavPart);
+      } catch(e) {}
+    }
+
+    // Expose functions globally for modal scripts and parent frame
+    window.updateDriveSpace = updateDriveSpace;
+    window.refreshDriveSpaceData = refreshDriveSpaceData;
+    window.checkDriveSpace = checkDriveSpace;
+
+    // Listen for synchronization messages from parent frame
+    if (window.addEventListener) {
+      window.addEventListener("message", function(ev) {
+        if (!ev || !ev.data) return;
+        if (ev.data.type === "autox_drive_sync") {
+          var fp = (typeof ev.data.freePercent === "number") ? ev.data.freePercent : (typeof ev.data.free_percent === "number" ? ev.data.free_percent : 78);
+          var d = ev.data.data || ev.data.rawData || ev.data;
+          updateDriveSpace(fp, d);
+        } else if (ev.data.type === "autox_tweak_sync" && ev.data.tweaks) {
+          updateAllPluginBullets(ev.data.tweaks);
+        } else if (ev.data.type === "tweak_completed") {
+          if ((ev.data.reboot_required === true || ev.data.reboot_required === "true" || isPluginRebootRequired(ev.data.tweak)) && ev.data.active) {
+            showPluginRebootModal(ev.data.tweak);
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // Synchronous Plugin Registry from window.AUTOX_PLUGINS (plugins.js)
+    // =========================================================================
+    var SYSTEM_PLUGINS = window.AUTOX_PLUGINS || [];
+
+    function getPluginVersion(pluginId) {
+      if (SYSTEM_PLUGINS) {
+        for (var i = 0; i < SYSTEM_PLUGINS.length; i++) {
+          if (SYSTEM_PLUGINS[i] && SYSTEM_PLUGINS[i].id === pluginId) {
+            return SYSTEM_PLUGINS[i].version || "";
+          }
+        }
+      }
+      return "";
+    }
+    window.getPluginVersion = getPluginVersion;
+
+    function hydratePluginVersions(rootEl) {
+      var scope = rootEl || document;
+      var tags = scope.querySelectorAll ? scope.querySelectorAll("[data-plugin-ver]") : [];
+      for (var i = 0; i < tags.length; i++) {
+        var pId = tags[i].getAttribute("data-plugin-ver");
+        var v = getPluginVersion(pId);
+        if (v) {
+          tags[i].textContent = (v.charAt(0) === 'v' || v.charAt(0) === 'V') ? v : ('v' + v);
+        }
+      }
+    }
+    window.hydratePluginVersions = hydratePluginVersions;
+
+    var _headerVersionsUpdated = false;
+    function updateHeaderBadgesVersions() {
+      if (_headerVersionsUpdated) return;
+
+      var recEl = document.getElementById("recovery-title-text");
+      if (recEl) recEl.textContent = "Recovery Tools";
+
+      var drvEl = document.getElementById("drive-space-text");
+      if (drvEl) drvEl.textContent = "Drive Tools";
+
+      var toolEl = document.getElementById("plugin-tools-text");
+      if (toolEl) toolEl.textContent = "OTA Tools";
+
+      hydratePluginVersions(document);
+
+      _headerVersionsUpdated = true;
+    }
+    window.updateHeaderBadgesVersions = updateHeaderBadgesVersions;
+
+    function formatPluginTitle(title, version) {
+      if (!title) return "";
+      var hasSoon = /\(Soon\)/i.test(title);
+      var cleanTitle = title.replace(/\(Soon\)/gi, "").replace(/\s+$/, "");
+      var escaped = escapeHtml(cleanTitle);
+      var verHtml = "";
+      if (version) {
+        var vStr = String(version);
+        if (vStr.charAt(0) !== 'v' && vStr.charAt(0) !== 'V') {
+          vStr = "v" + vStr;
+        }
+        verHtml = '<span class="plugin-version-tag">' + escapeHtml(vStr) + '</span>';
+      }
+      var soonHtml = hasSoon ? '<span style="color: #FACC15; font-size: 14px; font-weight: bold; margin-left: 4px;">(Soon)</span>' : '';
+      return escaped + verHtml + soonHtml;
+    }
+
+    var CATEGORY_PRIORITY = {
+      core: 1,
+      access: 2,
+      trim: 3,
+      app: 4
+    };
+    var activeCategoryTab = "";
+
+    function formatCategoryLabel(cat) {
+      if (!cat) return "Other";
+      var lower = String(cat).toLowerCase();
+      return lower.charAt(0).toUpperCase() + lower.slice(1);
+    }
+
+    function resetMainScrollPosition() {
+      var body = document.querySelector ? document.querySelector(".card-body") : null;
+      if (!body) return;
+      var content = body.querySelector ? body.querySelector(".autox-scroll-content") : null;
+      if (content) {
+        content._autoxTop = 0;
+        content.style.top = "0px";
+      }
+      var ind = body.querySelector ? body.querySelector(".autox-scroll-indicator") : null;
+      if (ind) {
+        ind.style.opacity = "0";
+      }
+    }
+
+    window.setPluginCategoryTab = function(catKey) {
+      activeCategoryTab = catKey || "";
+      window._renderedPluginIdsKey = null;
+      resetMainScrollPosition();
+      renderPlugins();
+    };
+
+    function renderPlugins() {
+      if ((!SYSTEM_PLUGINS || SYSTEM_PLUGINS.length === 0) && window.AUTOX_PLUGINS && window.AUTOX_PLUGINS.length > 0) {
+        SYSTEM_PLUGINS = window.AUTOX_PLUGINS.slice();
+      }
+      updateHeaderBadgesVersions();
+      var container = document.getElementById("dynamic-plugins-list");
+      if (!container) return;
+
+      var pluginsToRender = (SYSTEM_PLUGINS && SYSTEM_PLUGINS.length > 0) ? SYSTEM_PLUGINS : (window.AUTOX_PLUGINS || []);
+      if (pluginsToRender.length === 0) {
+        if (!window._pluginFetchAttempted) {
+          window._pluginFetchAttempted = true;
+          loadDynamicPlugins(function() {
+            renderPlugins();
+          });
+        }
+        return;
+      }
+
+      var allGuiPlugins = [];
+      var categoryCounts = {};
+      for (var k = 0; k < pluginsToRender.length; k++) {
+        var gp = pluginsToRender[k];
+        if (!gp || gp.show_in_gui === false) continue;
+        allGuiPlugins.push(gp);
+        var catKey = String(gp.category || "access").toLowerCase();
+        categoryCounts[catKey] = (categoryCounts[catKey] || 0) + 1;
+      }
+
+      var populatedCategories = [];
+      for (var cName in categoryCounts) {
+        if (categoryCounts.hasOwnProperty(cName) && categoryCounts[cName] > 0) {
+          populatedCategories.push(cName);
+        }
+      }
+      populatedCategories.sort(function(a, b) {
+        var pa = CATEGORY_PRIORITY.hasOwnProperty(a) ? CATEGORY_PRIORITY[a] : 99;
+        var pb = CATEGORY_PRIORITY.hasOwnProperty(b) ? CATEGORY_PRIORITY[b] : 99;
+        if (pa !== pb) return pa - pb;
+        return a < b ? -1 : (a > b ? 1 : 0);
+      });
+
+      var tabs = [];
+      for (var tc = 0; tc < populatedCategories.length; tc++) {
+        var pc = populatedCategories[tc];
+        tabs.push({ key: pc, label: formatCategoryLabel(pc), count: categoryCounts[pc] });
+      }
+
+      var effectiveTab = "";
+      if (activeCategoryTab && categoryCounts[activeCategoryTab] > 0) {
+        effectiveTab = activeCategoryTab;
+      } else if (tabs.length > 0) {
+        effectiveTab = tabs[0].key;
+        activeCategoryTab = effectiveTab;
+      }
+
+      var tabsEl = document.getElementById("plugin-category-tabs");
+      if (tabsEl) {
+        var tabsHtml = "";
+        for (var ti = 0; ti < tabs.length; ti++) {
+          var t = tabs[ti];
+          var cls = (effectiveTab === t.key) ? "plugin-cat-tab active" : "plugin-cat-tab";
+          tabsHtml += '<button type="button" class="' + cls + '" onclick="setPluginCategoryTab(\'' + escapeHtml(t.key) + '\')">' + escapeHtml(t.label) + ' (' + t.count + ')</button>';
+        }
+        tabsEl.innerHTML = tabsHtml;
+      }
+
+      var guiPlugins = [];
+      var guiIds = [];
+      for (var fi = 0; fi < allGuiPlugins.length; fi++) {
+        var fg = allGuiPlugins[fi];
+        var fgCat = String(fg.category || "access").toLowerCase();
+        if (effectiveTab && fgCat !== effectiveTab) continue;
+        guiPlugins.push(fg);
+        guiIds.push(fg.id);
+      }
+
+      function resolvePluginAction(p) {
+        var act = p && p.plugin_action ? String(p.plugin_action).toLowerCase() : "";
+        if (act === "tap" || act === "tap_hold" || act === "none") return act;
+        return (p && (p.long_press === true || p.long_press === "true")) ? "tap_hold" : "tap";
+      }
+
+      var newKey = effectiveTab + ":" + guiIds.join(",");
+      if (window._renderedPluginIdsKey === newKey && container.firstChild) {
+        // Cards already mounted: update metadata in-place without wiping active spinners/LEDs
+        for (var m = 0; m < guiPlugins.length; m++) {
+          var mp = guiPlugins[m];
+          var mpAction = resolvePluginAction(mp);
+          var mpLong = (mpAction === "tap_hold");
+          var mpNoTap = (mpAction === "none");
+          var cardEl = document.getElementById("plugin-" + mp.id);
+          if (cardEl) {
+            cardEl.setAttribute("data-plugin-id", mp.id);
+            cardEl.setAttribute("data-plugin-action", mpAction);
+            cardEl.setAttribute("data-long-press", mpLong ? "true" : "false");
+            if (mpNoTap) {
+              if (cardEl.className.indexOf("no-tap") === -1) cardEl.className += " no-tap";
+              cardEl.removeAttribute("onclick");
+            } else {
+              cardEl.className = cardEl.className.replace(/\bno-tap\b/g, "").replace(/\s+/g, " ").trim();
+              cardEl.setAttribute("onclick", "toggleTweak('" + mp.id + "')");
+            }
+            var titleNode = cardEl.querySelector ? cardEl.querySelector(".plugin-title") : null;
+            if (titleNode) titleNode.innerHTML = formatPluginTitle(mp.title || mp.id, mp.version);
+            var descNode = document.getElementById("desc-" + mp.id);
+            if (descNode) {
+              descNode.setAttribute("data-subtitle", mp.subtitle || "");
+              if (!(TOGGLE_IN_PROGRESS && TOGGLE_IN_PROGRESS[mp.id]) && cardEl.className.indexOf("busy") === -1) {
+                descNode.textContent = mp.subtitle || "";
+              }
+            }
+            var contentNode = cardEl.querySelector ? cardEl.querySelector(".plugin-content") : null;
+            var existingHint = cardEl.querySelector ? cardEl.querySelector(".plugin-hold-hint") : null;
+            if (mpLong && !existingHint && contentNode) {
+              var hintEl = document.createElement("div");
+              hintEl.className = "plugin-hold-hint";
+              hintEl.textContent = "Press 2 Sec";
+              contentNode.appendChild(hintEl);
+            } else if (!mpLong && existingHint && existingHint.parentNode) {
+              existingHint.parentNode.removeChild(existingHint);
+            }
+            var existingBar = cardEl.querySelector ? cardEl.querySelector(".plugin-hold-bar") : null;
+            if (mpLong && !existingBar) {
+              var barEl = document.createElement("div");
+              barEl.className = "plugin-hold-bar";
+              cardEl.appendChild(barEl);
+            } else if (!mpLong && existingBar && existingBar.parentNode) {
+              existingBar.parentNode.removeChild(existingBar);
+            }
+            var mpPr = (mp.prerelease === true || mp.prerelease === "true");
+            var existingPr = cardEl.querySelector ? cardEl.querySelector(".plugin-pr-badge") : null;
+            if (mpPr && !existingPr) {
+              var prEl = document.createElement("div");
+              prEl.className = "plugin-pr-badge";
+              prEl.textContent = "PR";
+              cardEl.appendChild(prEl);
+            } else if (!mpPr && existingPr && existingPr.parentNode) {
+              existingPr.parentNode.removeChild(existingPr);
+            }
+          }
+        }
+        return;
+      }
+
+      var html = "";
+      for (var i = 0; i < guiPlugins.length; i++) {
+        var p = guiPlugins[i];
+        var storedStat = getStoredPluginStatus(p.id);
+        var effectiveStatus = storedStat || p.status;
+        var isAct = (effectiveStatus === "ENABLED" || effectiveStatus === "ACTIVE" || effectiveStatus === true || effectiveStatus === "true");
+        var activeClass = isAct ? " active" : "";
+        var lightClass = isAct ? " installed" : " inactive";
+        var isOddCol = (i % 2 === 0);
+        var marginStyle = isOddCol ? "margin-right: 2.2%;" : "margin-right: 0;";
+        var subSafe = (p.subtitle || "").replace(/"/g, "&quot;");
+        var pAction = resolvePluginAction(p);
+        var isLongPress = (pAction === "tap_hold");
+        var isNoTap = (pAction === "none");
+        var noTapClass = isNoTap ? " no-tap" : "";
+        var onclickAttr = isNoTap ? "" : ' onclick="toggleTweak(\'' + p.id + '\')"';
+        var isPrerelease = (p.prerelease === true || p.prerelease === "true");
+        var holdHintHtml = isLongPress ? '<div class="plugin-hold-hint">Press 2 Sec</div>' : '';
+        var holdBarHtml = isLongPress ? '<div class="plugin-hold-bar"></div>' : '';
+        var prBadgeHtml = isPrerelease ? '<div class="plugin-pr-badge">PR</div>' : '';
+        
+        html += '<div class="plugin-button' + activeClass + noTapClass + '" id="plugin-' + p.id + '" data-plugin-id="' + escapeHtml(p.id) + '" data-plugin-action="' + pAction + '" data-long-press="' + (isLongPress ? 'true' : 'false') + '" style="' + marginStyle + '"' + onclickAttr + '>' +
+          prBadgeHtml +
+          '<div class="plugin-content">' +
+            '<div class="plugin-title">' + formatPluginTitle(p.title || p.id, p.version) + '</div>' +
+            '<div class="plugin-desc" id="desc-' + p.id + '" data-subtitle="' + subSafe + '">' + (p.subtitle || "") + '</div>' +
+            '<div class="status-light' + lightClass + '" id="bullet-' + p.id + '"></div>' +
+            holdHintHtml +
+          '</div>' +
+          holdBarHtml +
+        '</div>';
+      }
+      container.innerHTML = html;
+      window._renderedPluginIdsKey = newKey;
+    }
+
+    function loadDynamicPlugins(onDone) {
+      function applyPluginData(data) {
+        try {
+          var list = null;
+          if (Array.isArray(data)) {
+            list = data;
+          } else if (data && Array.isArray(data.plugins)) {
+            list = data.plugins;
+          }
+          if (list && list.length > 0) {
+            list.sort(function(a, b) {
+              var titleA = (a.title || a.id || "").toLowerCase();
+              var titleB = (b.title || b.id || "").toLowerCase();
+              if (titleA < titleB) return -1;
+              if (titleA > titleB) return 1;
+              return 0;
+            });
+            SYSTEM_PLUGINS = list;
+            window.AUTOX_PLUGINS = list;
+            hydratePluginVersions(document);
+            renderPlugins();
+            if (typeof onDone === "function") onDone();
+            return true;
+          }
+        } catch(e) {}
+        return false;
+      }
+
+      function fetchCgiPlugins() {
+        try {
+          var rx = new XMLHttpRequest();
+          rx.open("GET", "cgi-bin/plugins.cgi?t=" + new Date().getTime(), true);
+          rx.onreadystatechange = function() {
+            if (rx.readyState === 4) {
+              try {
+                if (rx.status >= 200 && rx.status < 300) {
+                  var d = parseJsonSafe(rx.responseText);
+                  if (d && applyPluginData(d)) return;
+                }
+              } catch(e) {}
+              renderPlugins();
+              if (typeof onDone === "function") onDone();
+            }
+          };
+          rx.onerror = function() {
+            renderPlugins();
+            if (typeof onDone === "function") onDone();
+          };
+          rx.send();
+        } catch(e) {
+          renderPlugins();
+          if (typeof onDone === "function") onDone();
+        }
+      }
+
+      // Synchronously apply pre-loaded plugins.js manifest first
+      if (window.AUTOX_PLUGINS && (!SYSTEM_PLUGINS || SYSTEM_PLUGINS.length === 0)) {
+        applyPluginData(window.AUTOX_PLUGINS);
+      } else {
+        renderPlugins();
+      }
+      // Query consolidated CGI router for dynamic live plugin updates
+      fetchCgiPlugins();
+    }
+    window.loadDynamicPlugins = loadDynamicPlugins;
+
+    function isPageActive() {
+      try {
+        if (document.hidden || (document.visibilityState && document.visibilityState === "hidden")) {
+          return false;
+        }
+        if (window.frameElement) {
+          if (window.frameElement.style && window.frameElement.style.display === "none") return false;
+          if (window.frameElement.offsetWidth === 0 && window.frameElement.offsetHeight === 0) return false;
+        }
+      } catch(e) {}
+      return true;
+    }
+
+    function refreshAll() {
+      // Render manifest layout immediately, then hydrate indicator lights from live CGI state
+      renderPlugins();
+      syncAllPluginStatuses(true);
+    }
+    window.refreshAll = refreshAll;
+    window.refreshAllPluginStatuses = refreshAll;
+
+    function checkDriveSpace() {
+      var reqT = new Date().getTime();
+      try {
+        var xhr = new XMLHttpRequest();
+        xhr.open("GET", "cgi-bin/drivespace.cgi?t=" + reqT, true);
+        xhr.onreadystatechange = function() {
+          try {
+            if (xhr.readyState === 4) {
+              if (xhr.status >= 200 && xhr.status < 300) {
+                var txt = xhr.responseText;
+                if (txt && txt.indexOf("#!/bin/sh") === -1 && txt.indexOf("QUERY_STRING") === -1) {
+                  var data = parseJsonSafe(txt);
+                  if (data && data.status !== "ERROR" && data.partitions && data.partitions.length) {
+                    var fp = (typeof data.free_percent === "number") ? data.free_percent : (typeof data.freePercent === "number" ? data.freePercent : 0);
+                    updateDriveSpace(fp, data);
+                  } else if (data && typeof data.free_percent === "number") {
+                    updateDriveSpace(data.free_percent, data);
+                  }
+                }
+              }
+            }
+          } catch(e) {}
+        };
+        xhr.send(null);
+      } catch(e) {}
+    }
+
+    window.updateDriveSpace = updateDriveSpace;
+
+    function hydrateSystemVersion() {
+      var sysVer = window.AUTOX_SYSTEM_VERSION ? 'v' + String(window.AUTOX_SYSTEM_VERSION) : '';
+      if (!sysVer) return;
+      try {
+        document.title = 'AutoX System Tools ' + sysVer + ' - Pro Dashboard';
+      } catch(e) {}
+      try {
+        var nodes = document.querySelectorAll ? document.querySelectorAll('[data-sys-ver="true"]') : [];
+        for (var i = 0; i < nodes.length; i++) {
+          nodes[i].innerHTML = escapeHtml(sysVer);
+        }
+        var bootEl = document.getElementById('boot-sys-version');
+        if (bootEl) bootEl.innerHTML = escapeHtml(sysVer);
+      } catch(e) {}
+    }
+
+    // 1. Immediate synchronous layout paint + single-shot live status hydration on load
+    hydrateSystemVersion();
+    renderPlugins();
+    checkSystemStatus();
+    syncAllPluginStatuses(true);
+
+    // 2. Lifecycle postMessage listener: Pause/Resume with single-shot live status sync
+    if (window.addEventListener) {
+      window.addEventListener("message", function(e) {
+        if (!e) return;
+        var msg = (typeof e.data === "string") ? e.data : (e.data && e.data.type ? e.data.type : "");
+        if (msg === "pause_telemetry") {
+          if (WIFI_POLL_TIMER) { clearInterval(WIFI_POLL_TIMER); WIFI_POLL_TIMER = null; }
+        } else if (msg === "resume_telemetry") {
+          try {
+            var c = document.getElementById("main-card");
+            if (c) c.style.display = "block";
+            void document.body.offsetHeight;
+          } catch(err) {}
+          syncAllPluginStatuses(false);
+        }
+      }, false);
+      window.addEventListener("focus", function() {
+        try {
+          var c = document.getElementById("main-card");
+          if (c) c.style.display = "block";
+        } catch(err) {}
+        syncAllPluginStatuses(false);
+      });
+    } else if (window.attachEvent) {
+      window.attachEvent("onfocus", function() {
+        try {
+          var c = document.getElementById("main-card");
+          if (c) c.style.display = "block";
+        } catch(err) {}
+        syncAllPluginStatuses(false);
+      });
+    }
+
+    // Signal host frame that initial DOM paint has occurred (dismisses semi-transparent Loading overlay)
+    try {
+      if (window.parent && window.parent.postMessage) {
+        window.parent.postMessage("autox_ready", "*");
+      }
+    } catch(e) {}
+
+    // 3. Clean & efficient architecture: Zero background polling timers.
+    // Drive Tools metrics are fetched strictly when Drive Tools modal is opened.
+  </script>
+</body>
+</html>

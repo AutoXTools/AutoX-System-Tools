@@ -4,13 +4,13 @@
   "branch": "PreRelease-Branch",
   "version": "0.26",
   "commitNotes": "Unified autox/ USB layout & core system tools update",
-  "publishedAt": "2026-12-04T20:11:24.447Z",
-  "fileCount": 47,
+  "publishedAt": "2026-12-05T15:46:18.216Z",
+  "fileCount": 46,
   "zip": {
     "filename": "autox_system_tools.zip",
-    "md5": "aafcd497d377f9f0834892c0a6a15e3b",
-    "sha256": "0ec8c6d0c58551c0ec9898ec8786452dd443fe47c61c243ed8ac7c7c2f8b9094",
-    "bytes": 244697
+    "md5": "bf923d8f70c02e3df36c067752bb5719",
+    "sha256": "a9ddb88eb3b500ae499dbb20f0a69d67c27cffab53187760094727aa3415c041",
+    "bytes": 230818
   },
   "files": [
     {
@@ -31,9 +31,9 @@
     },
     {
       "path": "autox/autoxrun.sh",
-      "sha256": "5a9aaa8850aa6c4b94c8942f8a954954b9938868ad81f947d366270c423194e7",
-      "md5": "91db91687cf7ea10b1c58ef0c5714314",
-      "bytes": 97995,
+      "sha256": "eb9dc0e7ddcfb6bcd928105207aaa76a96ffe0bbf1636fa62285362fd4cdc34e",
+      "md5": "24c876967933581f0bfac16e86670f51",
+      "bytes": 98669,
       "encoding": "utf8",
       "executable": true
     },
@@ -260,14 +260,6 @@
       "bytes": 20452,
       "encoding": "utf8",
       "executable": true
-    },
-    {
-      "path": "autox/plugins/autox_drive.zip",
-      "sha256": "df454c523157f21543518fd396599ba0959e4415e7ec59883f05b840b9fa2731",
-      "md5": "99d48499b3f0cbdf068c13b56ddb5ec5",
-      "bytes": 49977,
-      "encoding": "base64",
-      "executable": false
     },
     {
       "path": "autox/plugins/autox_plugin_handler.sh",
