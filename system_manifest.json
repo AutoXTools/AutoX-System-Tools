@@ -13,10 +13,11 @@
     "bytes": 229912
   },
   "validation": {
-    "status": "TESTING",
+    "status": "FAILED",
     "testedOnFw": "74.00.324",
-    "updatedAt": "2026-12-05T17:02:43.852Z",
-    "zipMd5": "b5463a89130ba0a452bd589baa518ccb"
+    "updatedAt": "2026-12-05T17:13:26.625Z",
+    "zipMd5": "b5463a89130ba0a452bd589baa518ccb",
+    "notes": "Fixed an issue with wrong version being shown in OTA."
   },
   "files": [
     {
