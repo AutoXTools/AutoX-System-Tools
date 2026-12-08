@@ -2,21 +2,21 @@
   "schemaVersion": 2,
   "repo": "AutoXTools/AutoX-System-Tools",
   "branch": "PreRelease-Branch",
-  "version": "0.30",
-  "commitNotes": "Unified autox/ USB layout & core system tools update",
-  "publishedAt": "2026-12-05T18:37:17.249Z",
-  "fileCount": 45,
+  "version": "0.52",
+  "commitNotes": "Knob loop, reboot prompt and power button, scrollbar fix, Recovery 0.12 plan screen, Drive 0.14, Wi-Fi 0.21",
+  "publishedAt": "2026-12-08T01:08:23.000Z",
+  "fileCount": 52,
   "zip": {
     "filename": "autox_system_tools.zip",
-    "md5": "a8735cf1a5b07b951aff7facf6f2ac52",
-    "sha256": "f13972b0c3b807691042212ca61809184fa4886b1807b8a474df019ce64a2e7a",
-    "bytes": 230315
+    "md5": "5bb52b947e16ab6717592567c887cf28",
+    "sha256": "b3c26ed2171c32517bb0e195e824a0634885288e61c0d42897a9b20b696d9229",
+    "bytes": 267065
   },
   "validation": {
     "status": "TESTING",
-    "testedOnFw": "74.00.324",
-    "updatedAt": "2026-12-05T18:37:17.249Z",
-    "zipMd5": "a8735cf1a5b07b951aff7facf6f2ac52"
+    "testedOnFw": "",
+    "updatedAt": "2026-12-08T01:08:23.000Z",
+    "zipMd5": "5bb52b947e16ab6717592567c887cf28"
   },
   "files": [
     {
@@ -37,9 +37,9 @@
     },
     {
       "path": "autox/autoxrun.sh",
-      "sha256": "f1aeaa6711ec82c36076391b3b237c590684e4012f45508a40fe92ac12a4c49f",
-      "md5": "b1e18e6541e027bca42e3a678499bf18",
-      "bytes": 99749,
+      "sha256": "7201646050257bedadfdacb492ea8ef0759545f9fe9ddb9b81bdae708084b9f1",
+      "md5": "ef7d8bab39cc0972e9a934ccf9de54b7",
+      "bytes": 101840,
       "encoding": "utf8",
       "executable": true
     },
@@ -173,9 +173,9 @@
     },
     {
       "path": "autox/index.html",
-      "sha256": "c307ec2970da32db40cc2dafc233228ca12da5095fb2ef21c7bce41d963be047",
-      "md5": "46adbf86fd41a3439f0702a8eb15f889",
-      "bytes": 161456,
+      "sha256": "b737297cd132b41fcab4607b48c456ce4fa630b9e2a2de887bd04bebd4867177",
+      "md5": "b5c99222998cccecf1dd8c8e6bb3db89",
+      "bytes": 153830,
       "encoding": "utf8",
       "executable": false
     },
@@ -205,24 +205,24 @@
     },
     {
       "path": "autox/js/ota_handler.js",
-      "sha256": "9485562be056889671e49220ab2e9544b17b31f3a71281590cfd149bae2bee98",
-      "md5": "481c054b3b1ce8b93d9e99c66d38a9ad",
-      "bytes": 65771,
+      "sha256": "72bd5bdf9750ed7ef3977e66862eba48501c075bfb013042f219e9b52ef02d53",
+      "md5": "6c5265970f65226172d331ee6c57c418",
+      "bytes": 98985,
       "encoding": "utf8",
       "executable": false
     },
     {
       "path": "autox/js/scroll.js",
-      "sha256": "cc104db4358d97058267c7cd29e5a88ca839dbf574557b8d8b382a99f8382adf",
-      "md5": "84f39f9559d1e21b7d2bab1bc08c416a",
-      "bytes": 6049,
+      "sha256": "4d9ef609dd69ac826d18af6ca837b677a68b88d0d58ec0a4fccc16d08d2ff0d5",
+      "md5": "2acdd6fe0533a3bc3be0fe12d2c0156d",
+      "bytes": 7362,
       "encoding": "utf8",
       "executable": false
     },
     {
       "path": "autox/js/version.js",
-      "sha256": "42ee71c6fec09348a5b4fc3df40bab1cf0ff611027d65e396ccc5e49ef05f4ee",
-      "md5": "e799a6479d3fcee42aefe7803c398aed",
+      "sha256": "6d25138c70d704e23abe649e3eb287c775f8626f447eaa0d20196d1e3d97b32c",
+      "md5": "8f16ce9ff08fdc1a897edac70c92d0ae",
       "bytes": 38,
       "encoding": "utf8",
       "executable": false
@@ -237,17 +237,17 @@
     },
     {
       "path": "autox/plugins.js",
-      "sha256": "5b68db40739322b640206c9c6e33a56c5ae184b07a523cde7d9c83cbbbb82fd7",
-      "md5": "6518dca0d47f6530b188c94d33895556",
-      "bytes": 1607,
+      "sha256": "bfeb40675ee92b30df59275b3a3fdc530081dc5dde7babf877ec210ad4e41f15",
+      "md5": "53cc48a9309bf1d4db8163ed032108c4",
+      "bytes": 1584,
       "encoding": "utf8",
       "executable": false
     },
     {
       "path": "autox/plugins.json",
-      "sha256": "ecaf04183f2ee893fa7078085fab79df180e6a9313065b8e0b3bbaef59b0ba26",
-      "md5": "e622c24fde394ab752f66f8df0c59a93",
-      "bytes": 1904,
+      "sha256": "01f691afa44fb1b767ff0b47b75a391edec2d6f37fe7704bb0a356221e38ab66",
+      "md5": "850e8b865e56f3812d7b9e2b2585d35b",
+      "bytes": 1881,
       "encoding": "utf8",
       "executable": false
     },
@@ -261,9 +261,9 @@
     },
     {
       "path": "autox/plugins/autox_drive.zip",
-      "sha256": "eb062cf7565f36ebeb06c9bcc5908163d7bf4440012d3ffef57d8ea0998f914a",
-      "md5": "673f5645fd84f5158ff8ff966ec0031c",
-      "bytes": 49821,
+      "sha256": "629997b85c5c1123867422fd4b7f060de1bee52a93fb2eb07d5cb4dcd936e116",
+      "md5": "1677d171b3618445727ee81b1e11abf5",
+      "bytes": 47602,
       "encoding": "base64",
       "executable": false
     },
@@ -277,17 +277,17 @@
     },
     {
       "path": "autox/plugins/autox_recovery.sh",
-      "sha256": "0c5523e6c9774f5ead958b47bb5a1fda4ccab1b2f5819ea9283a10c6b1377dbb",
-      "md5": "82f09341b95e913918a974aa4fba7e4f",
-      "bytes": 22931,
+      "sha256": "11531a8d038f4d1ddeff7549f99353653ba8828ed7229f9aa060546a8d72dc89",
+      "md5": "3aaa4fa7444980bc6656334b9618440e",
+      "bytes": 33076,
       "encoding": "utf8",
       "executable": true
     },
     {
       "path": "autox/plugins/autox_wifi.zip",
-      "sha256": "f1ea9fa28a812fa9dd386f4de49178f85ca29cadd53082492fc4eb9d110dd8bd",
-      "md5": "847832b08aa6d4d63615fa8c7f14d097",
-      "bytes": 79759,
+      "sha256": "b625c6d9f4770c5d1c9deb6ced35e03f23312bfe71b34e84c81f99cb86feb9a6",
+      "md5": "8509e9117167c1338a865f0aca3acdd9",
+      "bytes": 86076,
       "encoding": "base64",
       "executable": false
     },
@@ -349,9 +349,9 @@
     },
     {
       "path": "autox/plugins/ui/recovery.js",
-      "sha256": "b5f932790f2697f3aec270225039ad4a3a834913f8366a00132520e213d0c939",
-      "md5": "3a3f331abd962f2250c2617460f629fa",
-      "bytes": 12205,
+      "sha256": "93aeb493f8db1731f1441ed3785e5f2632b6afc2363e2386becb212a2acd1396",
+      "md5": "f8e5e669e1c529612a31f74b293b6011",
+      "bytes": 11223,
       "encoding": "utf8",
       "executable": false
     },
@@ -365,9 +365,65 @@
     },
     {
       "path": "autox/VERSION",
-      "sha256": "fcac13713bd0c03f05a9c01d2c059a4e337941610a791dea02decfed16eba0ed",
-      "md5": "13e77083cbb8aefed10fa32f3aca869f",
+      "sha256": "69632acb85155532af057606589e4c2d15ef23b5eb5ccf0986f39044e85003ed",
+      "md5": "e425d7ac1658097c9828d6f581fd7c0f",
       "bytes": 5,
+      "encoding": "utf8",
+      "executable": false
+    },
+    {
+      "path": "autox/cgi-bin/net_config.cgi",
+      "sha256": "2d4f82764129eba7d3e73ea04875d80ed9ece255ed20c181a202c289cbbf8323",
+      "md5": "97ae6516f6e255a2480088b1c913c11d",
+      "bytes": 3129,
+      "encoding": "utf8",
+      "executable": true
+    },
+    {
+      "path": "autox/cgi-bin/usb_save.cgi",
+      "sha256": "098b2b8c104939671b7da5ad713e490db2934f283dbf933ce7b92b8b6884584b",
+      "md5": "1703b59adc8a41920d95a7430f20ef37",
+      "bytes": 1646,
+      "encoding": "utf8",
+      "executable": true
+    },
+    {
+      "path": "autox/js/stock/beep.js",
+      "sha256": "81ebc33fdb12107b4c9fc388d9f3d78f238f55e56cc25704c58b383808a84ae9",
+      "md5": "2dd37dab3e24e471fc622aa15c77ea4e",
+      "bytes": 1872,
+      "encoding": "utf8",
+      "executable": false
+    },
+    {
+      "path": "autox/js/stock/knob.js",
+      "sha256": "8625fed09ab2ac1ea66fc737a56356c8592730db74a8ab3c59ad48a1f6409af2",
+      "md5": "77aae21a77224bc7b85948e48d6997cc",
+      "bytes": 12641,
+      "encoding": "utf8",
+      "executable": false
+    },
+    {
+      "path": "autox/js/stock/net.js",
+      "sha256": "28b28fc9c5a1f04d7eb8470345f445af4a18bf16c5a7a2187f9fb7d7939d2180",
+      "md5": "b6b5450637476f0d76852744dadbc360",
+      "bytes": 18806,
+      "encoding": "utf8",
+      "executable": false
+    },
+    {
+      "path": "autox/js/stock/stock.css",
+      "sha256": "bd410e438ac67ff40d397ca4496e7e15d3a4000df37601b4ae8e071d47129b4b",
+      "md5": "b18c7ce54aaaee48b9929356b6fcc0d0",
+      "bytes": 32180,
+      "encoding": "utf8",
+      "executable": false
+    },
+    {
+      "path": "autox/js/stock/stock.js",
+      "sha256": "19b675682f1466a8a12e0ce629c3d41cdc2694abf876787a77bf96c9defe4cb4",
+      "md5": "9ac8b7d3f55fcdede7499e778896743b",
+      "bytes": 18500,
       "encoding": "utf8",
       "executable": false
     },

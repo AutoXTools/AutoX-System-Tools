@@ -1,9 +1,10 @@
 # AutoX System Tools (PreRelease-Branch)
 
-- Active Version: `v0.26`
-- OTA Package: `autox_system_tools.zip` (244697 bytes)
-- Package MD5: `aafcd497d377f9f0834892c0a6a15e3b`
-- Package SHA-256: `0ec8c6d0c58551c0ec9898ec8786452dd443fe47c61c243ed8ac7c7c2f8b9094`
-- Canonical Files: `47`
-- Published: `2026-12-04T20:11:24.447Z`
-- Notes: Unified autox/ USB layout & core system tools update
+- Active Version: `v0.52`
+- OTA Package: `autox_system_tools.zip` (267065 bytes)
+- Package MD5: `5bb52b947e16ab6717592567c887cf28`
+- Package SHA-256: `b3c26ed2171c32517bb0e195e824a0634885288e61c0d42897a9b20b696d9229`
+- Canonical Files: `52`
+- Published: `2026-12-08T01:08:23.000Z`
+- Notes: Knob loop, reboot prompt and power button, scrollbar fix, Recovery 0.12 plan screen, Drive 0.14, Wi-Fi 0.21
+- Older builds: `archive/`
