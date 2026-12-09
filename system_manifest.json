@@ -2,21 +2,21 @@
   "schemaVersion": 2,
   "repo": "AutoXTools/AutoX-System-Tools",
   "branch": "PreRelease-Branch",
-  "version": "0.53",
-  "commitNotes": "Device Hotspot setup, core plugins from Release (Wi-Fi 0.24, Wi-Fi Stability 0.14, Recovery 0.15, Drive 0.15, Console 0.11, OTA Tools 0.21), core plugins protected by category, one plugin change at a time, screen polish",
-  "publishedAt": "2026-12-09T00:32:53.000Z",
+  "version": "0.54",
+  "commitNotes": "Same as 0.53; shows the fixed progress screen spinner on the next update",
+  "publishedAt": "2026-12-09T00:43:53.000Z",
   "fileCount": 53,
   "zip": {
     "filename": "autox_system_tools.zip",
-    "md5": "9abc33f5de029f515e25d6e3767825cf",
-    "sha256": "845626f5dd497a59da7b5bbe88037dd74c0ec5bfd7bca9d5be476221a646e039",
+    "md5": "e0007709742815697f9adb8c0d5888b7",
+    "sha256": "993551b8689311f8ab6e464692d41a7bd798092260964a692e022fe6956ae9ed",
     "bytes": 275234
   },
   "validation": {
     "status": "TESTING",
     "testedOnFw": "",
-    "updatedAt": "2026-12-09T00:32:53.000Z",
-    "zipMd5": "9abc33f5de029f515e25d6e3767825cf"
+    "updatedAt": "2026-12-09T00:43:53.000Z",
+    "zipMd5": "e0007709742815697f9adb8c0d5888b7"
   },
   "files": [
     {
@@ -221,8 +221,8 @@
     },
     {
       "path": "autox/js/version.js",
-      "sha256": "ae9440f0d5888f8e635001ed675ed1f4a0d18c0e6850d3e5949c37940327145b",
-      "md5": "2c857b75ef4abccc7c4f57a84224ea3a",
+      "sha256": "79103a7e2497e64f39728ea2a752ff8f5aefd69e8d1e87e1df9bf1e20bd5a913",
+      "md5": "b6bf9f8edf25240bf3d5fc36c6c25101",
       "bytes": 38,
       "encoding": "utf8",
       "executable": false
@@ -341,8 +341,8 @@
     },
     {
       "path": "autox/VERSION",
-      "sha256": "5b5374f53af508b26a7e69dbb8627ec6566e67cfc13d59bc04662594646d8a72",
-      "md5": "842ec5d3dc70bcdfa9b5e02d231f5f04",
+      "sha256": "2fb789ad884ae4630cd8ef897fff1eb5d860d7ed4ddebb02da3c5f2775f3abf3",
+      "md5": "8814e7cef7af6db911a353640fcc7034",
       "bytes": 5,
       "encoding": "utf8",
       "executable": false
