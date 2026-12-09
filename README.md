@@ -10,6 +10,12 @@ AutoX System Tools adds an **AutoX System Tools** entry to the head unit's Appli
 
 ---
 
+## Where to find it
+
+AutoX sits in the normal Mazda **Applications** menu, alongside the built-in apps. Select **AutoX System Tools** to open it; the home button or the back arrow takes you out again.
+
+![AutoX System Tools in the Mazda Applications menu](images/00-applications-menu.png)
+
 ## Screenshots
 
 | Dashboard | OTA Tools |
