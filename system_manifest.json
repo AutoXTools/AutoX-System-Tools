@@ -2,21 +2,21 @@
   "schemaVersion": 2,
   "repo": "AutoXTools/AutoX-System-Tools",
   "branch": "PreRelease-Branch",
-  "version": "0.54",
-  "commitNotes": "Same as 0.53; shows the fixed progress screen spinner on the next update",
-  "publishedAt": "2026-12-09T00:43:53.000Z",
+  "version": "0.55",
+  "commitNotes": "Commander wheel works after a finger tap; title bar highlight matches the new style",
+  "publishedAt": "2026-12-09T01:10:00.000Z",
   "fileCount": 53,
   "zip": {
     "filename": "autox_system_tools.zip",
-    "md5": "e0007709742815697f9adb8c0d5888b7",
-    "sha256": "993551b8689311f8ab6e464692d41a7bd798092260964a692e022fe6956ae9ed",
-    "bytes": 275234
+    "md5": "09943993569f8fa725a6b9a8b07473fe",
+    "sha256": "63700d13aae1622ef81c59230e1b93eb23cbab89857ef95089f3c096fb6298b6",
+    "bytes": 275509
   },
   "validation": {
     "status": "TESTING",
     "testedOnFw": "",
-    "updatedAt": "2026-12-09T00:43:53.000Z",
-    "zipMd5": "e0007709742815697f9adb8c0d5888b7"
+    "updatedAt": "2026-12-09T01:10:00.000Z",
+    "zipMd5": "09943993569f8fa725a6b9a8b07473fe"
   },
   "files": [
     {
@@ -221,8 +221,8 @@
     },
     {
       "path": "autox/js/version.js",
-      "sha256": "79103a7e2497e64f39728ea2a752ff8f5aefd69e8d1e87e1df9bf1e20bd5a913",
-      "md5": "b6bf9f8edf25240bf3d5fc36c6c25101",
+      "sha256": "98b6dbbb33c7fd4335235a4b9668871dbdee4eaa12c845a5be056e1f8daa78f9",
+      "md5": "4d7f6b289d6dc668a2758336a01b5942",
       "bytes": 38,
       "encoding": "utf8",
       "executable": false
@@ -341,8 +341,8 @@
     },
     {
       "path": "autox/VERSION",
-      "sha256": "2fb789ad884ae4630cd8ef897fff1eb5d860d7ed4ddebb02da3c5f2775f3abf3",
-      "md5": "8814e7cef7af6db911a353640fcc7034",
+      "sha256": "91020ca6a195b8bd9ee8aa610a702c9a96cad856a5b5827e5a6998a639587027",
+      "md5": "d9a651af38c10465843449c77e105edf",
       "bytes": 5,
       "encoding": "utf8",
       "executable": false
@@ -373,9 +373,9 @@
     },
     {
       "path": "autox/js/stock/knob.js",
-      "sha256": "8625fed09ab2ac1ea66fc737a56356c8592730db74a8ab3c59ad48a1f6409af2",
-      "md5": "77aae21a77224bc7b85948e48d6997cc",
-      "bytes": 12641,
+      "sha256": "5b01702e76809b819279db3ff27ec27b93c98e212e1c6e9e33d6a3333e3c11fa",
+      "md5": "555ae8c90e9c0c01b1f83c4f6a0442a2",
+      "bytes": 13476,
       "encoding": "utf8",
       "executable": false
     },
@@ -389,9 +389,9 @@
     },
     {
       "path": "autox/js/stock/stock.css",
-      "sha256": "b3bfc6993cabc04fb961db948694cba708ee1218c5278e7a0015bffd6b9335f9",
-      "md5": "aa4852b45e241facc785c7400a7649d5",
-      "bytes": 32378,
+      "sha256": "df39223e9085cd896eea05bb3f9241062ef387b417b502d7c0685602bf7e4843",
+      "md5": "58a370558191a64d5521963278bd920a",
+      "bytes": 32414,
       "encoding": "utf8",
       "executable": false
     },
