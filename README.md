@@ -1,10 +1,10 @@
 # AutoX System Tools (PreRelease-Branch)
 
-- Active Version: `v0.57`
-- OTA Package: `autox_system_tools.zip` (276262 bytes)
-- Package MD5: `da6f13635abe5ef9ae4678f5b54c4d81`
-- Package SHA-256: `d92f723e01dfee8ff5c89546fbf08e36c4c23a914b5a829fc0f9566df2f45471`
-- Canonical Files: `53`
-- Published: `2026-12-10T00:15:41.000Z`
-- Notes: Plugin cards with the popup action open their configuration popup; plugins.cgi forwards config get and set
+- Active Version: `v0.58`
+- OTA Package: `autox_system_tools.zip` (201880 bytes)
+- Package MD5: `940ce81aa6a91dffe33c614c6b5eb59b`
+- Package SHA-256: `df59764348ffd5200a4f13d0eef93df18019030dd819da81ca6ee34cd4016057`
+- Canonical Files: `45`
+- Published: `2026-12-10T01:49:35.000Z`
+- Notes: AAmod is no longer bundled; install it from the plugin catalog. If the old bundled AAmod 0.10 is enabled, disable it before installing the catalog version
 - Older builds: `archive/`

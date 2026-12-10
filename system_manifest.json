@@ -2,21 +2,21 @@
   "schemaVersion": 2,
   "repo": "AutoXTools/AutoX-System-Tools",
   "branch": "PreRelease-Branch",
-  "version": "0.57",
-  "commitNotes": "Plugin cards with the popup action open their configuration popup; plugins.cgi forwards config get and set",
-  "publishedAt": "2026-12-10T00:15:41.000Z",
-  "fileCount": 53,
+  "version": "0.58",
+  "commitNotes": "AAmod is no longer bundled; install it from the plugin catalog. If the old bundled AAmod 0.10 is enabled, disable it before installing the catalog version",
+  "publishedAt": "2026-12-10T01:49:35.000Z",
+  "fileCount": 45,
   "zip": {
     "filename": "autox_system_tools.zip",
-    "md5": "da6f13635abe5ef9ae4678f5b54c4d81",
-    "sha256": "d92f723e01dfee8ff5c89546fbf08e36c4c23a914b5a829fc0f9566df2f45471",
-    "bytes": 276262
+    "md5": "940ce81aa6a91dffe33c614c6b5eb59b",
+    "sha256": "df59764348ffd5200a4f13d0eef93df18019030dd819da81ca6ee34cd4016057",
+    "bytes": 201880
   },
   "validation": {
     "status": "TESTING",
     "testedOnFw": "",
-    "updatedAt": "2026-12-10T00:15:41.000Z",
-    "zipMd5": "da6f13635abe5ef9ae4678f5b54c4d81"
+    "updatedAt": "2026-12-10T01:49:35.000Z",
+    "zipMd5": "940ce81aa6a91dffe33c614c6b5eb59b"
   },
   "files": [
     {
@@ -221,8 +221,8 @@
     },
     {
       "path": "autox/js/version.js",
-      "sha256": "971bf76f839ea624cd5488b9afd18a7843e62d9fa6494fc9eeebebf11ecc205c",
-      "md5": "b7ecd8b5363e09dc28d8a7af1e43a541",
+      "sha256": "bcf60d99c11add5290b2a04e8697ca83c0b1e4b018b4b1331c919166f4e766e4",
+      "md5": "996332cf4334aa58d4e52920fc03ada8",
       "bytes": 38,
       "encoding": "utf8",
       "executable": false
@@ -237,27 +237,19 @@
     },
     {
       "path": "autox/plugins.js",
-      "sha256": "bfeb40675ee92b30df59275b3a3fdc530081dc5dde7babf877ec210ad4e41f15",
-      "md5": "53cc48a9309bf1d4db8163ed032108c4",
-      "bytes": 1584,
+      "sha256": "e1397857198e7b8860ecae7b8e69491ea9a8f692095cdd8c2ea2937086465969",
+      "md5": "4e31eec962a7db0cb22995858773937c",
+      "bytes": 1301,
       "encoding": "utf8",
       "executable": false
     },
     {
       "path": "autox/plugins.json",
-      "sha256": "01f691afa44fb1b767ff0b47b75a391edec2d6f37fe7704bb0a356221e38ab66",
-      "md5": "850e8b865e56f3812d7b9e2b2585d35b",
-      "bytes": 1881,
+      "sha256": "2ed344e93caa897b257a3633c2de8f02a81ebc1b74aee721eaebf047d229ed24",
+      "md5": "799fb3038d564a6095c84706fa4bdccd",
+      "bytes": 1529,
       "encoding": "utf8",
       "executable": false
-    },
-    {
-      "path": "autox/plugins/autox_aamod.sh",
-      "sha256": "c594db0755de611fce3509c86cd2c65a2b9e1d79e09ada16d84735c69cba0b8c",
-      "md5": "d6291b7ae0b42f9cd7fb09d985ee106d",
-      "bytes": 26301,
-      "encoding": "utf8",
-      "executable": true
     },
     {
       "path": "autox/plugins/autox_drive.zip",
@@ -276,62 +268,6 @@
       "executable": false
     },
     {
-      "path": "autox/plugins/oem-aa-mod/aap_system_attributes_UCP.xml",
-      "sha256": "56bcff198fb0a21862793013679b187eef0c8da831134c0cf519632b78a927c2",
-      "md5": "f01e154bf160cbea57c596fd381f2dfb",
-      "bytes": 4025,
-      "encoding": "utf8",
-      "executable": false
-    },
-    {
-      "path": "autox/plugins/oem-aa-mod/aap_system_attributes.xml",
-      "sha256": "a4774f19940cd1c2afbaad72a9bf0c4dd7a992793d1dfed02509dcf1e93ed023",
-      "md5": "9158a1ea3efa7cfbdddef50825ccb32b",
-      "bytes": 4035,
-      "encoding": "utf8",
-      "executable": false
-    },
-    {
-      "path": "autox/plugins/oem-aa-mod/libpatch-aap_service.so",
-      "sha256": "b3a63c334d90be2810e2f22289e91eb71fab94de283edb4e504e00ceac656556",
-      "md5": "4fadb2f05d902a5a826ba154dde6c7cc",
-      "bytes": 19159,
-      "encoding": "base64",
-      "executable": false
-    },
-    {
-      "path": "autox/plugins/oem-aa-mod/libpatch-blmjciaapa.so",
-      "sha256": "a6b87f72ae31429cebe14eea5c6d3a4a2749d4ea643a8c73303b3437533ad5b5",
-      "md5": "d23f0407b4f5da14e681ec39d62a7bf1",
-      "bytes": 100759,
-      "encoding": "base64",
-      "executable": false
-    },
-    {
-      "path": "autox/plugins/oem-aa-mod/libpatch-svcjcinavi.so",
-      "sha256": "01f3939c764f6fb411b0898e77e88ffefb351404c81179070b2691f5406f9b56",
-      "md5": "c5e75e2d08a36c3aff599a70d49f0ecb",
-      "bytes": 13387,
-      "encoding": "base64",
-      "executable": false
-    },
-    {
-      "path": "autox/plugins/oem-aa-mod/libpatch.conf",
-      "sha256": "6b32397273f6e445fd8470643cb9b99d4f792f755b89780b3f73af2f1d835582",
-      "md5": "8c8704ff75b91339a38be56a3627a1de",
-      "bytes": 6875,
-      "encoding": "utf8",
-      "executable": false
-    },
-    {
-      "path": "autox/plugins/oem-aa-mod/VERSION.json",
-      "sha256": "abb74d236072039d6c2f5d1240d797a52f0504fd341ea1aaa23e9eaab4ea0c5f",
-      "md5": "c72b4399ca6a5493ffb62bdba82cb447",
-      "bytes": 1104,
-      "encoding": "utf8",
-      "executable": false
-    },
-    {
       "path": "autox/server.lua",
       "sha256": "6adf8a940e90a1df3b2ddea91e516cb16d33889c453896206af7af67197bfc2a",
       "md5": "c06c8c6be482f3cd5b7b810af6eac78b",
@@ -341,8 +277,8 @@
     },
     {
       "path": "autox/VERSION",
-      "sha256": "5d6e55a8ad1554c7b71db326a90c0f034a6c1f801f26b987a8c057f0cc3273a6",
-      "md5": "18cd9fa87084c6932c6100347ab9aec9",
+      "sha256": "b7958da86c50cdb790dd3be7b9a24904d87cad0bf76873f2015d61ee8487bcb4",
+      "md5": "5b0f16e753f5ebc4f4fa972d605b9390",
       "bytes": 5,
       "encoding": "utf8",
       "executable": false
