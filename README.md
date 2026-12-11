@@ -1,10 +1,10 @@
 # AutoX System Tools (PreRelease-Branch)
 
-- Active Version: `v0.58`
-- OTA Package: `autox_system_tools.zip` (201880 bytes)
-- Package MD5: `940ce81aa6a91dffe33c614c6b5eb59b`
-- Package SHA-256: `df59764348ffd5200a4f13d0eef93df18019030dd819da81ca6ee34cd4016057`
-- Canonical Files: `45`
-- Published: `2026-12-10T01:49:35.000Z`
-- Notes: AAmod is no longer bundled; install it from the plugin catalog. If the old bundled AAmod 0.10 is enabled, disable it before installing the catalog version
+- Active Version: `v0.59`
+- OTA Package: `autox_system_tools.zip` (205314 bytes)
+- Package MD5: `8e862271c8e7c7403a9f133a821c0998`
+- Package SHA-256: `1e524a2a0edea62c1c89b786544bfc096ed5246fceac148fa3043e48abeb565c`
+- Canonical Files: `46`
+- Published: `2026-12-11T23:40:48.000Z`
+- Notes: Plugin lists scroll again on the touch screen and are smoother; dragging a card no longer switches the plugin. OTA icon in the header shows the connection: green connected or hotspot on, orange connecting, red Wi-Fi on but no network saved, gray off. The console Clear button works again
 - Older builds: `archive/`

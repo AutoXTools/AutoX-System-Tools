@@ -2,21 +2,21 @@
   "schemaVersion": 2,
   "repo": "AutoXTools/AutoX-System-Tools",
   "branch": "PreRelease-Branch",
-  "version": "0.58",
-  "commitNotes": "AAmod is no longer bundled; install it from the plugin catalog. If the old bundled AAmod 0.10 is enabled, disable it before installing the catalog version",
-  "publishedAt": "2026-12-10T01:49:35.000Z",
-  "fileCount": 45,
+  "version": "0.59",
+  "commitNotes": "Plugin lists scroll again on the touch screen and are smoother; dragging a card no longer switches the plugin. OTA icon in the header shows the connection: green connected or hotspot on, orange connecting, red Wi-Fi on but no network saved, gray off. The console Clear button works again",
+  "publishedAt": "2026-12-11T23:40:48.000Z",
+  "fileCount": 46,
   "zip": {
     "filename": "autox_system_tools.zip",
-    "md5": "940ce81aa6a91dffe33c614c6b5eb59b",
-    "sha256": "df59764348ffd5200a4f13d0eef93df18019030dd819da81ca6ee34cd4016057",
-    "bytes": 201880
+    "md5": "8e862271c8e7c7403a9f133a821c0998",
+    "sha256": "1e524a2a0edea62c1c89b786544bfc096ed5246fceac148fa3043e48abeb565c",
+    "bytes": 205314
   },
   "validation": {
     "status": "TESTING",
     "testedOnFw": "",
-    "updatedAt": "2026-12-10T01:49:35.000Z",
-    "zipMd5": "940ce81aa6a91dffe33c614c6b5eb59b"
+    "updatedAt": "2026-12-11T23:40:48.000Z",
+    "zipMd5": "8e862271c8e7c7403a9f133a821c0998"
   },
   "files": [
     {
@@ -173,17 +173,17 @@
     },
     {
       "path": "autox/index.html",
-      "sha256": "a289aa90345bb5b7c07581083a5755dfe64e0d794f7e4d49c8465a97bd34a634",
-      "md5": "f6c920b5101aedf0fc7132591151814c",
-      "bytes": 152880,
+      "sha256": "dd99c1689e77c2f53494ed472e1c70833535f95a18a49f12092a26f97d48e4b5",
+      "md5": "1287a6ed1b1211ea25d982aebc18c505",
+      "bytes": 154829,
       "encoding": "utf8",
       "executable": false
     },
     {
       "path": "autox/js/button.js",
-      "sha256": "4fda9c6fa57475174d9f6990d35ac06362a319cb811bd7d8f58e70ab2d8d90a8",
-      "md5": "936a724e8125a58294ad4845c3439b19",
-      "bytes": 13638,
+      "sha256": "3fd34f88867998aa622ef588abe1ef0ef39602f8dba75631c8c47868809aa4f5",
+      "md5": "f42180ba8f17c565dce052176cf49d92",
+      "bytes": 14318,
       "encoding": "utf8",
       "executable": false
     },
@@ -213,16 +213,16 @@
     },
     {
       "path": "autox/js/scroll.js",
-      "sha256": "4d9ef609dd69ac826d18af6ca837b677a68b88d0d58ec0a4fccc16d08d2ff0d5",
-      "md5": "2acdd6fe0533a3bc3be0fe12d2c0156d",
-      "bytes": 7362,
+      "sha256": "2541c3e2fe0c20c3dcc1341a34a43bf1f9efcc041eab76f1850514ed8c5835bb",
+      "md5": "e2fcd50d008d7e8847b1ed42b6df079f",
+      "bytes": 11501,
       "encoding": "utf8",
       "executable": false
     },
     {
       "path": "autox/js/version.js",
-      "sha256": "bcf60d99c11add5290b2a04e8697ca83c0b1e4b018b4b1331c919166f4e766e4",
-      "md5": "996332cf4334aa58d4e52920fc03ada8",
+      "sha256": "3e9da08b0217c125d98afc51bcd620fe4e42428e9747d9074663db6335dd377b",
+      "md5": "b7fae518380d9222c432f18281ecf9c2",
       "bytes": 38,
       "encoding": "utf8",
       "executable": false
@@ -277,8 +277,8 @@
     },
     {
       "path": "autox/VERSION",
-      "sha256": "b7958da86c50cdb790dd3be7b9a24904d87cad0bf76873f2015d61ee8487bcb4",
-      "md5": "5b0f16e753f5ebc4f4fa972d605b9390",
+      "sha256": "b72cc890e25c825cb1f646d7d4bd7d383b2c4129070733d4a5aa03ec8c12f538",
+      "md5": "53cf7cfb0f75dfdf7585dcdea153e015",
       "bytes": 5,
       "encoding": "utf8",
       "executable": false
@@ -309,9 +309,9 @@
     },
     {
       "path": "autox/js/stock/knob.js",
-      "sha256": "5b01702e76809b819279db3ff27ec27b93c98e212e1c6e9e33d6a3333e3c11fa",
-      "md5": "555ae8c90e9c0c01b1f83c4f6a0442a2",
-      "bytes": 13476,
+      "sha256": "8940612b115a98d0adc7e4140b5a503853edda7ceef56241e8efd9e872219352",
+      "md5": "f9589b2d4e64727f8ef245620b243629",
+      "bytes": 13706,
       "encoding": "utf8",
       "executable": false
     },
@@ -325,17 +325,17 @@
     },
     {
       "path": "autox/js/stock/stock.css",
-      "sha256": "771b0a60885b228adab2aed2b5de3348edb154f0fe7b763082699495a52888ba",
-      "md5": "1578b2bbbf64a0a73f41466943e4c85a",
-      "bytes": 32337,
+      "sha256": "44a1134a7186c3594297d3cc2f309a0298ce55f54f70a565c23ed417b3e13d2c",
+      "md5": "1ddd688a0e434c4dd7013a19648af3f3",
+      "bytes": 32619,
       "encoding": "utf8",
       "executable": false
     },
     {
       "path": "autox/js/stock/stock.js",
-      "sha256": "cdf4183cf48d70d0f1e78b9e2a721e4858757c1c3e0fb7ab20fdc344d9f37511",
-      "md5": "b543cab3d9a60e7bed679a94849bd957",
-      "bytes": 20831,
+      "sha256": "93c9a352958ef99c747e4acd4f850f2a96d0c2fedfb7a902248b3a556b55964c",
+      "md5": "3d61a99f6d694ef9bce542476cbe1f45",
+      "bytes": 21138,
       "encoding": "utf8",
       "executable": false
     },
@@ -370,6 +370,14 @@
       "bytes": 46850,
       "encoding": "base64",
       "executable": false
+    },
+    {
+      "path": "autox/cgi-bin/net_led.cgi",
+      "sha256": "e40968554a1caa37294d88512aa25fbd4c1529ae5a78abfcf1944c064cff6192",
+      "md5": "ec6794f7d44e037761e76169b4b4d3ae",
+      "bytes": 1540,
+      "encoding": "utf8",
+      "executable": true
     },
     {
       "path": "jci-autoupdate",
