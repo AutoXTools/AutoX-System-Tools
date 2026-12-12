@@ -2,21 +2,21 @@
   "schemaVersion": 2,
   "repo": "AutoXTools/AutoX-System-Tools",
   "branch": "PreRelease-Branch",
-  "version": "0.59",
-  "commitNotes": "Plugin lists scroll again on the touch screen and are smoother; dragging a card no longer switches the plugin. OTA icon in the header shows the connection: green connected or hotspot on, orange connecting, red Wi-Fi on but no network saved, gray off. The console Clear button works again",
-  "publishedAt": "2026-12-11T23:40:48.000Z",
+  "version": "0.60",
+  "commitNotes": "Console plugin rebuilt: pick which plugin log to view from a drop-down (knob works), clear or save just that log, logs are capped in size automatically. The console Clear button works",
+  "publishedAt": "2026-12-12T00:01:52.000Z",
   "fileCount": 46,
   "zip": {
     "filename": "autox_system_tools.zip",
-    "md5": "8e862271c8e7c7403a9f133a821c0998",
-    "sha256": "1e524a2a0edea62c1c89b786544bfc096ed5246fceac148fa3043e48abeb565c",
-    "bytes": 205314
+    "md5": "48a086ffe5fa7d7190b36ca4bdc5bde0",
+    "sha256": "d43b24ebef5d2615c10121af5861ef0e1f8107a5ad29624e0c81b28b84a2f90f",
+    "bytes": 209716
   },
   "validation": {
     "status": "TESTING",
     "testedOnFw": "",
-    "updatedAt": "2026-12-11T23:40:48.000Z",
-    "zipMd5": "8e862271c8e7c7403a9f133a821c0998"
+    "updatedAt": "2026-12-12T00:01:52.000Z",
+    "zipMd5": "48a086ffe5fa7d7190b36ca4bdc5bde0"
   },
   "files": [
     {
@@ -221,8 +221,8 @@
     },
     {
       "path": "autox/js/version.js",
-      "sha256": "3e9da08b0217c125d98afc51bcd620fe4e42428e9747d9074663db6335dd377b",
-      "md5": "b7fae518380d9222c432f18281ecf9c2",
+      "sha256": "20e449b1f16cceac385240f15636004491a93ffa7a217133e973f1d87e66069f",
+      "md5": "000f4f9cb3bd674f10346c5715dc5f8b",
       "bytes": 38,
       "encoding": "utf8",
       "executable": false
@@ -277,8 +277,8 @@
     },
     {
       "path": "autox/VERSION",
-      "sha256": "b72cc890e25c825cb1f646d7d4bd7d383b2c4129070733d4a5aa03ec8c12f538",
-      "md5": "53cf7cfb0f75dfdf7585dcdea153e015",
+      "sha256": "aee54e98940de124d5ba03fa05ae3f85c15a94619cff5ad5990106950a9980b6",
+      "md5": "8e4eb3bf839f0b4bc25c33a4f1128de9",
       "bytes": 5,
       "encoding": "utf8",
       "executable": false
@@ -349,9 +349,9 @@
     },
     {
       "path": "autox/plugins/autox_console.zip",
-      "sha256": "89a0a70529c4845709f1c6175cbf24f140916cb1f9993f8572aa3a6bbd54f1a6",
-      "md5": "2ae2482dd992686539f18e6819b425af",
-      "bytes": 14798,
+      "sha256": "e939e5bf65cf7b43dd8c5c2a79cfbf2bd1f7391f14afeb219ae752916f6a30ee",
+      "md5": "b6b4e4a0088d48a63e10c317b103be66",
+      "bytes": 8958,
       "encoding": "base64",
       "executable": false
     },
