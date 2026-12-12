@@ -2,21 +2,21 @@
   "schemaVersion": 2,
   "repo": "AutoXTools/AutoX-System-Tools",
   "branch": "PreRelease-Branch",
-  "version": "0.60",
-  "commitNotes": "Console plugin rebuilt: pick which plugin log to view from a drop-down (knob works), clear or save just that log, logs are capped in size automatically. The console Clear button works",
-  "publishedAt": "2026-12-12T00:01:52.000Z",
+  "version": "0.61",
+  "commitNotes": "Core plugins now come from the plugins Release-Branch: Console 0.13 (pick which plugin log to view from a drop-down, knob works, clear or save one log, logs capped in size) and Recovery 0.17",
+  "publishedAt": "2026-12-12T00:17:57.000Z",
   "fileCount": 46,
   "zip": {
     "filename": "autox_system_tools.zip",
-    "md5": "48a086ffe5fa7d7190b36ca4bdc5bde0",
-    "sha256": "d43b24ebef5d2615c10121af5861ef0e1f8107a5ad29624e0c81b28b84a2f90f",
-    "bytes": 209716
+    "md5": "7bb42738cad545111209da3e492da555",
+    "sha256": "01f104c00f3fc1ea2d678bc9ba56c14fcd4dec5821ae1b709b669ce82d879db1",
+    "bytes": 209615
   },
   "validation": {
     "status": "TESTING",
     "testedOnFw": "",
-    "updatedAt": "2026-12-12T00:01:52.000Z",
-    "zipMd5": "48a086ffe5fa7d7190b36ca4bdc5bde0"
+    "updatedAt": "2026-12-12T00:17:57.000Z",
+    "zipMd5": "7bb42738cad545111209da3e492da555"
   },
   "files": [
     {
@@ -221,8 +221,8 @@
     },
     {
       "path": "autox/js/version.js",
-      "sha256": "20e449b1f16cceac385240f15636004491a93ffa7a217133e973f1d87e66069f",
-      "md5": "000f4f9cb3bd674f10346c5715dc5f8b",
+      "sha256": "b0faca7fb4c73b4951f1552fd93b0318c56e0c4c040b366646e2bd2dd2dc495c",
+      "md5": "d662b4ba1584fe191b641f909fd78c83",
       "bytes": 38,
       "encoding": "utf8",
       "executable": false
@@ -277,8 +277,8 @@
     },
     {
       "path": "autox/VERSION",
-      "sha256": "aee54e98940de124d5ba03fa05ae3f85c15a94619cff5ad5990106950a9980b6",
-      "md5": "8e4eb3bf839f0b4bc25c33a4f1128de9",
+      "sha256": "acb49ffe84ec22eea91647d4e62f67669748ca0e67c7bec664ee78625910613c",
+      "md5": "25e33d33b64f95aa3af081adfdf0c043",
       "bytes": 5,
       "encoding": "utf8",
       "executable": false
@@ -349,9 +349,9 @@
     },
     {
       "path": "autox/plugins/autox_console.zip",
-      "sha256": "e939e5bf65cf7b43dd8c5c2a79cfbf2bd1f7391f14afeb219ae752916f6a30ee",
-      "md5": "b6b4e4a0088d48a63e10c317b103be66",
-      "bytes": 8958,
+      "sha256": "bc3e490ac67e8bfa3c8065117759c3e2502cca71287a5baa096dbf141d516b7a",
+      "md5": "52644dfebfab60ca5efb5a9a149a2f5f",
+      "bytes": 30233,
       "encoding": "base64",
       "executable": false
     },
@@ -365,9 +365,9 @@
     },
     {
       "path": "autox/plugins/autox_recovery.zip",
-      "sha256": "491bfb1a76b2d2f86eff2eb6573d3fc2ba49ba583ebcbb41f82cb61529e59b5e",
-      "md5": "3456c4f3e1dca499971eda9ddbc424ff",
-      "bytes": 46850,
+      "sha256": "5c2cd976959a7867500a64b1103f57c9c22fcf860f3812b0685fb0e4ad9a2885",
+      "md5": "53abe2ec9f2fec265aba46589e751c49",
+      "bytes": 48424,
       "encoding": "base64",
       "executable": false
     },
