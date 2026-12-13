@@ -2,21 +2,21 @@
   "schemaVersion": 2,
   "repo": "AutoXTools/AutoX-System-Tools",
   "branch": "PreRelease-Branch",
-  "version": "0.63",
-  "commitNotes": "Restyled loading, update and remove screens. Larger Change Password screen with a low security warning (minimum 3 characters). Network Setup scans as soon as it opens. OTA Tools shows its loading screen only the first time, with larger catalog, USB and plugin messages. Tabs and Drive Tools follow the right arc. Unused code removed.",
-  "publishedAt": "2026-12-13T01:14:09.000Z",
-  "fileCount": 43,
+  "version": "0.64",
+  "commitNotes": "Internal cleanup: unused screen code and the hidden removal ticker removed, and the built-in starter plugin list dropped because the CMU builds its own.",
+  "publishedAt": "2026-12-13T16:18:28.000Z",
+  "fileCount": 41,
   "zip": {
     "filename": "autox_system_tools.zip",
-    "md5": "302d240a271d93bfceff693e3e587770",
-    "sha256": "474a22417d1bc1d54e5341da2c86f0e1dff65137124631f47910f32ef9d1f5d3",
-    "bytes": 207172
+    "md5": "58404e160539d5eb122b63cd6f9b6d2a",
+    "sha256": "4d5eea23802ae1739892c9986c72ff7e9908c8d7a1e3a96058e34682899d486f",
+    "bytes": 202293
   },
   "validation": {
     "status": "TESTING",
     "testedOnFw": "",
-    "updatedAt": "2026-12-13T01:14:09.000Z",
-    "zipMd5": "302d240a271d93bfceff693e3e587770"
+    "updatedAt": "2026-12-13T16:18:28.000Z",
+    "zipMd5": "58404e160539d5eb122b63cd6f9b6d2a"
   },
   "files": [
     {
@@ -37,9 +37,9 @@
     },
     {
       "path": "autox/autoxrun.sh",
-      "sha256": "635987878546a6aaab9fbd1867f28a09717c87047995419ddb0d865372b6b4fc",
-      "md5": "e0e78407b4c9c44f3a82d9eb76cd7661",
-      "bytes": 104259,
+      "sha256": "718c993ec618b8301758f17bf3098185e4f786c4e06e385dc59f7f5fc163b1ef",
+      "md5": "7a93ef621418fc16dfa6daecb9fdf1e4",
+      "bytes": 103544,
       "encoding": "utf8",
       "executable": true
     },
@@ -133,9 +133,9 @@
     },
     {
       "path": "autox/index.html",
-      "sha256": "027a5556a3a791464bc36f5daf2957bed6c294bb226db04da8848824822769ff",
-      "md5": "79959f8f96705d21f865da67c9d20cb8",
-      "bytes": 123512,
+      "sha256": "3a335d4aa979149076a647ec91d052eeb436b9f94759ae09554220a1fe9d8864",
+      "md5": "09aac32885f732ddce6fdba750158f8a",
+      "bytes": 121973,
       "encoding": "utf8",
       "executable": false
     },
@@ -149,9 +149,9 @@
     },
     {
       "path": "autox/js/core.js",
-      "sha256": "a418b029765c998671fc735881fe552517c875f8b67582786db87057f1e6797d",
-      "md5": "7facc08a6b660cd31b57cd0f30d7f995",
-      "bytes": 6925,
+      "sha256": "74684acda314908cd37c6184bb82e5d6323301c7a6022d1fbad5cd2d28cb962b",
+      "md5": "56d7de7978ad7aa9751549b0586ad4ec",
+      "bytes": 6355,
       "encoding": "utf8",
       "executable": false
     },
@@ -165,9 +165,9 @@
     },
     {
       "path": "autox/js/ota_handler.js",
-      "sha256": "c023fabf209a955d4c02b2df4292bd55e42725a02d4be24889e5bc41bb6a239e",
-      "md5": "ab057821b01e2c50b5520b4ccfcc5b93",
-      "bytes": 77519,
+      "sha256": "33407c56ecb2ab59e6e19ee16c2573bf5ab1b1471d99c84c6ca2b9f0eeca9109",
+      "md5": "75a3272190dc196656950d323a4b6172",
+      "bytes": 60629,
       "encoding": "utf8",
       "executable": false
     },
@@ -181,8 +181,8 @@
     },
     {
       "path": "autox/js/version.js",
-      "sha256": "394e350dd6af685e6fab0480609bd21e4d6fcdeaaf7dab72e0655d0df6770e9a",
-      "md5": "a407123b8b4530618b0863acca8ace6b",
+      "sha256": "38e11f336400e9bfef4241d13ca5b874b5b05e47c737f3f99af2f21ef98cf40c",
+      "md5": "2652146e1f071be01b16b53a90d7f933",
       "bytes": 38,
       "encoding": "utf8",
       "executable": false
@@ -194,22 +194,6 @@
       "bytes": 6591,
       "encoding": "utf8",
       "executable": true
-    },
-    {
-      "path": "autox/plugins.js",
-      "sha256": "e1397857198e7b8860ecae7b8e69491ea9a8f692095cdd8c2ea2937086465969",
-      "md5": "4e31eec962a7db0cb22995858773937c",
-      "bytes": 1301,
-      "encoding": "utf8",
-      "executable": false
-    },
-    {
-      "path": "autox/plugins.json",
-      "sha256": "2ed344e93caa897b257a3633c2de8f02a81ebc1b74aee721eaebf047d229ed24",
-      "md5": "799fb3038d564a6095c84706fa4bdccd",
-      "bytes": 1529,
-      "encoding": "utf8",
-      "executable": false
     },
     {
       "path": "autox/plugins/autox_drive.zip",
@@ -237,8 +221,8 @@
     },
     {
       "path": "autox/VERSION",
-      "sha256": "e3873de6f512715ac8b022081e4c113dc28f0bc0f6bd83c04ac126c4bb540338",
-      "md5": "7ecf611a91c01de854f7cb9de43fe0c7",
+      "sha256": "75eed4b08b0da90bb84160ecc7920c9de8e7ed00399efb211e4be02896436493",
+      "md5": "0b8f884382b4f91fc5264cd1ccf59345",
       "bytes": 5,
       "encoding": "utf8",
       "executable": false
@@ -285,9 +269,9 @@
     },
     {
       "path": "autox/js/stock/stock.css",
-      "sha256": "b512a116889ee7e0b9c1e87db28a85782b8eec66d0355ffb7ac34c14984bf672",
-      "md5": "83edb939f288400d44f888173775cfbc",
-      "bytes": 39864,
+      "sha256": "f93cc56759e7eb3ecb2fa9c8b4f5c277eac146bce79e67e67278fb6fc82054cb",
+      "md5": "564e1d26831806005e561365c7bdaa94",
+      "bytes": 39508,
       "encoding": "utf8",
       "executable": false
     },
