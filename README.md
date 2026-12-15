@@ -1,10 +1,10 @@
 # AutoX System Tools (PreRelease-Branch)
 
-- Active Version: `v0.64`
-- OTA Package: `autox_system_tools.zip` (202293 bytes)
-- Package MD5: `58404e160539d5eb122b63cd6f9b6d2a`
-- Package SHA-256: `4d5eea23802ae1739892c9986c72ff7e9908c8d7a1e3a96058e34682899d486f`
+- Active Version: `v0.65`
+- OTA Package: `autox_system_tools.zip` (202478 bytes)
+- Package MD5: `e664c58c8639d1c1c56d269c1a8f940a`
+- Package SHA-256: `f84cbbf310127faac240f77a73a33c2386bd17001ddc2adc751a89543117dd92`
 - Canonical Files: `41`
-- Published: `2026-12-13T16:18:28.000Z`
-- Notes: Internal cleanup: unused screen code and the hidden removal ticker removed, and the built-in starter plugin list dropped because the CMU builds its own.
+- Published: `2026-12-15T02:04:30.000Z`
+- Notes: Plugin log files no longer record each line twice during install, disable and uninstall.
 - Older builds: `archive/`

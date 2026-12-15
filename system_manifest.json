@@ -2,21 +2,21 @@
   "schemaVersion": 2,
   "repo": "AutoXTools/AutoX-System-Tools",
   "branch": "PreRelease-Branch",
-  "version": "0.64",
-  "commitNotes": "Internal cleanup: unused screen code and the hidden removal ticker removed, and the built-in starter plugin list dropped because the CMU builds its own.",
-  "publishedAt": "2026-12-13T16:18:28.000Z",
+  "version": "0.65",
+  "commitNotes": "Plugin log files no longer record each line twice during install, disable and uninstall.",
+  "publishedAt": "2026-12-15T02:04:30.000Z",
   "fileCount": 41,
   "zip": {
     "filename": "autox_system_tools.zip",
-    "md5": "58404e160539d5eb122b63cd6f9b6d2a",
-    "sha256": "4d5eea23802ae1739892c9986c72ff7e9908c8d7a1e3a96058e34682899d486f",
-    "bytes": 202293
+    "md5": "e664c58c8639d1c1c56d269c1a8f940a",
+    "sha256": "f84cbbf310127faac240f77a73a33c2386bd17001ddc2adc751a89543117dd92",
+    "bytes": 202478
   },
   "validation": {
     "status": "TESTING",
     "testedOnFw": "",
-    "updatedAt": "2026-12-13T16:18:28.000Z",
-    "zipMd5": "58404e160539d5eb122b63cd6f9b6d2a"
+    "updatedAt": "2026-12-15T02:04:30.000Z",
+    "zipMd5": "e664c58c8639d1c1c56d269c1a8f940a"
   },
   "files": [
     {
@@ -181,17 +181,17 @@
     },
     {
       "path": "autox/js/version.js",
-      "sha256": "38e11f336400e9bfef4241d13ca5b874b5b05e47c737f3f99af2f21ef98cf40c",
-      "md5": "2652146e1f071be01b16b53a90d7f933",
+      "sha256": "b0b7a12fd52d850ce33fa0994013582b91e4155fa77f1887640ade20a65a0e21",
+      "md5": "6216c18b4ad5596dbbae93b22a88351e",
       "bytes": 38,
       "encoding": "utf8",
       "executable": false
     },
     {
       "path": "autox/lib/autox_lib.sh",
-      "sha256": "f74a87be637efab5d3e6a61b94ad2fe94dc622078ee50d8ef31eaba79bd4a93d",
-      "md5": "430d17b5717bf730b598fb93251a167c",
-      "bytes": 6591,
+      "sha256": "35c1f52629a84eff605baeeb56c240339a5d7f3eac95c3b540b314d4d9f4b9cf",
+      "md5": "ee15ee6f5a4f8efdcb73d8d76a663f4a",
+      "bytes": 7005,
       "encoding": "utf8",
       "executable": true
     },
@@ -221,8 +221,8 @@
     },
     {
       "path": "autox/VERSION",
-      "sha256": "75eed4b08b0da90bb84160ecc7920c9de8e7ed00399efb211e4be02896436493",
-      "md5": "0b8f884382b4f91fc5264cd1ccf59345",
+      "sha256": "ecc415608f496aa4312f4a24122d0b7f242f909cce14eedeb4eea40e1cdb1ffa",
+      "md5": "3528f008d942a96e92791b870965be2d",
       "bytes": 5,
       "encoding": "utf8",
       "executable": false
