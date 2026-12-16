@@ -2,21 +2,21 @@
   "schemaVersion": 2,
   "repo": "AutoXTools/AutoX-System-Tools",
   "branch": "PreRelease-Branch",
-  "version": "0.65",
-  "commitNotes": "Plugin log files no longer record each line twice during install, disable and uninstall.",
-  "publishedAt": "2026-12-15T02:04:30.000Z",
+  "version": "0.66",
+  "commitNotes": "Removed unused styling from the main screen.",
+  "publishedAt": "2026-12-16T01:59:18.000Z",
   "fileCount": 41,
   "zip": {
     "filename": "autox_system_tools.zip",
-    "md5": "e664c58c8639d1c1c56d269c1a8f940a",
-    "sha256": "f84cbbf310127faac240f77a73a33c2386bd17001ddc2adc751a89543117dd92",
-    "bytes": 202478
+    "md5": "57067a452e7991c5ee19feb4a522efa9",
+    "sha256": "96f5f491280a890391c3c83002b4fd2a3e86a50361fbeb71f15203d3f5db8043",
+    "bytes": 201912
   },
   "validation": {
     "status": "TESTING",
     "testedOnFw": "",
-    "updatedAt": "2026-12-15T02:04:30.000Z",
-    "zipMd5": "e664c58c8639d1c1c56d269c1a8f940a"
+    "updatedAt": "2026-12-16T01:59:18.000Z",
+    "zipMd5": "57067a452e7991c5ee19feb4a522efa9"
   },
   "files": [
     {
@@ -133,9 +133,9 @@
     },
     {
       "path": "autox/index.html",
-      "sha256": "3a335d4aa979149076a647ec91d052eeb436b9f94759ae09554220a1fe9d8864",
-      "md5": "09aac32885f732ddce6fdba750158f8a",
-      "bytes": 121973,
+      "sha256": "73895afdef25e822e146ac378f5c978b58629160737c002064d25e90af1b9a54",
+      "md5": "14c056b3e19ff118d2ff974de3519285",
+      "bytes": 118095,
       "encoding": "utf8",
       "executable": false
     },
@@ -181,8 +181,8 @@
     },
     {
       "path": "autox/js/version.js",
-      "sha256": "b0b7a12fd52d850ce33fa0994013582b91e4155fa77f1887640ade20a65a0e21",
-      "md5": "6216c18b4ad5596dbbae93b22a88351e",
+      "sha256": "3f7b5ba384e3e9fc6b693424a721b9c08b77c5bee74498b4072fd9e4388ac494",
+      "md5": "c7875ddbfca6f886083d20f748eb42fb",
       "bytes": 38,
       "encoding": "utf8",
       "executable": false
@@ -221,8 +221,8 @@
     },
     {
       "path": "autox/VERSION",
-      "sha256": "ecc415608f496aa4312f4a24122d0b7f242f909cce14eedeb4eea40e1cdb1ffa",
-      "md5": "3528f008d942a96e92791b870965be2d",
+      "sha256": "14e913c04b0cd01c8ea1f98536719d37077730c3727f3999a11dc201d08c9420",
+      "md5": "9025c5a993d07ef7912d77c147fa3005",
       "bytes": 5,
       "encoding": "utf8",
       "executable": false
