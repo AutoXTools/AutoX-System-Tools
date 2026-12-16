@@ -1,10 +1,10 @@
 # AutoX System Tools (PreRelease-Branch)
 
-- Active Version: `v0.65`
-- OTA Package: `autox_system_tools.zip` (202478 bytes)
-- Package MD5: `e664c58c8639d1c1c56d269c1a8f940a`
-- Package SHA-256: `f84cbbf310127faac240f77a73a33c2386bd17001ddc2adc751a89543117dd92`
+- Active Version: `v0.66`
+- OTA Package: `autox_system_tools.zip` (201912 bytes)
+- Package MD5: `57067a452e7991c5ee19feb4a522efa9`
+- Package SHA-256: `96f5f491280a890391c3c83002b4fd2a3e86a50361fbeb71f15203d3f5db8043`
 - Canonical Files: `41`
-- Published: `2026-12-15T02:04:30.000Z`
-- Notes: Plugin log files no longer record each line twice during install, disable and uninstall.
+- Published: `2026-12-16T01:59:18.000Z`
+- Notes: Removed unused styling from the main screen.
 - Older builds: `archive/`
