@@ -6,9 +6,24 @@ AutoX System Tools adds an **AutoX System Tools** entry to the head unit's Appli
 
 > 🧪 **Status: Pre-release.** AutoX System Tools is currently in pre-release testing. All downloads are on the [`PreRelease-Branch`](https://github.com/AutoXTools/AutoX-System-Tools/tree/PreRelease-Branch). `Release-Branch` will be populated with the first stable release.
 
+**Current build: v0.67** (December 16, 2026). See [what's new](#whats-new).
+
 > ⚠️ **Use at your own risk.** AutoX System Tools modifies the software on your car's infotainment unit. A power loss during install, removing the USB stick too early, or unsupported firmware can leave the CMU unbootable. You are responsible for your vehicle. This project is not affiliated with, endorsed by, or supported by Mazda Motor Corporation.
 
 ---
+
+## What's new
+
+Changes in recent pre-release builds, up to v0.67:
+
+- **Rearranged header icons** on the dashboard.
+- **Correct dates and times:** log entries and backup file names now use the car's hardware clock.
+- **New About screen:** back up the CMU to USB or change the CMU password at any time.
+- **Network Setup** starts scanning as soon as it opens.
+- **Clearer progress screens** for updating, removing and loading.
+- **Tidier logs:** repeated log entries are cut down.
+- **Smaller and cleaner:** unused screens, styles and code have been removed.
+- **AAmod is now a separate plugin**, installed from OTA Tools. If you have the old bundled version (0.10), turn it off before installing the new one.
 
 ## Where to find it
 
@@ -72,9 +87,10 @@ The biggest fear with any head unit mod is a **boot loop**: the screen never fin
 |---|---|
 | 1️⃣ **Every startup is checked** | Recovery checks whether the last shutdown was clean. Once the screen has loaded and stayed stable, the crash counter resets to zero. |
 | 2️⃣ **Crashes 1 and 2** | Each failed startup is counted (one *strike*), and a crash snapshot is saved to USB if a stick is inserted. Nothing is changed yet, since a single bad start can be a one-off. |
-| 3️⃣ **Third crash in a row** | Recovery **turns off the plugins you installed most recently**. |
-| 4️⃣ **Crashes again** | Recovery turns off **all other optional plugins**. Core plugins and SSH stay on. |
-| 5️⃣ **Still not stable** | Recovery turns off SSH and the core plugins and **removes the AutoX System Tools hooks**, so the head unit starts like a stock Mazda unit again. |
+| 3️⃣ **Third crash in a row** (stage 1) | Recovery **turns off pre-release plugins**. |
+| 4️⃣ **Next crash** (stage 2) | Recovery turns off **your latest day of plugin installs**. |
+| 5️⃣ **Next crash** (stage 3) | Recovery turns off **all other plugins**. Core plugins and SSH stay on. |
+| 6️⃣ **Next crash** (stage 4) | Recovery turns off **AutoX System Tools** itself, including SSH and the core plugins, so the head unit starts like a stock Mazda unit again. |
 
 ### What you can do from the Recovery Tools screen
 
@@ -92,18 +108,31 @@ The biggest fear with any head unit mod is a **boot loop**: the screen never fin
 
 Four tools sit at the top of the dashboard:
 
-| <img src="images/icons/recovery.svg" width="48" alt="Recovery Tools"> | <img src="images/icons/drive.svg" width="48" alt="Drive Tools"> | <img src="images/icons/ota.svg" width="48" alt="OTA Tools"> | <img src="images/icons/console.svg" width="48" alt="Console"> |
+| <img src="images/icons/ota.svg" width="48" alt="OTA Tools"> | <img src="images/icons/recovery.svg" width="48" alt="Recovery Tools"> | <img src="images/icons/drive.svg" width="48" alt="Drive Tools"> | <img src="images/icons/console.svg" width="48" alt="Console"> |
 |:---:|:---:|:---:|:---:|
-| **Recovery Tools** | **Drive Tools** | **OTA Tools** | **Console** |
+| **OTA Tools** | **Recovery Tools** | **Drive Tools** | **Console** |
+
+The **AutoX** logo opens the [About screen](#the-about-screen).
 
 - **On-screen dashboard:** an AutoX System Tools entry in the Applications menu opens the dashboard on the head unit. Plugins are grouped into tabs, and each one turns on or off with a tap.
 - <img src="images/icons/ota.svg" width="22" align="top" alt=""> **OTA Tools:** install, update, reinstall and uninstall plugins, and update AutoX itself. No USB stick needed after the first install.
 - <img src="images/icons/wifi.svg" width="22" align="top" alt=""> **Wi-Fi setup:** home Wi-Fi with your phone's hotspot as a backup. See [Wi-Fi](#-wi-fi-home-network-and-phone-hotspot) above.
 - <img src="images/icons/recovery.svg" width="22" align="top" alt=""> **Recovery Tools:** automatic boot-loop protection and crash logs. See [Recovery Tools](#-recovery-tools-a-safety-net-built-in) above.
 - <img src="images/icons/drive.svg" width="22" align="top" alt=""> **Drive Tools:** internal storage usage by partition, SD card and USB usage, and an <img src="images/icons/emmc.svg" width="22" align="top" alt=""> eMMC read check that scans the storage chip for unreadable blocks.
-- <img src="images/icons/console.svg" width="22" align="top" alt=""> **Console:** the AutoX and plugin logs on screen, with <img src="images/icons/console-top.svg" width="22" align="top" alt="top"> jump to top, <img src="images/icons/console-bottom.svg" width="22" align="top" alt="bottom"> jump to bottom, <img src="images/icons/console-save.svg" width="22" align="top" alt="save"> save to USB and <img src="images/icons/console-clear.svg" width="22" align="top" alt="clear"> clear.
+- <img src="images/icons/console.svg" width="22" align="top" alt=""> **Console:** the AutoX and plugin logs on screen, a **Show** menu to choose what you see, and buttons to <img src="images/icons/console-top.svg" width="22" align="top" alt="top"> jump to top, <img src="images/icons/console-bottom.svg" width="22" align="top" alt="bottom"> jump to bottom, <img src="images/icons/console-save.svg" width="22" align="top" alt="save"> save to USB and <img src="images/icons/console-clear.svg" width="22" align="top" alt="clear"> clear.
 - **Safe install:** original Mazda files are saved before anything is changed, and the uninstaller restores them.
 - **Optional full backup:** the installer can copy the CMU's system files to your USB stick before installing.
+
+### The About screen
+
+Press the **AutoX** logo to open it.
+
+| Button | What it does |
+|---|---|
+| **Back Up to USB** | Saves the CMU's system files to a USB stick as one archive, in an `autox_backup` folder. The stick needs 500 MB free. It takes several minutes. |
+| **Change Password** | Sets the CMU's root and SSH password (3 to 63 characters) with an on-screen keyboard. It warns you if the password is under 8 characters. |
+| **Nuke All** | Removes AutoX completely. See [Uninstalling](#uninstalling). |
+| **Save Config** | Removes AutoX but keeps your settings and logs. See [Uninstalling](#uninstalling). |
 
 ## Plugins
 
@@ -129,7 +158,10 @@ Core plugins are installed with System Tools. They can be updated from OTA Tools
 | Plugin | What it does |
 |---|---|
 | **Enable SSH** | Starts an SSH server on port 36000 for remote diagnostics. ⚠️ SSH gives full root access to the head unit. Turn it off when you are not using it. |
-| **Touchscreen Unlock** | Keeps the touchscreen working while the car is moving. ⚠️ Intended for passenger use. Don't operate the screen while driving. |
+| **Touchscreen Access** | Keeps the touchscreen working while the car is moving. ⚠️ Intended for passenger use. Don't operate the screen while driving. |
+| **AAmod (Android Auto)** | Adds Android Auto navigation on the head-up display and touch while moving. An [authored plugin](#authored-plugins) by [Vitaliy Kurokhtin](https://github.com/VitaliyKurokhtin/oem-aa-mod). ⚠️ Don't operate the screen while driving. |
+
+**…and more to come!**
 
 ### Trim plugins
 
@@ -138,14 +170,27 @@ Turn off services you don't use, for a quicker, cleaner startup.
 | Plugin | What it does |
 |---|---|
 | **Remove Disclaimer** | Skips the disclaimer screen that appears every time the head unit starts. |
-| **Disable Logging Service** | Lowers the head unit's system logging from *Info* to *Error*, so it writes far fewer log messages. |
-| **Disable Pandora Service** | Stops the Pandora service and removes Pandora from the menus. |
+| **Reduce Logging** | Lowers the head unit's system logging so it writes far fewer messages, while keeping errors. |
+| **Disable Pandora** | Stops the Pandora service and removes Pandora from the menus. |
 | **Disable SiriusXM** | Stops the SiriusXM services and removes SiriusXM from the menus. Only use this if you don't subscribe. |
-| **Disable DVD, CD & TV Services** | Stops the CD, DVD and TV services and removes them from the menus. For cars without a CD/DVD player or TV tuner. |
+| **Disable DVD, CD & TV** | Choose which of CD, DVD and TV to turn off and remove from the menus. For cars without a CD/DVD player or TV tuner. |
 | **Remove Aha** | Stops the discontinued Aha radio service and removes it from the menus. |
-| **Remove Stitcher Service** | Stops the Stitcher service and removes Stitcher from the menus. |
+| **Remove Stitcher** | Stops the discontinued Stitcher service and removes Stitcher from the menus. |
+| **Disable HD Traffic App** | Turns off the HD Radio Traffic Map app. |
+| **Disable Unused Fonts** | Choose which fonts to stop loading. |
+| **Hide Camera Warning** | Hides the warning text on the reverse camera screen. ⚠️ Always check your surroundings yourself when reversing. |
 
 **…and more to come!**
+
+### Authored plugins
+
+Authored plugins are built on another developer's work. The credit for that work belongs to the author, and each one links to their page.
+
+| Plugin | Author | Their page | License |
+|---|---|---|---|
+| **AAmod (Android Auto)** | Vitaliy Kurokhtin | [oem-aa-mod](https://github.com/VitaliyKurokhtin/oem-aa-mod) | [GNU AGPL-3.0](https://github.com/VitaliyKurokhtin/oem-aa-mod/blob/main/LICENSE) |
+
+Authored plugins are compiled with the **AutoX Plugin Compiler** so that they meet our strict standards. Every tweak, hook or hack must go through the Plugin Compiler to work on the AutoX platform.
 
 ## Requirements
 
@@ -218,7 +263,7 @@ Open an [issue](https://github.com/AutoXTools/AutoX-System-Tools/issues) and inc
 
 **Copyright © 2026 AutoX. All rights reserved.**
 
-AutoX System Tools is proprietary software. It is **not** open source.
+AutoX System Tools is proprietary software. It is **not** open source. The third-party work in [authored plugins](#authored-plugins) stays under its author's own license, and the terms below don't limit the rights that license gives you.
 
 ✅ **You are free to use it:** download the official release from this repository and install it on your vehicle.
 
