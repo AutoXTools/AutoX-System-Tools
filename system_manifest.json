@@ -2,21 +2,21 @@
   "schemaVersion": 2,
   "repo": "AutoXTools/AutoX-System-Tools",
   "branch": "PreRelease-Branch",
-  "version": "0.67",
-  "commitNotes": "Rearranged the header icons. Log times and backup file names now use the hardware clock.",
-  "publishedAt": "2026-12-16T13:56:34.000Z",
-  "fileCount": 41,
+  "version": "0.68",
+  "commitNotes": "New install screens: the installer now asks its questions and shows progress in one AutoX window that works with the commander wheel and touch, with a percent bar and a close box. A second installer launch is ignored, and a firmware that is too old now gets a clear message. Network and update screens no longer depend on missing font characters.",
+  "publishedAt": "2026-12-17T19:33:36.000Z",
+  "fileCount": 44,
   "zip": {
     "filename": "autox_system_tools.zip",
-    "md5": "8b1a85699ef9f7be655a0285b1d6d3b7",
-    "sha256": "91b1f557ace132decbd1ce21d372fe833a8386e648027c5cddec6e34e02a9f00",
-    "bytes": 202256
+    "md5": "b841f2f8b6b3b419d5cf6a39649106fc",
+    "sha256": "3a7b119ae848a48989943dd05b1ba6848f7371916235e356616ca62cb7c45b22",
+    "bytes": 223623
   },
   "validation": {
     "status": "TESTING",
     "testedOnFw": "",
-    "updatedAt": "2026-12-16T13:56:34.000Z",
-    "zipMd5": "8b1a85699ef9f7be655a0285b1d6d3b7"
+    "updatedAt": "2026-12-17T19:33:36.000Z",
+    "zipMd5": "b841f2f8b6b3b419d5cf6a39649106fc"
   },
   "files": [
     {
@@ -37,9 +37,9 @@
     },
     {
       "path": "autox/autoxrun.sh",
-      "sha256": "744cfdd56ec4d5ccf359503cfddf6f6bacfec18aec79467375f4ccfae472ad1f",
-      "md5": "25983f5c040638864f9d5338a2fdec80",
-      "bytes": 103591,
+      "sha256": "db78e037afbb0cb7632cd6c3c923771d4b156e1c2b4907cd560edee5695746b1",
+      "md5": "90d511342149d74764bbe30f7f4d81a8",
+      "bytes": 114595,
       "encoding": "utf8",
       "executable": true
     },
@@ -133,9 +133,9 @@
     },
     {
       "path": "autox/index.html",
-      "sha256": "7788ce6d67b3a18c8d20b2af286f4a6cbeccbcd68b1119e8d787393f42eefd24",
-      "md5": "0d5d43761587efe8be257af9976128a0",
-      "bytes": 118025,
+      "sha256": "841660bf7ca8ec8fb55c96c8e0d687d6e109f35016f0dd2a7f39815fecd614de",
+      "md5": "6476d5b153e94436baa984e7a204e83d",
+      "bytes": 117918,
       "encoding": "utf8",
       "executable": false
     },
@@ -181,8 +181,8 @@
     },
     {
       "path": "autox/js/version.js",
-      "sha256": "895dbd1173f2131c9efe52f0a3c81b30feca90762d79075fd2e8dbc4240e82c2",
-      "md5": "f6d96c5366874afeb86f7907fd67dff9",
+      "sha256": "2c0f876684dfea1250c0e8aa624596eacabdb2520b7ccf0bf8c69f5c040dc8ae",
+      "md5": "7d0d7b985c60b2d48ed260fb2c7bc725",
       "bytes": 38,
       "encoding": "utf8",
       "executable": false
@@ -221,8 +221,8 @@
     },
     {
       "path": "autox/VERSION",
-      "sha256": "52525cf82c11ac9ecc79d6e79270e8a1f669f69d404b21b18bb43ef7e3850c48",
-      "md5": "17b5ed472308fca0fd305e83ec476ea6",
+      "sha256": "169852cff133d1aefba9f39ac6e62f1de550c21f5b9e23f5cf5b430702a20012",
+      "md5": "ead0e84b76fee82c46187b1257433ee5",
       "bytes": 5,
       "encoding": "utf8",
       "executable": false
@@ -261,25 +261,25 @@
     },
     {
       "path": "autox/js/stock/net.js",
-      "sha256": "d9d77a5670c8416e1da3e8ad6e5f5def1fa38172bb51455ba0715ca06130050e",
-      "md5": "19bcedda6598c1f86c8bfa7972ab82f0",
-      "bytes": 18268,
+      "sha256": "9085c30cb3e01adb6d374e1accbabe937b70bef4409b202f870a0ce05b40fba3",
+      "md5": "d8239a82011ab33599ae3d4cd7385910",
+      "bytes": 18647,
       "encoding": "utf8",
       "executable": false
     },
     {
       "path": "autox/js/stock/stock.css",
-      "sha256": "f93cc56759e7eb3ecb2fa9c8b4f5c277eac146bce79e67e67278fb6fc82054cb",
-      "md5": "564e1d26831806005e561365c7bdaa94",
-      "bytes": 39508,
+      "sha256": "7b511373d20da181ba70b59ebc9618ba4b1997de459f6210189a4682fc39d67c",
+      "md5": "f5632874b664abc93f3fd72bdba53036",
+      "bytes": 40259,
       "encoding": "utf8",
       "executable": false
     },
     {
       "path": "autox/js/stock/stock.js",
-      "sha256": "9aaed38bb3b33096696f5d48988fe4d2235214217dcfff8166eb77da6434ef8b",
-      "md5": "4b37eec4c46edd9d7b05e3682df0f1fa",
-      "bytes": 23493,
+      "sha256": "ebe3e71a2ef139ceed496382ae04a7cce0d33bf4e466fc4df9a9a8dbf2501259",
+      "md5": "9a269d9fcaa2323e6da9cd10214997a7",
+      "bytes": 23706,
       "encoding": "utf8",
       "executable": false
     },
@@ -333,9 +333,33 @@
     },
     {
       "path": "autox/js/stock/system.js",
-      "sha256": "c8a07b8b7d9667ee3db05a34ab459527b09efda398d31b62155f856b2d7c5520",
-      "md5": "5a15fd88089f3c530f41119142de988c",
-      "bytes": 9599,
+      "sha256": "67fa43244b790e03a673e7b0c78a6cd51eb0f56996777c3ee87a5d872b486c4e",
+      "md5": "d96af7a21f9447040bb644de71e1c2cd",
+      "bytes": 9819,
+      "encoding": "utf8",
+      "executable": false
+    },
+    {
+      "path": "autox/ask/autox_ask",
+      "sha256": "8b26d97b1b2447fca8e60efc13b1128256d997f961fa9308ea5185341ab618d6",
+      "md5": "6206dcc62cfa0f864bd968aad50afdab",
+      "bytes": 20156,
+      "encoding": "utf8",
+      "executable": false
+    },
+    {
+      "path": "autox/ask/font.raw",
+      "sha256": "8b7d977e0219ae2f761d408416be96d08206d1b00b8961b1181c6885f1172cbf",
+      "md5": "244252a9666c1651cde65e395e8e3270",
+      "bytes": 73055,
+      "encoding": "utf8",
+      "executable": false
+    },
+    {
+      "path": "autox/ask/logo.raw",
+      "sha256": "9864bca840649e44f0c91b85469ab907580262b58d53ec8f7444b97aba27c6c1",
+      "md5": "f9491352fe2cb438953785e530d3443a",
+      "bytes": 17760,
       "encoding": "utf8",
       "executable": false
     },
