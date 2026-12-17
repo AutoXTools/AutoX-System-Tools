@@ -2,21 +2,21 @@
   "schemaVersion": 2,
   "repo": "AutoXTools/AutoX-System-Tools",
   "branch": "PreRelease-Branch",
-  "version": "0.68",
-  "commitNotes": "New install screens: the installer now asks its questions and shows progress in one AutoX window that works with the commander wheel and touch, with a percent bar and a close box. A second installer launch is ignored, and a firmware that is too old now gets a clear message. Network and update screens no longer depend on missing font characters.",
-  "publishedAt": "2026-12-17T19:33:36.000Z",
+  "version": "0.69",
+  "commitNotes": "Fixed the new install screens on a fresh install: they now appear even when AutoX was removed first, instead of falling back to the old dialog.",
+  "publishedAt": "2026-12-17T20:09:56.000Z",
   "fileCount": 44,
   "zip": {
     "filename": "autox_system_tools.zip",
-    "md5": "b841f2f8b6b3b419d5cf6a39649106fc",
-    "sha256": "3a7b119ae848a48989943dd05b1ba6848f7371916235e356616ca62cb7c45b22",
-    "bytes": 223623
+    "md5": "b7ff0dd9bca3e4dbe9bd847ddf1f0ffa",
+    "sha256": "5b6517e49e12ecf904e038bc04725f858ab09a7800cc1cb92ffb51970b13c4b6",
+    "bytes": 223719
   },
   "validation": {
     "status": "TESTING",
     "testedOnFw": "",
-    "updatedAt": "2026-12-17T19:33:36.000Z",
-    "zipMd5": "b841f2f8b6b3b419d5cf6a39649106fc"
+    "updatedAt": "2026-12-17T20:09:56.000Z",
+    "zipMd5": "b7ff0dd9bca3e4dbe9bd847ddf1f0ffa"
   },
   "files": [
     {
@@ -37,9 +37,9 @@
     },
     {
       "path": "autox/autoxrun.sh",
-      "sha256": "db78e037afbb0cb7632cd6c3c923771d4b156e1c2b4907cd560edee5695746b1",
-      "md5": "90d511342149d74764bbe30f7f4d81a8",
-      "bytes": 114595,
+      "sha256": "6db83dca4916d9c333bd04de71af3b146527a8ee914473cbcc3b6e6f68058811",
+      "md5": "79c1781c7f872103bb47810b57c88a80",
+      "bytes": 115018,
       "encoding": "utf8",
       "executable": true
     },
@@ -181,8 +181,8 @@
     },
     {
       "path": "autox/js/version.js",
-      "sha256": "2c0f876684dfea1250c0e8aa624596eacabdb2520b7ccf0bf8c69f5c040dc8ae",
-      "md5": "7d0d7b985c60b2d48ed260fb2c7bc725",
+      "sha256": "08488807b11a6fa3467530395ea878de72aa787456dcaef035318268905f30ad",
+      "md5": "e6999ea4da6b6855fcf452393db9cba0",
       "bytes": 38,
       "encoding": "utf8",
       "executable": false
@@ -221,8 +221,8 @@
     },
     {
       "path": "autox/VERSION",
-      "sha256": "169852cff133d1aefba9f39ac6e62f1de550c21f5b9e23f5cf5b430702a20012",
-      "md5": "ead0e84b76fee82c46187b1257433ee5",
+      "sha256": "ade62648f7942d279aa4f30ac2cbcc24324063665d5957700d2a731596bb9e0a",
+      "md5": "4bba258c2cdd10047089d24fb1bf9cb8",
       "bytes": 5,
       "encoding": "utf8",
       "executable": false
