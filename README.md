@@ -6,7 +6,7 @@ AutoX System Tools adds an **AutoX System Tools** entry to the head unit's Appli
 
 > 🧪 **Status: Pre-release.** AutoX System Tools is currently in pre-release testing. All downloads are on the [`PreRelease-Branch`](https://github.com/AutoXTools/AutoX-System-Tools/tree/PreRelease-Branch). `Release-Branch` will be populated with the first stable release.
 
-**Current build: v0.67** (December 16, 2026). See [what's new](#whats-new).
+**Current build: v0.69** (December 17, 2026). See [what's new](#whats-new).
 
 > ⚠️ **Use at your own risk.** AutoX System Tools modifies the software on your car's infotainment unit. A power loss during install, removing the USB stick too early, or unsupported firmware can leave the CMU unbootable. You are responsible for your vehicle. This project is not affiliated with, endorsed by, or supported by Mazda Motor Corporation.
 
@@ -14,8 +14,11 @@ AutoX System Tools adds an **AutoX System Tools** entry to the head unit's Appli
 
 ## What's new
 
-Changes in recent pre-release builds, up to v0.67:
+Changes in recent pre-release builds, up to v0.69:
 
+- **New USB install screens (v0.68, v0.69):** the installer now has its own AutoX window that works with the **commander wheel** as well as the touchscreen. It stays on screen for the whole install, turning from a question into a progress bar. v0.69 makes the window appear on a fresh install too, including after AutoX was removed. See [Installation](#installation).
+- **Clear message on old software:** if the CMU software is older than 74.00.324, the installer now says so and shows your version, instead of closing without a word.
+- **No more missing symbols:** the status dot on Network Setup and a few arrows and tick marks no longer depend on font characters that some head units don't have.
 - **Rearranged header icons** on the dashboard.
 - **Correct dates and times:** log entries and backup file names now use the car's hardware clock.
 - **New About screen:** back up the CMU to USB or change the CMU password at any time.
@@ -210,28 +213,50 @@ The first install must be done from a USB stick.
 1. Download `autox_system_tools.zip` from the [`PreRelease-Branch`](https://github.com/AutoXTools/AutoX-System-Tools/tree/PreRelease-Branch).
 2. Unzip it onto the root of a FAT32 USB stick. The stick should contain an `autox/` folder.
 3. With the car parked and in accessory (ACC) mode (the engine does not need to be running), insert the USB stick into the car's USB slot.
-4. The installer pops up on the screen. Answer each question using the touchscreen:
+4. The **AutoX installer window** opens over the head unit's screen. Answer each question with the **commander wheel** (turn to move, push to choose, **BACK** to cancel) or by tapping a button. The chosen button is red.
 
    | Screen | Choose |
    |---|---|
-   | **Install AutoX System Tools?** | **Install** |
+   | **Install:** install AutoX System Tools on this Mazda CMU? | **Install** |
    | **NAND Drive Backup** | **Backup** (adds about 5–8 minutes) or **Skip** |
    | **CMU Password Setup:** set password to `jci`? | **Set jci** (recommended; needed for SSH and recovery access) |
 
-5. Wait while the screen shows **"Deploying AutoX files and system hooks… do not remove the USB drive."**
-6. When you see **"AutoX System Tools installed successfully! Restarting Mazda Connect in 5 seconds…"**, the head unit restarts by itself.
+5. Watch the progress. The question window turns into a progress screen, so the screen never goes blank. It shows each step, then a **percent bar** once files are being copied.
+6. When it says AutoX System Tools is installed and **"Restarting Mazda Connect in 5 seconds…"**, the head unit restarts by itself. The window stays up until then.
 7. After the restart, remove the USB stick. Open **Applications → AutoX System Tools**.
 
 **Do not turn off the car or remove the USB stick until the head unit has restarted.**
+
+### What you will see
+
+| 1. Install | 2. NAND Drive Backup |
+|---|---|
+| ![Install screen: Install or Cancel](images/install-1-install.png) | ![NAND Drive Backup screen: Backup or Skip](images/install-2-backup.png) |
+| **3. CMU Password Setup** | **4. Installing** |
+| ![CMU Password Setup screen: Set jci or No Change](images/install-3-password.png) | ![Installing screen with a percent bar](images/install-4-progress.png) |
+| **5. Installed** | **If the software is too old** |
+| ![Installed screen at 100 percent, restarting in 5 seconds](images/install-5-done.png) | ![Software Version Too Low screen](images/install-6-too-old.png) |
+
+*Drawn with the installer's own dialog code, shown over the Applications screen. The progress screen's percentage and step text change as the install runs.*
+
+### About the install screens
+
+- **Close box:** a small **X** at the top right (touchscreen only) closes the installer. It shows only on the questions and the first two checks, before anything is changed. Once the backup or file copy starts it goes away, and the install runs to the end.
+- **Problems:** if something goes wrong, the reason stays on screen with an **OK** button, then the window closes.
+- **Software too old:** on software older than 74.00.324 you get a **Software Version Too Low** screen showing your version. Update the CMU software first. A short log, `autox_precheck.log`, is also saved on the USB stick.
+- **One installer at a time:** if the stick is inserted twice, the second launch is ignored.
+- **If the AutoX window can't open,** the installer falls back to the standard Mazda touchscreen dialogs and still works.
+
+> ℹ️ The percent bar shows steps completed, not time remaining, so it may pause between steps.
 
 > 🔋 **Battery:** if you install in ACC mode with the engine off, make sure the car's battery is healthy, especially if you choose the full backup, which keeps the head unit running for 10 minutes or more.
 
 ## Updating
 
 - **Over Wi-Fi (recommended):** open **OTA Tools** in AutoX System Tools while the head unit is connected to Wi-Fi.
-- **From USB:** insert a USB stick with a newer version. The installer detects the existing install and offers **Reinstall**:
+- **From USB:** insert a USB stick with a newer version. The installer detects the existing install and shows **Already Installed** with a **Reinstall** button. Then choose a mode:
   - **Interactive** asks the backup and password questions again.
-  - **Reinstall Silent** installs automatically and restarts when done.
+  - **Reinstall Silent** installs automatically and restarts when done. The AutoX window shows a notice that it is reinstalling.
 
 Your enabled plugins and settings are kept when you update.
 
