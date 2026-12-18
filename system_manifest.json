@@ -2,21 +2,21 @@
   "schemaVersion": 2,
   "repo": "AutoXTools/AutoX-System-Tools",
   "branch": "PreRelease-Branch",
-  "version": "0.69",
-  "commitNotes": "Fixed the new install screens on a fresh install: they now appear even when AutoX was removed first, instead of falling back to the old dialog.",
-  "publishedAt": "2026-12-17T20:09:56.000Z",
+  "version": "0.70",
+  "commitNotes": "Fixed two plugin cards showing as pressed at the same time on wide-screen cars.",
+  "publishedAt": "2026-12-18T01:09:35.000Z",
   "fileCount": 44,
   "zip": {
     "filename": "autox_system_tools.zip",
-    "md5": "b7ff0dd9bca3e4dbe9bd847ddf1f0ffa",
-    "sha256": "5b6517e49e12ecf904e038bc04725f858ab09a7800cc1cb92ffb51970b13c4b6",
-    "bytes": 223719
+    "md5": "a18eeca8053cbc63fc472254d9055537",
+    "sha256": "68a2cb5255e585b4fc0ac6e6501745c39a37b53d94aea708f4784fd148d5933b",
+    "bytes": 223978
   },
   "validation": {
     "status": "TESTING",
     "testedOnFw": "",
-    "updatedAt": "2026-12-17T20:09:56.000Z",
-    "zipMd5": "b7ff0dd9bca3e4dbe9bd847ddf1f0ffa"
+    "updatedAt": "2026-12-18T01:09:35.000Z",
+    "zipMd5": "a18eeca8053cbc63fc472254d9055537"
   },
   "files": [
     {
@@ -141,9 +141,9 @@
     },
     {
       "path": "autox/js/button.js",
-      "sha256": "3fd34f88867998aa622ef588abe1ef0ef39602f8dba75631c8c47868809aa4f5",
-      "md5": "f42180ba8f17c565dce052176cf49d92",
-      "bytes": 14318,
+      "sha256": "63ff5d54b3c8616516324b497974de0db52d688031880da650bcec54f95e5a18",
+      "md5": "a250b9bab0647c9f549b76ab0fcb9432",
+      "bytes": 15375,
       "encoding": "utf8",
       "executable": false
     },
@@ -181,8 +181,8 @@
     },
     {
       "path": "autox/js/version.js",
-      "sha256": "08488807b11a6fa3467530395ea878de72aa787456dcaef035318268905f30ad",
-      "md5": "e6999ea4da6b6855fcf452393db9cba0",
+      "sha256": "48f89b643ea0217de42327b2781ad96f93ba61d52ee8e7302459f41e80f79d78",
+      "md5": "95c1a7e3f8aad4542142c79a98479d75",
       "bytes": 38,
       "encoding": "utf8",
       "executable": false
@@ -221,8 +221,8 @@
     },
     {
       "path": "autox/VERSION",
-      "sha256": "ade62648f7942d279aa4f30ac2cbcc24324063665d5957700d2a731596bb9e0a",
-      "md5": "4bba258c2cdd10047089d24fb1bf9cb8",
+      "sha256": "b6424e5b19cc2ca70f7a14b6b91e32b525dd97c3f2236ab3a9980f2fc2874e98",
+      "md5": "23d1ca534b77c5e0eb24146d87fbb8a3",
       "bytes": 5,
       "encoding": "utf8",
       "executable": false
