@@ -2,21 +2,21 @@
   "schemaVersion": 2,
   "repo": "AutoXTools/AutoX-System-Tools",
   "branch": "PreRelease-Branch",
-  "version": "0.71",
-  "commitNotes": "Logs and screens now show the car's own local time in its 12 or 24 hour format, and Linux time is no longer used in the package. Includes Console 0.17, Recovery 0.27 and Wi-Fi 0.26.",
-  "publishedAt": "2026-12-19T02:02:05.000Z",
+  "version": "0.72",
+  "commitNotes": "Fixed saved file names on a unit with no hardware clock. Core plugins updated: BT Quiet 0.16, OTA Handler 0.23, Recovery 0.31, which now use the car clock.",
+  "publishedAt": "2026-12-19T02:18:14.000Z",
   "fileCount": 45,
   "zip": {
     "filename": "autox_system_tools.zip",
-    "md5": "d293dc52990fc172fdf533efe0d4a2b8",
-    "sha256": "2b6a7a7e095d4e73e472adf57724003edbc0756b5ded7478b538a3657138058a",
-    "bytes": 325965
+    "md5": "50cfa3c080648abfb16d2f4ed1e531bd",
+    "sha256": "23d073d6bf7fd0d3e4fcd15bedac8ca68a4aee50079253a5f7b02f928fc9197b",
+    "bytes": 326206
   },
   "validation": {
     "status": "TESTING",
     "testedOnFw": "",
-    "updatedAt": "2026-12-19T02:02:05.000Z",
-    "zipMd5": "d293dc52990fc172fdf533efe0d4a2b8"
+    "updatedAt": "2026-12-19T02:18:14.000Z",
+    "zipMd5": "50cfa3c080648abfb16d2f4ed1e531bd"
   },
   "files": [
     {
@@ -181,17 +181,17 @@
     },
     {
       "path": "autox/js/version.js",
-      "sha256": "39c0e992e20e77ef15e242a2d8661b0897af243c4e8e6348b2b7ae826a82ccee",
-      "md5": "088cef55f934f110b66c762c146591c8",
+      "sha256": "0ea4ff994e57224e89d4dbd9da17c802fada9a08f4a815d9a25f5cc4a0edd4ff",
+      "md5": "d722f99063fb984a6e7d32aaacb1a5fa",
       "bytes": 38,
       "encoding": "utf8",
       "executable": false
     },
     {
       "path": "autox/lib/autox_lib.sh",
-      "sha256": "0e80b19ec85261429a2dcb7353cb8387d992ba22f780c7a0c615d493ea5684d1",
-      "md5": "8acb8daece211c7f2c4f4b3e200babb7",
-      "bytes": 19330,
+      "sha256": "151703b119f5e191cc439fd6b1207f0c9326cd853697fc2ba9e01629518d870f",
+      "md5": "acbe1ac66336c50651d92c4f23001abe",
+      "bytes": 19406,
       "encoding": "utf8",
       "executable": true
     },
@@ -221,8 +221,8 @@
     },
     {
       "path": "autox/VERSION",
-      "sha256": "e142ddfa1ca2d23de96636bf114451eb4d4f13f1522615146010c0594c0ba2f6",
-      "md5": "42923ba7ede4ead59349bd44171907dd",
+      "sha256": "15b49cfbc00697301541081810883e437720b4b6e05a1409bc1b7a873135b523",
+      "md5": "218a29b8caccf87593eff2fba8268779",
       "bytes": 5,
       "encoding": "utf8",
       "executable": false
@@ -285,9 +285,9 @@
     },
     {
       "path": "autox/plugins/autox_btquiet.zip",
-      "sha256": "af6966e8c2fbefcee1aa5d37a85cffa0a49224a509738e983d4df8eeb0156444",
-      "md5": "03a7c8bd7cc08dae7e2e3c287c6f177c",
-      "bytes": 31025,
+      "sha256": "5cafd028f090045bb7d0c9268cae755c5c39a5168b0ce9f36b80e9011a852cec",
+      "md5": "fc0b11cbf3d85fcd1d355698702732a2",
+      "bytes": 31162,
       "encoding": "base64",
       "executable": false
     },
@@ -301,17 +301,17 @@
     },
     {
       "path": "autox/plugins/autox_ota_handler.zip",
-      "sha256": "570a9c0fa34f2bc5bb54d21462817964c04edaf674ec86c40fa4d2be7904182f",
-      "md5": "8567a8b115102f212b53665eebb28e9d",
-      "bytes": 53824,
+      "sha256": "9fedcc85fa4f2f004fc1288b9454f6bb34411ef66f86e3d31b915659e68e9641",
+      "md5": "576a64030dc0e2f44367a759d5183093",
+      "bytes": 53834,
       "encoding": "base64",
       "executable": false
     },
     {
       "path": "autox/plugins/autox_recovery.zip",
-      "sha256": "bed981184e8a4a6ecaa06298c7b46e841416a01c4cd0a97d503975b28f6966c6",
-      "md5": "8631508f483fca87fb86a275cad1926a",
-      "bytes": 389233,
+      "sha256": "ef533b990ea712acaab6b24e542e846d4e910af82766607b7c9bf69f4754e504",
+      "md5": "1612834af52c191bc42b54ebd7da69ec",
+      "bytes": 389677,
       "encoding": "base64",
       "executable": false
     },
