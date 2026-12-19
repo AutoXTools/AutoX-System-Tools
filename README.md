@@ -6,7 +6,7 @@ AutoX System Tools adds an **AutoX System Tools** entry to the head unit's Appli
 
 > 🧪 **Status: Pre-release.** AutoX System Tools is currently in pre-release testing. All downloads are on the [`PreRelease-Branch`](https://github.com/AutoXTools/AutoX-System-Tools/tree/PreRelease-Branch). `Release-Branch` will be populated with the first stable release.
 
-**Current build: v0.69** (December 17, 2026). See [what's new](#whats-new).
+**Current build: v0.74** (December 19, 2026). See [what's new](#whats-new) and the [build details](#current-build).
 
 > ⚠️ **Use at your own risk.** AutoX System Tools modifies the software on your car's infotainment unit. A power loss during install, removing the USB stick too early, or unsupported firmware can leave the CMU unbootable. You are responsible for your vehicle. This project is not affiliated with, endorsed by, or supported by Mazda Motor Corporation.
 
@@ -14,19 +14,37 @@ AutoX System Tools adds an **AutoX System Tools** entry to the head unit's Appli
 
 ## What's new
 
-Changes in recent pre-release builds, up to v0.69:
+Changes in recent pre-release builds, up to v0.74:
 
+- **Safer over-the-air updates (v0.74):** Wi-Fi updates are now checked with **SHA-256**, a stronger check than before. Over Wi-Fi, System Tools now installs a slimmer package and downloads the current **core plugins** from the plugin `Release-Branch` (never from the pre-release plugins). A core plugin that is already at the current version is skipped, and a plugin is never rolled back to an older version. USB installs still include the core plugins.
+- **OTA Tools is easier to use (v0.73):** in each tab the plugins list **updates first, then ones not installed, then installed ones**, each A to Z. The update badge flips as soon as an install, update or remove finishes. The big LOADING screen no longer shows a second time when you switch between pre-release and release, and an empty pre-release catalog goes straight to Core.
+- **Tap the AutoX logo on any screen (v0.73)** to open the About screen.
+- **The commander wheel starts at the top left (v0.73):** it now starts on the first item below the title bar on each screen.
+- **Dates and times from the car clock (v0.71, v0.72):** log times and saved file names stay correct even when the head unit's own hardware clock has been reset.
+- **Fixed two plugin cards highlighting at once (v0.70)** on wide-screen units.
 - **New USB install screens (v0.68, v0.69):** the installer now has its own AutoX window that works with the **commander wheel** as well as the touchscreen. It stays on screen for the whole install, turning from a question into a progress bar. v0.69 makes the window appear on a fresh install too, including after AutoX was removed. See [Installation](#installation).
 - **Clear message on old software:** if the CMU software is older than 74.00.324, the installer now says so and shows your version, instead of closing without a word.
 - **No more missing symbols:** the status dot on Network Setup and a few arrows and tick marks no longer depend on font characters that some head units don't have.
 - **Rearranged header icons** on the dashboard.
-- **Correct dates and times:** log entries and backup file names now use the car's hardware clock.
 - **New About screen:** back up the CMU to USB or change the CMU password at any time.
 - **Network Setup** starts scanning as soon as it opens.
 - **Clearer progress screens** for updating, removing and loading.
 - **Tidier logs:** repeated log entries are cut down.
 - **Smaller and cleaner:** unused screens, styles and code have been removed.
 - **AAmod is now a separate plugin**, installed from OTA Tools. If you have the old bundled version (0.10), turn it off before installing the new one.
+
+## Current build
+
+| | |
+|---|---|
+| **Version** | `v0.74` (published December 19, 2026) |
+| **USB package** | `autox_system_tools.zip`: 330,082 bytes, core plugins included. SHA-256 `f498e70fdc06d45620867ee1ce58f13ec5dc13cac75d8aa0495d50d326ec3c57` |
+| **Over-the-air package** | `autox_system_tools_ota.zip`: 165,378 bytes, no bundled plugins. Used by the head unit's own updater, not for USB. SHA-256 `20523b9d5c6619626ef47c00ce3c482c75d38562ada7940311e2aa4c2a5ddf21` |
+| **MD5 of the USB package** | `01c7bb0995682b1ff0d47ab03e864f4b`, kept for the 0.72 and 0.73 updaters |
+| **Files** | 45 |
+| **Older builds** | [`archive/`](https://github.com/AutoXTools/AutoX-System-Tools/tree/PreRelease-Branch/archive) |
+
+For a **USB install**, download `autox_system_tools.zip` from the [`PreRelease-Branch`](https://github.com/AutoXTools/AutoX-System-Tools/tree/PreRelease-Branch). The other zip is for updates over Wi-Fi.
 
 ## Where to find it
 
@@ -60,7 +78,9 @@ Most head unit mods mean copying files to a USB stick, walking out to the car, a
 | <img src="images/icons/ota-installed.svg" width="22" align="top" alt=""> **Check what's installed** | The *Installed* view shows everything on your head unit. |
 | <img src="images/icons/ota-usb.svg" width="22" align="top" alt=""> **Still use USB if you want** | No Wi-Fi? Install, update and reinstall plugins from the `autox/plugins` folder on a USB stick. |
 
-Every plugin download is checked against the size and MD5 checksum published in the plugin catalog before it is installed, so a broken or incomplete download is never applied.
+Every plugin download is checked against the size and **SHA-256** checksum published in the plugin catalog before it is installed, so a broken or incomplete download is never applied.
+
+**Core plugins stay current by themselves.** When you update over Wi-Fi, OTA Tools compares your core plugins with the plugin `Release-Branch`. A newer one is downloaded and installed, one that is already current is skipped, and an older version is never installed over a newer one. Core plugins are only ever taken from `Release-Branch`.
 
 OTA Tools has four sources, chosen with the icons at the top of the screen:
 
@@ -128,7 +148,7 @@ The **AutoX** logo opens the [About screen](#the-about-screen).
 
 ### The About screen
 
-Press the **AutoX** logo to open it.
+Tap the **AutoX** logo on any screen to open it.
 
 | Button | What it does |
 |---|---|
@@ -182,6 +202,8 @@ Turn off services you don't use, for a quicker, cleaner startup.
 | **Disable HD Traffic App** | Turns off the HD Radio Traffic Map app. |
 | **Disable Unused Fonts** | Choose which fonts to stop loading. |
 | **Hide Camera Warning** | Hides the warning text on the reverse camera screen. ⚠️ Always check your surroundings yourself when reversing. |
+| **Disable Apple CarPlay** | Turns off the Apple CarPlay app. Only use this if you don't use CarPlay. |
+| **Zoom Zoom** | Faster start-up, about 3 to 5 seconds. Shows the home screen first, shortens the intro video and uses a plain logo while starting. The original files are restored when you turn it off. |
 
 **…and more to come!**
 
@@ -210,7 +232,7 @@ Authored plugins are compiled with the **AutoX Plugin Compiler** so that they me
 
 The first install must be done from a USB stick.
 
-1. Download `autox_system_tools.zip` from the [`PreRelease-Branch`](https://github.com/AutoXTools/AutoX-System-Tools/tree/PreRelease-Branch).
+1. Download `autox_system_tools.zip` from the [`PreRelease-Branch`](https://github.com/AutoXTools/AutoX-System-Tools/tree/PreRelease-Branch). This is the USB package and includes the core plugins. Don't use `autox_system_tools_ota.zip`, which is only for updates over Wi-Fi.
 2. Unzip it onto the root of a FAT32 USB stick. The stick should contain an `autox/` folder.
 3. With the car parked and in accessory (ACC) mode (the engine does not need to be running), insert the USB stick into the car's USB slot.
 4. The **AutoX installer window** opens over the head unit's screen. Answer each question with the **commander wheel** (turn to move, push to choose, **BACK** to cancel) or by tapping a button. The chosen button is red.
@@ -253,7 +275,7 @@ The first install must be done from a USB stick.
 
 ## Updating
 
-- **Over Wi-Fi (recommended):** open **OTA Tools** in AutoX System Tools while the head unit is connected to Wi-Fi.
+- **Over Wi-Fi (recommended):** open **OTA Tools** in AutoX System Tools while the head unit is connected to Wi-Fi. The update is checked with SHA-256 before it is installed, and your core plugins are brought up to date from the plugin `Release-Branch`.
 - **From USB:** insert a USB stick with a newer version. The installer detects the existing install and shows **Already Installed** with a **Reinstall** button. Then choose a mode:
   - **Interactive** asks the backup and password questions again.
   - **Reinstall Silent** installs automatically and restarts when done. The AutoX window shows a notice that it is reinstalling.
