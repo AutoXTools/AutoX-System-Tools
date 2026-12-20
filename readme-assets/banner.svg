@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="270" viewBox="0 0 900 270" role="img" aria-label="AutoX System Tools for Mazda Connect">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101612"/><stop offset="0.55" stop-color="#151515"/><stop offset="1" stop-color="#1c1112"/></linearGradient>
+<linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#35D05A"/><stop offset="0.6" stop-color="#6CC4F0"/><stop offset="1" stop-color="#FF4B3E"/></linearGradient>
+<radialGradient id="glow" cx="0.14" cy="0.4" r="0.55"><stop offset="0" stop-color="#35D05A" stop-opacity="0.22"/><stop offset="1" stop-color="#35D05A" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="900" height="270" rx="18" fill="url(#bg)"/>
+<rect width="900" height="270" rx="18" fill="url(#glow)"/>
+<rect x="0" y="258" width="900" height="12" rx="6" fill="url(#bar)"/>
+<g fill="none" stroke="#35D05A" stroke-width="9" stroke-linecap="round">
+<path d="M52 78 A58 58 0 0 1 148 78" opacity="0.45"/>
+<path d="M70 98 A36 36 0 0 1 130 98" opacity="0.75"/>
+<path d="M88 118 A14 14 0 0 1 112 118"/>
+</g>
+<circle cx="100" cy="132" r="7" fill="#35D05A"/>
+<text x="190" y="104" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="800" font-size="62" fill="#FFFFFF">AutoX <tspan fill="#35D05A">System Tools</tspan></text>
+<text x="192" y="148" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="25" fill="#C9D1D9">More from your Mazda Connect screen.</text>
+<text x="192" y="178" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" fill="#8B949E">No laptop. No code. No keyboard. Just the touchscreen and the wheel.</text>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="700" font-size="17">
+<rect x="192" y="206" width="104" height="34" rx="17" fill="#F59E0B"/><text x="244" y="229" text-anchor="middle" fill="#151515">v0.74</text>
+<rect x="308" y="206" width="136" height="34" rx="17" fill="#6CC4F0"/><text x="376" y="229" text-anchor="middle" fill="#151515">Pre-release</text>
+<rect x="456" y="206" width="232" height="34" rx="17" fill="#35D05A"/><text x="572" y="229" text-anchor="middle" fill="#151515">Needs 74.00.324 or newer</text>
+</g>
+</svg>

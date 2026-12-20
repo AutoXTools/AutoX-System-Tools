@@ -1,19 +1,19 @@
-# AutoX System Tools
+<p align="center"><img src="readme-assets/banner.svg" alt="AutoX System Tools for Mazda Connect" width="100%"></p>
 
-**Add features to your Mazda Connect screen. No laptop, no code, no tricks.** Everything happens on the car's own touchscreen or with the commander wheel.
+> [!IMPORTANT]
+> **Requires Mazda Connect software 74.00.324 or newer.** Older software is not supported. The installer checks and stops if yours is older.
 
-> 🚗 **Requires Mazda Connect software 74.00.324 or newer.** Older software is not supported. The installer checks and stops if yours is older.
+> [!WARNING]
+> **Use at your own risk.** This changes the software on your car's infotainment unit. Park the car, and don't turn it off or pull out the USB stick while it installs. Not affiliated with or supported by Mazda.
 
-> ⚠️ **Use at your own risk.** This changes the software on your car's infotainment unit. Park the car, and don't turn it off or pull out the USB stick while it installs. Not affiliated with or supported by Mazda.
->
-> 🧪 **Pre-release.** Downloads are on the [`PreRelease-Branch`](https://github.com/AutoXTools/AutoX-System-Tools/tree/PreRelease-Branch). **Current build: v0.74**
+> [!NOTE]
+> **Pre-release.** Downloads are on the [`PreRelease-Branch`](https://github.com/AutoXTools/AutoX-System-Tools/tree/PreRelease-Branch). Current build: **v0.74**.
 
-**Tap a step to open it.**
+<h3 align="center">👇 Tap a step to open it 👇</h3>
 
----
 
 <details>
-<summary><b>Before you start</b> &nbsp;·&nbsp; what you need</summary>
+<summary><img src="readme-assets/before.svg" alt="Before you start" width="98%"></summary>
 
 &nbsp;
 
@@ -21,12 +21,13 @@
 - An empty **USB stick** (FAT32).
 - A computer, only to download the file and copy it to the stick. After that you won't need it again.
 
-**No keyboard to plug in, no cables, no commands.** In the car, everything uses the touchscreen, the commander wheel and the screen's own on-screen keys.
+> [!TIP]
+> **No keyboard to plug in, no cables, no commands.** In the car, everything uses the touchscreen, the commander wheel and the screen's own on-screen keys.
 
 </details>
 
 <details>
-<summary><b>Step 1</b> &nbsp;·&nbsp; Put it on a USB stick (on your computer)</summary>
+<summary><img src="readme-assets/step-1.svg" alt="Step 1: put it on a USB stick" width="98%"></summary>
 
 &nbsp;
 
@@ -37,13 +38,14 @@
 </details>
 
 <details>
-<summary><b>Step 2</b> &nbsp;·&nbsp; Install it in the car</summary>
+<summary><img src="readme-assets/step-2.svg" alt="Step 2: install it in the car" width="98%"></summary>
 
 &nbsp;
 
 Park the car and turn it to **accessory** (the engine doesn't need to run). Plug the stick into the car's USB port. The AutoX window opens by itself.
 
-Turn the **commander wheel** to move, **push** to choose. Or just tap.
+> [!TIP]
+> Turn the **commander wheel** to move, **push** to choose. Or just tap. The chosen button turns red.
 
 | | |
 |---|---|
@@ -53,10 +55,13 @@ Turn the **commander wheel** to move, **push** to choose. Or just tap.
 | ![Installing](https://raw.githubusercontent.com/AutoXTools/AutoX-System-Tools/Release-Branch/images/install-4-progress.png) | **Wait.** A bar shows progress. It may pause between steps. That's normal. |
 | ![Installed](https://raw.githubusercontent.com/AutoXTools/AutoX-System-Tools/Release-Branch/images/install-5-done.png) | **Done.** The unit restarts by itself. Then take the USB stick out. |
 
+> [!CAUTION]
+> **Don't turn off the car or pull out the USB stick until the unit has restarted.**
+
 </details>
 
 <details>
-<summary><b>Step 3</b> &nbsp;·&nbsp; Open it</summary>
+<summary><img src="readme-assets/step-3.svg" alt="Step 3: open it" width="98%"></summary>
 
 &nbsp;
 
@@ -71,7 +76,7 @@ Tap the **AutoX logo** on any screen to open the About screen.
 </details>
 
 <details>
-<summary><b>Step 4</b> &nbsp;·&nbsp; Connect to Wi-Fi</summary>
+<summary><img src="readme-assets/step-4.svg" alt="Step 4: connect to Wi-Fi" width="98%"></summary>
 
 &nbsp;
 
@@ -86,7 +91,7 @@ Updates and new plugins come over Wi-Fi, so you only need the USB stick once.
 </details>
 
 <details>
-<summary><b>Step 5</b> &nbsp;·&nbsp; Add features</summary>
+<summary><img src="readme-assets/step-5.svg" alt="Step 5: add features" width="98%"></summary>
 
 &nbsp;
 
@@ -104,7 +109,7 @@ Not sure where to start? The ones marked **Core** are the basics. **Access** and
 <a id="authored-plugins"></a>
 
 <details>
-<summary><b>Authored plugins</b> &nbsp;·&nbsp; credit to the people who built them</summary>
+<summary><img src="readme-assets/authored.svg" alt="Authored plugins" width="98%"></summary>
 
 &nbsp;
 
@@ -121,7 +126,7 @@ The author's work stays under their own license. If you want to know more about 
 </details>
 
 <details>
-<summary><b>Updates</b> &nbsp;·&nbsp; keep it current</summary>
+<summary><img src="readme-assets/updates.svg" alt="Updates" width="98%"></summary>
 
 &nbsp;
 
@@ -130,7 +135,7 @@ Open **OTA Tools**. Anything with an **update arrow** has a newer version. Tap i
 </details>
 
 <details>
-<summary><b>What's new</b> &nbsp;·&nbsp; changes in each update</summary>
+<summary><img src="readme-assets/whatsnew.svg" alt="What's new" width="98%"></summary>
 
 &nbsp;
 
@@ -174,7 +179,7 @@ Open **OTA Tools**. Anything with an **update arrow** has a newer version. Tap i
 </details>
 
 <details>
-<summary><b>Something went wrong?</b></summary>
+<summary><img src="readme-assets/help.svg" alt="Something went wrong?" width="98%"></summary>
 
 &nbsp;
 
@@ -183,7 +188,7 @@ Open **OTA Tools**. Anything with an **update arrow** has a newer version. Tap i
 </details>
 
 <details>
-<summary><b>Remove it</b></summary>
+<summary><img src="readme-assets/remove.svg" alt="Remove it" width="98%"></summary>
 
 &nbsp;
 
