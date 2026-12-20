@@ -13,7 +13,7 @@
 
 
 <details>
-<summary><b>🔵 Before you start</b> &nbsp;·&nbsp; what you need</summary>
+<summary><h3>🔵 Before you start &nbsp;·&nbsp; what you need</h3></summary>
 
 &nbsp;
 
@@ -27,7 +27,7 @@
 </details>
 
 <details>
-<summary><b>🟢 Step 1</b> &nbsp;·&nbsp; Put it on a USB stick</summary>
+<summary><h3>🟢 Step 1 &nbsp;·&nbsp; Put it on a USB stick</h3></summary>
 
 &nbsp;
 
@@ -38,7 +38,7 @@
 </details>
 
 <details>
-<summary><b>🟢 Step 2</b> &nbsp;·&nbsp; Install it in the car</summary>
+<summary><h3>🟢 Step 2 &nbsp;·&nbsp; Install it in the car</h3></summary>
 
 &nbsp;
 
@@ -61,7 +61,7 @@ Park the car and turn it to **accessory** (the engine doesn't need to run). Plug
 </details>
 
 <details>
-<summary><b>🟢 Step 3</b> &nbsp;·&nbsp; Open it</summary>
+<summary><h3>🟢 Step 3 &nbsp;·&nbsp; Open it</h3></summary>
 
 &nbsp;
 
@@ -76,7 +76,7 @@ Tap the **AutoX logo** on any screen to open the About screen.
 </details>
 
 <details>
-<summary><b>🟢 Step 4</b> &nbsp;·&nbsp; Connect to Wi-Fi</summary>
+<summary><h3>🟢 Step 4 &nbsp;·&nbsp; Connect to Wi-Fi</h3></summary>
 
 &nbsp;
 
@@ -91,7 +91,7 @@ Updates and new plugins come over Wi-Fi, so you only need the USB stick once.
 </details>
 
 <details>
-<summary><b>🟢 Step 5</b> &nbsp;·&nbsp; Add features</summary>
+<summary><h3>🟢 Step 5 &nbsp;·&nbsp; Add features</h3></summary>
 
 &nbsp;
 
@@ -109,7 +109,7 @@ Not sure where to start? The ones marked **Core** are the basics. **Access** and
 <a id="authored-plugins"></a>
 
 <details>
-<summary><b>🟠 Authored plugins</b> &nbsp;·&nbsp; credit to the people who built them</summary>
+<summary><h3>🟠 Authored plugins &nbsp;·&nbsp; credit to the people who built them</h3></summary>
 
 &nbsp;
 
@@ -126,7 +126,7 @@ The author's work stays under their own license. If you want to know more about 
 </details>
 
 <details>
-<summary><b>🟢 Updates</b> &nbsp;·&nbsp; keep it current</summary>
+<summary><h3>🟢 Updates &nbsp;·&nbsp; keep it current</h3></summary>
 
 &nbsp;
 
@@ -135,7 +135,7 @@ Open **OTA Tools**. Anything with an **update arrow** has a newer version. Tap i
 </details>
 
 <details>
-<summary><b>🔵 What's new</b> &nbsp;·&nbsp; changes in each update</summary>
+<summary><h3>🔵 What's new &nbsp;·&nbsp; changes in each update</h3></summary>
 
 &nbsp;
 
@@ -179,7 +179,7 @@ Open **OTA Tools**. Anything with an **update arrow** has a newer version. Tap i
 </details>
 
 <details>
-<summary><b>🟠 Something went wrong?</b> &nbsp;·&nbsp; you can't get stuck</summary>
+<summary><h3>🟠 Something went wrong? &nbsp;·&nbsp; you can't get stuck</h3></summary>
 
 &nbsp;
 
@@ -188,7 +188,7 @@ Open **OTA Tools**. Anything with an **update arrow** has a newer version. Tap i
 </details>
 
 <details>
-<summary><b>🔴 Remove it</b> &nbsp;·&nbsp; put your Mazda back as it was</summary>
+<summary><h3>🔴 Remove it &nbsp;·&nbsp; put your Mazda back as it was</h3></summary>
 
 &nbsp;
 
