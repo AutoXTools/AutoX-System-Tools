@@ -13,7 +13,7 @@
 
 
 <details>
-<summary><img src="readme-assets/before.svg" alt="Before you start" width="98%"></summary>
+<summary><img src="readme-assets/before.svg" alt="Before you start" width="93%"></summary>
 
 &nbsp;
 
@@ -27,7 +27,7 @@
 </details>
 
 <details>
-<summary><img src="readme-assets/step-1.svg" alt="Step 1: put it on a USB stick" width="98%"></summary>
+<summary><img src="readme-assets/step-1.svg" alt="Step 1: put it on a USB stick" width="93%"></summary>
 
 &nbsp;
 
@@ -38,7 +38,7 @@
 </details>
 
 <details>
-<summary><img src="readme-assets/step-2.svg" alt="Step 2: install it in the car" width="98%"></summary>
+<summary><img src="readme-assets/step-2.svg" alt="Step 2: install it in the car" width="93%"></summary>
 
 &nbsp;
 
@@ -61,7 +61,7 @@ Park the car and turn it to **accessory** (the engine doesn't need to run). Plug
 </details>
 
 <details>
-<summary><img src="readme-assets/step-3.svg" alt="Step 3: open it" width="98%"></summary>
+<summary><img src="readme-assets/step-3.svg" alt="Step 3: open it" width="93%"></summary>
 
 &nbsp;
 
@@ -76,7 +76,7 @@ Tap the **AutoX logo** on any screen to open the About screen.
 </details>
 
 <details>
-<summary><img src="readme-assets/step-4.svg" alt="Step 4: connect to Wi-Fi" width="98%"></summary>
+<summary><img src="readme-assets/step-4.svg" alt="Step 4: connect to Wi-Fi" width="93%"></summary>
 
 &nbsp;
 
@@ -91,7 +91,7 @@ Updates and new plugins come over Wi-Fi, so you only need the USB stick once.
 </details>
 
 <details>
-<summary><img src="readme-assets/step-5.svg" alt="Step 5: add features" width="98%"></summary>
+<summary><img src="readme-assets/step-5.svg" alt="Step 5: add features" width="93%"></summary>
 
 &nbsp;
 
@@ -109,7 +109,7 @@ Not sure where to start? The ones marked **Core** are the basics. **Access** and
 <a id="authored-plugins"></a>
 
 <details>
-<summary><img src="readme-assets/authored.svg" alt="Authored plugins" width="98%"></summary>
+<summary><img src="readme-assets/authored.svg" alt="Authored plugins" width="93%"></summary>
 
 &nbsp;
 
@@ -126,7 +126,7 @@ The author's work stays under their own license. If you want to know more about 
 </details>
 
 <details>
-<summary><img src="readme-assets/updates.svg" alt="Updates" width="98%"></summary>
+<summary><img src="readme-assets/updates.svg" alt="Updates" width="93%"></summary>
 
 &nbsp;
 
@@ -135,7 +135,7 @@ Open **OTA Tools**. Anything with an **update arrow** has a newer version. Tap i
 </details>
 
 <details>
-<summary><img src="readme-assets/whatsnew.svg" alt="What's new" width="98%"></summary>
+<summary><img src="readme-assets/whatsnew.svg" alt="What's new" width="93%"></summary>
 
 &nbsp;
 
@@ -179,7 +179,7 @@ Open **OTA Tools**. Anything with an **update arrow** has a newer version. Tap i
 </details>
 
 <details>
-<summary><img src="readme-assets/help.svg" alt="Something went wrong?" width="98%"></summary>
+<summary><img src="readme-assets/help.svg" alt="Something went wrong?" width="93%"></summary>
 
 &nbsp;
 
@@ -188,7 +188,7 @@ Open **OTA Tools**. Anything with an **update arrow** has a newer version. Tap i
 </details>
 
 <details>
-<summary><img src="readme-assets/remove.svg" alt="Remove it" width="98%"></summary>
+<summary><img src="readme-assets/remove.svg" alt="Remove it" width="93%"></summary>
 
 &nbsp;
 
