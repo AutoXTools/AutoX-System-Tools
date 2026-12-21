@@ -61,7 +61,7 @@ Park the car and turn it to **accessory** (the engine doesn't need to run). Plug
 </details>
 
 <details>
-<summary><h3>🟢 Step 3 &nbsp;·&nbsp; Open it</h3></summary>
+<summary><h3>🟢 Step 3 &nbsp;·&nbsp; Access</h3></summary>
 
 &nbsp;
 
@@ -116,7 +116,7 @@ Open **OTA Tools**. Anything with an **update arrow** has a newer version. Tap i
 </details>
 
 <details>
-<summary><h3>🔴 Remove it &nbsp;·&nbsp; put your Mazda back as it was</h3></summary>
+<summary><h3>🔴 Uninstall &nbsp;·&nbsp; put your Mazda back as it was</h3></summary>
 
 &nbsp;
 
