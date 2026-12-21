@@ -106,31 +106,21 @@ Not sure where to start? The ones marked **Core** are the basics. **Access** and
 
 </details>
 
-<a id="authored-plugins"></a>
-
-<details>
-<summary><h3>🟠 Authored plugins &nbsp;·&nbsp; credit to the people who built them</h3></summary>
-
-&nbsp;
-
-Some plugins are built on another developer's work. The credit belongs to the author, and each one links to their page.
-
-| Plugin | Author | Their page | License |
-|---|---|---|---|
-| **AAmod (Android Auto)** | Vitaliy Kurokhtin | [oem-aa-mod](https://github.com/VitaliyKurokhtin/oem-aa-mod) | [GNU AGPL-3.0](https://github.com/VitaliyKurokhtin/oem-aa-mod/blob/main/LICENSE) |
-
-Authored plugins are compiled with the **AutoX Plugin Compiler** so that they meet our strict standards. Every tweak, hook or hack must go through the Plugin Compiler to work on the AutoX platform.
-
-The author's work stays under their own license. If you want to know more about a plugin, or say thanks, their page is the place to go.
-
-</details>
-
 <details>
 <summary><h3>🟢 Updates &nbsp;·&nbsp; keep it current</h3></summary>
 
 &nbsp;
 
 Open **OTA Tools**. Anything with an **update arrow** has a newer version. Tap it. AutoX itself updates the same way, and your plugins and settings are kept.
+
+</details>
+
+<details>
+<summary><h3>🔴 Remove it &nbsp;·&nbsp; put your Mazda back as it was</h3></summary>
+
+&nbsp;
+
+Tap the **AutoX logo** to open **About**, then choose **Save Config** (keeps your settings) or **Nuke All** (removes everything). The original Mazda files are put back and the unit restarts.
 
 </details>
 
@@ -187,12 +177,22 @@ Open **OTA Tools**. Anything with an **update arrow** has a newer version. Tap i
 
 </details>
 
+<a id="authored-plugins"></a>
+
 <details>
-<summary><h3>🔴 Remove it &nbsp;·&nbsp; put your Mazda back as it was</h3></summary>
+<summary><h3>🟠 Authored plugins &nbsp;·&nbsp; credit to the people who built them</h3></summary>
 
 &nbsp;
 
-Tap the **AutoX logo** to open **About**, then choose **Save Config** (keeps your settings) or **Nuke All** (removes everything). The original Mazda files are put back and the unit restarts.
+Some plugins are built on another developer's work. The credit belongs to the author, and each one links to their page.
+
+| Plugin | Author | Their page | License |
+|---|---|---|---|
+| **AAmod (Android Auto)** | Vitaliy Kurokhtin | [oem-aa-mod](https://github.com/VitaliyKurokhtin/oem-aa-mod) | [GNU AGPL-3.0](https://github.com/VitaliyKurokhtin/oem-aa-mod/blob/main/LICENSE) |
+
+Authored plugins are compiled with the **AutoX Plugin Compiler** so that they meet our strict standards. Every tweak, hook or hack must go through the Plugin Compiler to work on the AutoX platform.
+
+The author's work stays under their own license. If you want to know more about a plugin, or say thanks, their page is the place to go.
 
 </details>
 
