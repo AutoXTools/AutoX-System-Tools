@@ -6,7 +6,7 @@ AutoX System Tools adds an **AutoX System Tools** entry to the head unit's Appli
 
 > 🧪 **Status: Pre-release.** You are on the `PreRelease-Branch`, which holds the current test builds and all downloads. [`Release-Branch`](https://github.com/AutoXTools/AutoX-System-Tools/tree/Release-Branch) will be populated with the first stable release.
 
-**Current build: v0.74** (December 19, 2026). See [what's new](#whats-new) and the [build details](#current-build).
+**Current build: v0.75** (December 22, 2026). See [what's new](#whats-new) and the [build details](#current-build).
 
 > ⚠️ **Use at your own risk.** AutoX System Tools modifies the software on your car's infotainment unit. A power loss during install, removing the USB stick too early, or unsupported firmware can leave the CMU unbootable. You are responsible for your vehicle. This project is not affiliated with, endorsed by, or supported by Mazda Motor Corporation.
 
@@ -14,8 +14,13 @@ AutoX System Tools adds an **AutoX System Tools** entry to the head unit's Appli
 
 ## What's new
 
-Changes in recent pre-release builds, up to v0.74:
+Changes in recent pre-release builds, up to v0.75:
 
+- **One details screen for every plugin (v0.75):** tapping a card opens it, with the description, file size, an Enable check box and Save. Core plugins show details only, apart from Wi-Fi, which can be disabled.
+- **Tags on the plugin cards (v0.75):** pre-release, enabled or disabled, and settings, plus a trash icon on plugins that are not Core.
+- **Faster descriptions (v0.75):** all plugin descriptions load in one step.
+- **OTA Tools (v0.75):** fixed a brief "Nothing to show" flash when switching tabs. The Installed tab has been removed; remove plugins from the dashboard.
+- **Newer core plugins (v0.75):** Console 0.20, Drive 0.18, Recovery 0.34, Wi-Fi 0.28, BT Quiet 0.18 and OTA Tools 0.25.
 - **Safer over-the-air updates (v0.74):** Wi-Fi updates are now checked with **SHA-256**, a stronger check than before. Over Wi-Fi, System Tools now installs a slimmer package and downloads the current **core plugins** from the plugin `Release-Branch` (never from the pre-release plugins). A core plugin that is already at the current version is skipped, and a plugin is never rolled back to an older version. USB installs still include the core plugins.
 - **OTA Tools is easier to use (v0.73):** in each tab the plugins list **updates first, then ones not installed, then installed ones**, each A to Z. The update badge flips as soon as an install, update or remove finishes. The big LOADING screen no longer shows a second time when you switch between pre-release and release, and an empty pre-release catalog goes straight to Core.
 - **Tap the AutoX logo on any screen (v0.73)** to open the About screen.
@@ -37,10 +42,10 @@ Changes in recent pre-release builds, up to v0.74:
 
 | | |
 |---|---|
-| **Version** | `v0.74` (published December 19, 2026) |
-| **USB package** | `autox_system_tools.zip`: 330,082 bytes, core plugins included. SHA-256 `f498e70fdc06d45620867ee1ce58f13ec5dc13cac75d8aa0495d50d326ec3c57` |
-| **Over-the-air package** | `autox_system_tools_ota.zip`: 165,378 bytes, no bundled plugins. Used by the head unit's own updater, not for USB. SHA-256 `20523b9d5c6619626ef47c00ce3c482c75d38562ada7940311e2aa4c2a5ddf21` |
-| **MD5 of the USB package** | `01c7bb0995682b1ff0d47ab03e864f4b`, kept for the 0.72 and 0.73 updaters |
+| **Version** | `v0.75` (published December 22, 2026) |
+| **USB package** | `autox_system_tools.zip`: 337,208 bytes, core plugins included. SHA-256 `c4340a9d527a6783f677a8a0f1e1f740fb6bb3279836fdf79e242d29ba9e2bd2` |
+| **Over-the-air package** | `autox_system_tools_ota.zip`: 171,854 bytes, no bundled plugins. Used by the head unit's own updater, not for USB. SHA-256 `953c4e98bbaeb36e990d949ab5dfd1c4edaf663e46b78011936cd890c8868b6c` |
+| **MD5 of the USB package** | `b0574257094756664e23f5ff4f8456cb`, kept for the 0.72 and 0.73 updaters |
 | **Files** | 45 |
 | **Older builds** | [`archive/`](https://github.com/AutoXTools/AutoX-System-Tools/tree/PreRelease-Branch/archive) |
 
