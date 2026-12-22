@@ -7,7 +7,7 @@
 > **Use at your own risk.** This changes the software on your car's infotainment unit. Park the car, and don't turn it off or pull out the USB stick while it installs. Not affiliated with or supported by Mazda.
 
 > [!NOTE]
-> **Pre-release.** Downloads are on the [`PreRelease-Branch`](https://github.com/AutoXTools/AutoX-System-Tools/tree/PreRelease-Branch). Current build: **v0.74**.
+> **Pre-release.** Downloads are on the [`PreRelease-Branch`](https://github.com/AutoXTools/AutoX-System-Tools/tree/PreRelease-Branch). Current build: **v0.75**.
 
 <h3 align="center">👇 Tap a step to open it 👇</h3>
 
@@ -128,6 +128,13 @@ Tap the **AutoX logo** to open **About**, then choose **Save Config** (keeps you
 <summary><h3>🔵 What's new &nbsp;·&nbsp; changes in each update</h3></summary>
 
 &nbsp;
+
+**v0.75** (December 22, 2026)
+- Tapping a plugin now opens one standard details screen, with its description, size, and Enable and Save controls.
+- Plugin cards show small tags (pre-release, enabled or disabled, settings), and a trash icon removes the ones that are not Core.
+- Plugin descriptions appear without the short delay.
+- OTA Tools no longer flashes "Nothing to show" when you switch tabs quickly. The Installed tab is gone: remove plugins from the dashboard.
+- Newer Core plugins: Console 0.20, Drive 0.18, Recovery 0.34, Wi-Fi 0.28, BT Quiet 0.18 and OTA Tools 0.25.
 
 **v0.74** (December 19, 2026)
 - Wi-Fi updates are now checked more strictly before they install, so a damaged download is never applied.
